@@ -457,8 +457,9 @@ def build():
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
     <div class="direita preparo__item preparo__item--atelier"><p class="selo">Inscrições abertas</p><h3 class="t3">Atelier</h3><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho.*</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div></div>
-  <div class="preparo"><div class="preparo__grade">''' + "".join(
-      f'<div class="preparo__item rev"><p class="selo">Em breve</p><h3 class="t3">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{_aviso(k, t)}</div></div>' for k, t, d in PREPARO) + '''</div></div>
+</section>
+<section class="embreve wrap" aria-label="Em breve"><div class="preparo__grade">''' + "".join(
+      f'<div class="preparo__item rev"><p class="selo">Em breve</p><h3 class="t3">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{_aviso(k, t)}</div></div>' for k, t, d in PREPARO) + '''</div>
 </section>'''
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
