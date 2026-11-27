@@ -328,7 +328,7 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
 # ---------------- Continue no Alma ----------------
 # Nas páginas internas, os caminhos para o resto do site vêm num único bloco compacto de cartões,
 # separado do conteúdo da página por um filete preto. Os blocos grandes (Educação, Loja, Notas) ficam só no Início.
-def continuar(excluir=()):
+def continuar(excluir=(), titulo="Outros caminhos"):
     ult = TEXTOS[0]
     itens = [
       ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.*", False),
@@ -340,7 +340,7 @@ def continuar(excluir=()):
 <div class="meta"><span class="cat">{rot}{' <span class="seta">↗︎</span>' if ext else ''}</span></div><h3 class="t3">{t}</h3><p class="corpo">{d}</p></a>'''
       for k, h, img, c, rot, t, d, ext in itens if k not in excluir)
     return f'''<section class="secao wrap continuar" aria-labelledby="continuar-t">
-  <h2 class="t3" id="continuar-t">Outros caminhos</h2>
+  <h2 class="t3" id="continuar-t">{titulo}</h2>
   <div class="{'tres' if len(excluir) == 0 else 'tres dois'} apos-cab">{cards}</div>
 </section>'''
 
@@ -369,9 +369,7 @@ def build():
     <div class="botoes rev"><a class="btn btn-claro" href="sobre.html">Saiba mais</a><a class="btn btn-linha" href="faca-parte.html">Quero começar</a></div>
   </div>
 </section>
-{EDUCACAO}
-{LOJA_SEC}
-{NOTAS_SEC}''', atual="index.html")
+{continuar(titulo="Atelier, loja e textos")}''', atual="index.html")
 
     # ---------------- Sobre ----------------
     # Manifesto: texto do Giancarlo (versão de 16/nov/2026). Quando o vídeo da Cactos existir, salve como img/manifesto.mp4
