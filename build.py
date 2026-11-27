@@ -168,10 +168,13 @@ EDUCACAO = f'''<section class="secao wrap" id="educacao">
   <hr class="filete">
 </section>'''
 
+# Capa atual da home da loja (mesma imagem, servida pelo CDN da Shopify), para o site e a loja se corresponderem
+LOJA_CAPA = "https://cdn.shopify.com/s/files/1/0779/9416/4362/files/charcoal_texture_adjustment_54005_Nano_Banana_21.png?v=1794352933&width=2000"
+
 LOJA_SEC = f'''<section class="secao wrap" id="loja">
   {intro("Loja", "<p>Curadoria de materiais artísticos feita a partir da prática de atelier. O Alma Materiais Artísticos reúne uma seleção de meios abrasivos e fluidos, papéis, pincéis e instrumentos escolhidos criteriosamente por sua qualidade técnica, consistência de uso e adequação ao trabalho de artistas, estudantes e processos manuais.</p>",
          f'<a class="btn btn-preto" href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a>')}
-  <a class="larga rev apos-cab" href="{LOJA}" target="_blank" rel="noopener" style="display:block" aria-label="Ir para a loja"><img src="img/loja-armarios.jpg" alt="Armários de madeira com pigmentos, tintas e pincéis numa loja tradicional de materiais artísticos" loading="lazy"></a>
+  <a class="larga rev apos-cab" href="{LOJA}" target="_blank" rel="noopener" style="display:block" aria-label="Ir para a loja"><img src="{LOJA_CAPA}" alt="Frascos, tubos e ferramentas de atelier sobre fundo escuro, a capa da loja Alma Materiais Artísticos" loading="lazy"></a>
   <hr class="filete">
 </section>'''
 
@@ -282,6 +285,26 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
   <div class="tres apos-cab">''' + "".join(cartao_nota(x) for x in TEXTOS[:3]) + '''</div>
 </section>'''
 
+
+# ---------------- Continue no Alma ----------------
+# Nas páginas internas, os caminhos para o resto do site vêm num único bloco compacto de cartões,
+# separado do conteúdo da página por um filete preto. Os blocos grandes (Educação, Loja, Notas) ficam só no Início.
+def continuar(excluir=()):
+    ult = TEXTOS[0]
+    itens = [
+      ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.*", False),
+      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para Desenho, pintura e escultura, escolhidos a partir da prática de atelier.*", True),
+      ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, história da arte e pensamento artístico.*", False),
+    ]
+    cards = "".join(
+      f'''<a class="cartao rev" href="{h}"{' target="_blank" rel="noopener"' if ext else ''}><div class="foto{c}"><img src="{img}" alt="" loading="lazy"></div>
+<div class="meta"><span class="cat">{rot}{' <span class="seta">↗︎</span>' if ext else ''}</span></div><h3 class="t3">{t}</h3><p class="corpo">{d}</p></a>'''
+      for k, h, img, c, rot, t, d, ext in itens if k not in excluir)
+    return f'''<section class="secao wrap continuar" aria-labelledby="continuar-t">
+  <h2 class="t3" id="continuar-t">Continue no Alma</h2>
+  <div class="{'tres' if len(excluir) == 0 else 'tres dois'} apos-cab">{cards}</div>
+</section>'''
+
 def build():
     if os.path.exists(SAIDA): shutil.rmtree(SAIDA)
     os.makedirs(SAIDA)
@@ -312,25 +335,68 @@ def build():
 {NOTAS_SEC}''', atual="index.html")
 
     # ---------------- Sobre ----------------
-    LOREM1 = "<p>Acreditamos que ver se aprende. Antes da técnica, antes do estilo, existe o olhar: a capacidade de perceber relações de luz, valor, espaço e proporção, e de organizá-las numa forma que tenha sentido.*</p><p>Por isso o Alma ensina a partir da percepção e respeita o tempo de cada um. Não formamos em série nem prometemos atalhos: acompanhamos cada percurso até que a pessoa encontre a sua própria Forma.*</p>"
-    LOREM2 = "<p>O Alma nasceu em São Caetano do Sul a partir da prática de atelier de Giancarlo Avantaggiato, artista plástico, com a ideia de reunir formação, pesquisa e experimentação em Artes Visuais num mesmo espaço.*</p><p>A pedagogia do Alma se apoia na tradição da Bauhaus e no estudo da percepção visual. Hoje o Alma reúne o atelier para adultos, a loja de materiais artísticos e os programas Jovens Artistas e Extensão, em preparação.*</p>"
+    # Manifesto: texto do Giancarlo (versão de 16/nov/2026). Quando o vídeo da Cactos existir, salve como img/manifesto.mp4
+    # (capa opcional img/manifesto-capa.jpg) que ele entra acima do texto.
+    MANIFESTO = [
+      ["Criamos e recriamos mundos, visões, valores.", "Superamos realidades e, a partir delas, fundamos outras.", "Cada criação se ergue sobre a anterior.", "E assim o mundo se configurou."],
+      ["Vivemos tempos de aceleração.", "A cada época entregamos às máquinas uma parte de nós.", "Primeiro, a força do corpo. Depois, o cálculo, a memória.", "Agora, o próprio pensamento.", "Produzimos mais, com menos.", "E tudo o que se constrói é passageiro."],
+      ["Mas olhamos ao redor, e pouco dessas grandes mudanças nos é devolvido.", "Num mundo utilitário, medido pelo rendimento e pela velocidade,", "a Arte parece não servir a fim algum.", "Como o amor. Como uma boa conversa.", "Mas aquilo que é um fim em si mesmo dá sentido a todo o resto."],
+      ["Olhamos para trás com saudosismo.", "Os grandes nomes do passado parecem distantes de quem somos,", "como se criar fosse um dom extinto."],
+      ["E, no entanto, nunca o passado esteve tão presente.", "Nunca pudemos aprender tanto com ele."],
+      ["Ainda assim, perdemos a confiança na própria percepção.", "Justamente aquilo que nos torna tão humanos."],
+      ["Mas a força que configurou o mundo segue em nós. À espera de movimento.", "Pede que voltemos a confiar no que percebemos,", "nos sentidos ao nosso alcance."],
+      ["Criar se aprende.", "Com fundamento, com prática, com convívio."],
+      ["O Alma é um atelier dedicado ao pensamento visual.", "Um espaço que desperta algo que já é nosso."],
+      ["Recusamos a aceleração desenfreada, a repetição do mesmo, a padronização das coisas e do pensamento.", "Recusamos, com a mesma firmeza, a expressão gratuita, esvaziada de sentido."],
+      ["Criamos para atravessar as barreiras do tempo."],
+      ["E para isso buscamos pares.", "Pessoas de trajetórias e repertórios diferentes. Lado a lado.", "Em diálogo, por um propósito comum."],
+      ["O espírito do nosso tempo se constrói em comunhão.", "Por isso fazemos do atelier o lugar onde essa força ganha movimento."],
+    ]
+    if os.path.exists(os.path.join(RAIZ, "img", "manifesto.mp4")):
+        capa = ' poster="img/manifesto-capa.jpg"' if os.path.exists(os.path.join(RAIZ, "img", "manifesto-capa.jpg")) else ""
+        VIDEO_MANIFESTO = f'<div class="larga video manifesto-video rev"><video src="img/manifesto.mp4"{capa} controls playsinline preload="metadata"></video></div>'
+    else:
+        VIDEO_MANIFESTO = ""
+    estrofes = "".join('<p class="estrofe rev">' + "<br>".join(v) + "</p>" for v in MANIFESTO)
+    HISTORIA = ("<p class=\"lead\">O Alma nasceu em São Caetano do Sul, no ABC Paulista, a partir da prática de atelier de Giancarlo Avantaggiato, com a ideia de reunir num mesmo lugar formação, pesquisa e experimentação em Artes Visuais.</p>"
+      "<p>A pedagogia parte da tradição da Bauhaus e do estudo da percepção visual. Todo aluno começa pelo Desenho e pela Plástica, que tratam da Luz, do Valor e da composição, e depois aprofunda o meio que escolher — aquarela, guache, acrílica, óleo, escultura ou gravura. As aulas são coletivas e o acompanhamento é individual, de modo que na mesma aula convivem pessoas em técnicas e momentos diferentes, cada uma seguindo o próprio percurso.</p>"
+      "<p>Com o tempo, o atelier passou a ser também um lugar de estudo além das aulas, com sessões de modelo vivo, encontros de história da arte, projetos especiais e visitas a exposições. Os textos do blog nascem desse mesmo estudo.</p>"
+      "<p>Hoje o Alma reúne o atelier para adultos, a loja Alma Materiais Artísticos, nascida das necessidades da própria prática, e os programas Jovens Artistas e Extensão, em preparação.*</p>")
+    FICHA = [("Graduação", "Design de Produto, Centro Universitário Belas Artes de São Paulo"),
+             ("Mestrado", "Arquitetura e Urbanismo, Centro Universitário Belas Artes de São Paulo"),
+             ("Estudos", "Atelier José Paulo de Latorre"),
+             ("Prática", "Pintura, escultura e design, há mais de 13 anos"),
+             ("Exposições", "Individuais e coletivas, em diferentes estados do Brasil"),
+             ("Obra pública", "Escultura em São Caetano do Sul"),
+             ("Coletivo", "Matizes")]
+    DIRECAO = ('<p class="nome"><strong>Giancarlo Avantaggiato</strong><br>Artista plástico e diretor pedagógico</p>'
+      '<p class="lead">Pintor, escultor e designer, dedica-se há mais de treze anos à prática artística e ao estudo da percepção visual, em particular ao modo como uma ideia ganha Forma na matéria, tema de sua pesquisa de mestrado, <em>Da Ideia à Forma</em>.</p>'
+      '<p>No Alma, responde pela direção pedagógica e pelo currículo do atelier, acompanha o percurso de cada aluno e conduz os encontros de história da arte.*</p>'
+      '<dl class="ficha">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in FICHA) + '</dl>')
     pagina("sobre.html", "Sobre · Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
   <p>Toda forma que vemos é resultado de uma operação: distribuição de luz, organização de valores, articulação de espaços positivos e negativos no campo. O olho não recebe uma imagem pronta — ele a constrói. O Alma forma o domínio dessa construção e o faz por <em>três</em> frentes que partem da mesma convicção: <em>a percepção visual como forma de compreensão do mundo.</em></p></section>
 <section class="wrap sobre-topo">
   <div class="larga sobre-foto rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
-  <div class="secao">{intro("Manifesto", LOREM1, '<a class="btn btn-preto" href="#historia">Saiba mais</a>')}</div>
 </section>
-<section class="historia wrap" id="historia"><img src="img/sobre-historia-fundo.jpg" alt="">
-  {intro("Nossa história", LOREM2, '<a class="btn btn-claro" href="nossas-aulas.html">Saiba mais</a>').replace('class="t2"','class="t2 claro"')}
+<section class="manifesto wrap" id="manifesto">
+  <div class="grade12">
+    <h2 class="t2 rotulo">Manifesto</h2>
+    <div class="texto">
+      {VIDEO_MANIFESTO}
+      <p class="abre rev">Nossa natureza é criadora.</p>
+      {estrofes}
+      <p class="fecha rev">A vida que queremos viver ainda está por ser criada.<br>E nossa natureza é criadora.</p>
+    </div>
+  </div>
 </section>
-<section class="secao wrap" id="direcao">
-  {intro("Direção pedagógica", "<p><strong>Giancarlo Avantaggiato</strong><br>Artista Plástico e Diretor</p><p>Formado em Design de Produto e em Arquitetura e Urbanismo, fez estudos avançados no Atelier José Paulo de Latorre e integra o coletivo de artistas Matizes.*</p>")}
-  <hr class="filete">
+<section class="historia wrap" id="historia">
+  {intro("Nossa história", HISTORIA, '<a class="btn btn-claro" href="nossas-aulas.html">Conheça nossas aulas</a>').replace('class="t2"','class="t2 claro"')}
 </section>
-{EDUCACAO}
-{LOJA_SEC}
-{NOTAS_SEC}''')
+<section class="secao wrap direcao" id="direcao">
+  {intro("Direção pedagógica", DIRECAO)}
+</section>
+{continuar()}''')
 
     # ---------------- Nossas aulas ----------------
     FORMACAO = [("Formação Básica e Contínua", "A formação segue princípios básicos como percepção visual, composição do espaço pictórico, e a luz à Forma."),
@@ -408,9 +474,8 @@ def build():
         f'''<a class="post rev" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
 <div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{tit_completo(x)}</h3><span class="pill">{x["tag"]}</span></div><p class="corpo">{x["resumo"]}</p><span class="ler">Ler texto</span></a>''' for x in TEXTOS) + f'''</div>
   <p class="vazio" hidden>Nenhum texto encontrado com esses termos.</p>
-  <hr class="filete">
 </section>
-{LOJA_SEC}''')
+{continuar(excluir=("blog",))}''')
 
     # ---------------- Textos do blog (uma página por texto) ----------------
     for x in TEXTOS:
