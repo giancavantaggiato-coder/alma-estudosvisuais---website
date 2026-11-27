@@ -87,3 +87,17 @@
     q && q.addEventListener('input', filtrar);
   }
 })();
+
+// Manifesto (Sobre): mostra o começo e abre o texto inteiro no mesmo lugar
+(function(){
+  var t = document.getElementById('manifesto-texto');
+  var b = document.querySelector('.manifesto-abrir');
+  if (!t || !b) return;
+  t.classList.add('fechado'); b.hidden = false; b.setAttribute('aria-expanded','false');
+  b.addEventListener('click', function(){
+    var aberto = t.classList.toggle('fechado') === false;
+    b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    b.textContent = aberto ? 'Recolher' : 'Ler o manifesto completo';
+    if (!aberto) document.getElementById('manifesto').scrollIntoView({behavior:'smooth'});
+  });
+})();

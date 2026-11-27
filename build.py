@@ -357,43 +357,32 @@ def build():
         VIDEO_MANIFESTO = f'<div class="larga video manifesto-video rev"><video src="img/manifesto.mp4"{capa} controls playsinline preload="metadata"></video></div>'
     else:
         VIDEO_MANIFESTO = ""
-    estrofes = "".join('<p class="estrofe rev">' + "<br>".join(v) + "</p>" for v in MANIFESTO)
-    HISTORIA = ("<p class=\"lead\">O Alma nasceu em São Caetano do Sul, no ABC Paulista, a partir da prática de atelier de Giancarlo Avantaggiato, com a ideia de reunir num mesmo lugar formação, pesquisa e experimentação em Artes Visuais.</p>"
+    estrofes = "".join("<p>" + " ".join(v) + "</p>" for v in [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:]) + \
+      "<p>A vida que queremos viver ainda está por ser criada. E nossa natureza é criadora.</p>"
+    HISTORIA = ("<p>O Alma nasceu em São Caetano do Sul, no ABC Paulista, a partir da prática de atelier de Giancarlo Avantaggiato, com a ideia de reunir num mesmo lugar formação, pesquisa e experimentação em Artes Visuais.</p>"
       "<p>A pedagogia parte da tradição da Bauhaus e do estudo da percepção visual. Todo aluno começa pelo Desenho e pela Plástica, que tratam da Luz, do Valor e da composição, e depois aprofunda o meio que escolher — aquarela, guache, acrílica, óleo, escultura ou gravura. As aulas são coletivas e o acompanhamento é individual, de modo que na mesma aula convivem pessoas em técnicas e momentos diferentes, cada uma seguindo o próprio percurso.</p>"
-      "<p>Com o tempo, o atelier passou a ser também um lugar de estudo além das aulas, com sessões de modelo vivo, encontros de história da arte, projetos especiais e visitas a exposições. Os textos do blog nascem desse mesmo estudo.</p>"
-      "<p>Hoje o Alma reúne o atelier para adultos, a loja Alma Materiais Artísticos, nascida das necessidades da própria prática, e os programas Jovens Artistas e Extensão, em preparação.*</p>")
-    FICHA = [("Graduação", "Design de Produto, Centro Universitário Belas Artes de São Paulo"),
-             ("Mestrado", "Arquitetura e Urbanismo, Centro Universitário Belas Artes de São Paulo"),
-             ("Estudos", "Atelier José Paulo de Latorre"),
-             ("Prática", "Pintura, escultura e design, há mais de 13 anos"),
-             ("Exposições", "Individuais e coletivas, em diferentes estados do Brasil"),
-             ("Obra pública", "Escultura em São Caetano do Sul"),
-             ("Coletivo", "Matizes")]
-    DIRECAO = ('<p class="nome"><strong>Giancarlo Avantaggiato</strong><br>Artista plástico e diretor pedagógico</p>'
-      '<p class="lead">Pintor, escultor e designer, dedica-se há mais de treze anos à prática artística e ao estudo da percepção visual, em particular ao modo como uma ideia ganha Forma na matéria, tema de sua pesquisa de mestrado, <em>Da Ideia à Forma</em>.</p>'
-      '<p>No Alma, responde pela direção pedagógica e pelo currículo do atelier, acompanha o percurso de cada aluno e conduz os encontros de história da arte.*</p>'
-      '<dl class="ficha">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in FICHA) + '</dl>')
+      "<p>Com o tempo, o atelier passou a ser também um lugar de estudo além das aulas, com sessões de modelo vivo, encontros de história da arte, projetos especiais e visitas a exposições. Hoje o Alma reúne o atelier para adultos, a loja Alma Materiais Artísticos, nascida das necessidades da própria prática, e os programas Jovens Artistas e Extensão, em preparação.*</p>")
+    DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor pedagógico do Alma. Há mais de treze anos trabalha entre a pintura, a escultura e o design, com mostras individuais e coletivas em diferentes estados do Brasil e uma escultura pública em São Caetano do Sul. Integra o coletivo de artistas Matizes.</p>"
+      "<p>Graduado em Design de Produto e mestre em Arquitetura e Urbanismo pelo Centro Universitário Belas Artes de São Paulo, dedica sua pesquisa à percepção visual e ao modo como uma ideia ganha Forma na matéria, tema de seu mestrado, <em>Da Ideia à Forma</em>. No Alma, responde pelo currículo do atelier e acompanha o percurso de cada aluno.*</p>")
     pagina("sobre.html", "Sobre · Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
   <p>Toda forma que vemos é resultado de uma operação: distribuição de luz, organização de valores, articulação de espaços positivos e negativos no campo. O olho não recebe uma imagem pronta — ele a constrói. O Alma forma o domínio dessa construção e o faz por <em>três</em> frentes que partem da mesma convicção: <em>a percepção visual como forma de compreensão do mundo.</em></p></section>
-<section class="wrap sobre-topo">
-  <div class="larga sobre-foto rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
-</section>
 <section class="manifesto wrap" id="manifesto">
-  <div class="grade12">
-    <h2 class="t2 rotulo">Manifesto</h2>
-    <div class="texto">
+  <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
+  <div class="duas apos-cab">
+    <h2 class="t2 claro rev">Manifesto</h2>
+    <div class="direita">
       {VIDEO_MANIFESTO}
-      <p class="abre rev">Nossa natureza é criadora.</p>
-      {estrofes}
-      <p class="fecha rev">A vida que queremos viver ainda está por ser criada.<br>E nossa natureza é criadora.</p>
+      <div class="manifesto-texto rev" id="manifesto-texto">{estrofes}</div>
+      <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="true" hidden>Ler o manifesto completo</button>
     </div>
   </div>
 </section>
-<section class="historia wrap" id="historia">
-  {intro("Nossa história", HISTORIA, '<a class="btn btn-claro" href="nossas-aulas.html">Conheça nossas aulas</a>').replace('class="t2"','class="t2 claro"')}
+<section class="secao wrap" id="historia">
+  {intro("Nossa história", HISTORIA, '<a class="btn btn-preto" href="nossas-aulas.html">Conheça nossas aulas</a>')}
+  <hr class="filete">
 </section>
-<section class="secao wrap direcao" id="direcao">
+<section class="secao wrap" id="direcao">
   {intro("Direção pedagógica", DIRECAO)}
 </section>
 {continuar()}''')
