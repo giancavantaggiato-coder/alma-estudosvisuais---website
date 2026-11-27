@@ -38,43 +38,77 @@ def nav(atual, solida=False):
 </aside>'''
 
 COMECAR = '''<section class="comecar wrap" id="comecar">
-  <h2 class="t2 rev">Sua formação começa onde você está*</h2>
-  <p class="corpo rev">Entre em contato e desenvolva sua percepção, sua técnica e sua produção artística a partir de um percurso acompanhado de forma individual. Na aula experimental, você conhece o atelier, a turma e o modo de trabalho antes de decidir. Preencha o formulário de entrada e combinamos o dia pelo WhatsApp.*</p>
-  <div class="botoes rev"><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div>
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa onde você está*</h2><div class="direita"><div class="corpo"><p>Entre em contato e desenvolva sua percepção, sua técnica e sua produção artística a partir de um percurso acompanhado de forma individual. Na aula experimental, você conhece o atelier, a turma e o modo de trabalho antes de decidir. Preencha o formulário de entrada e combinamos o dia pelo WhatsApp.*</p></div><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div>
 </section>'''
 
-RODAPE = f'''<footer class="rodape wrap">
-  <div class="novidades">
-    <h2 class="t2">Acompanhe as novidades</h2>
-    <p class="novidades__txt">Workshops, textos novos e a agenda do atelier, direto no seu e-mail.*</p>
-    <div>
-      <form class="form-linha" data-form="novidades" novalidate>
-        <label class="sr" for="mail-n">Seu e-mail</label>
-        <input class="campo" id="mail-n" name="email" type="email" autocomplete="email" placeholder="Digite seu e-mail" required>
-        <button class="btn btn-claro" type="submit">Se inscrever</button>
+SETA_EXT = '<svg class="seta-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+
+# Acompanhe + rodapé: mesma estrutura da loja Alma Materiais Artísticos (seções alma-acompanhe e alma-rodape do tema),
+# com as informações do Centro de Estudos Visuais.
+ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
+  <div class="acomp__grade">
+    <div class="acomp__painel acomp__painel--redes">
+      <p class="acomp__rot">Acompanhe</p>
+      <ul class="acomp__redes" role="list">
+        <li><a class="acomp__rede" href="https://www.instagram.com/alma.estudosvisuais/" target="_blank" rel="noopener"><span>Instagram</span>{SETA_EXT}</a></li>
+        <li><a class="acomp__rede" href="https://wa.me/5511993196228" target="_blank" rel="noopener"><span>WhatsApp</span>{SETA_EXT}</a></li>
+        <li><a class="acomp__rede" href="{LOJA}" target="_blank" rel="noopener"><span>Loja</span>{SETA_EXT}</a></li>
+      </ul>
+    </div>
+    <div class="acomp__painel acomp__painel--news">
+      <div class="acomp__topo">
+        <p class="acomp__rot">Newsletter</p>
+        <h2 class="acomp__titulo">Acompanhe as novidades</h2>
+        <p class="acomp__chamada">Workshops, textos novos e a agenda do atelier, direto no seu e-mail.*</p>
+      </div>
+      <form class="acomp__form" data-form="novidades" novalidate>
+        <div class="acomp__campos">
+          <label><span class="sr">Nome</span><input class="acomp__input" name="nome" autocomplete="given-name" placeholder="Nome"></label>
+          <label><span class="sr">E-mail</span><input class="acomp__input" name="email" type="email" autocomplete="email" placeholder="E-mail" required></label>
+        </div>
+        <div class="acomp__fim">
+          <button class="acomp__enviar" type="submit">Inscrever</button>
+          <p class="acomp__termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso</a>.</p>
+          <p class="aviso acomp__termos" role="status"></p>
+        </div>
       </form>
-      <p class="termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso</a>.</p>
-      <p class="aviso" role="status"></p>
     </div>
   </div>
-  <div class="contatos">
-    <div>
-      <strong>Alma Centro de Estudos Visuais</strong>
-      <p>Rua São Paulo, 864<br>São Caetano do Sul, São Paulo - Brasil</p>
-      <p>CNPJ&nbsp; 66.843.784/0001-28</p>
+</section>'''
+
+INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas Aulas"), ("blog.html", "Blog"),
+        ("faca-parte.html", "Faça Parte"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições")]
+def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+
+RODAPE = f'''{ACOMPANHE}
+<footer class="rod">
+  <div class="wrap rod__in">
+    <div class="rod__linha rod__sobre">
+      <a class="rod__marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
+      <p class="rod__rot">Sobre o Alma</p>
+      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de Desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.*</p>
+      <a class="rod__a rod__mais" href="{LOJA}" target="_blank" rel="noopener">Conheça a loja{SETA_EXT}</a>
     </div>
-    <div>
-      <p><strong>Contato</strong><br><a href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a></p>
-      <p><strong>Loja</strong><br><a href="mailto:loja@almaestudosvisuais.com.br">loja@almaestudosvisuais.com.br</a></p>
+    <div class="rod__linha">
+      <p class="rod__rot">Atendimento</p>
+      <div class="rod__lista">
+        <a class="rod__a" href="https://wa.me/5511993196228" target="_blank" rel="noopener" aria-label="WhatsApp do atelier, 11 99319-6228">WhatsApp</a>
+        <a class="rod__a" href="mailto:contato@almaestudosvisuais.com.br" aria-label="E-mail do atelier, contato@almaestudosvisuais.com.br">E-mail</a>
+      </div>
+    </div>
+    <div class="rod__linha">
+      <p class="rod__rot">Endereço</p>
+      <div class="rod__lista"><a class="rod__a" href="contato.html">Rua São Paulo, 864<br>São Caetano do Sul – SP, 09530-211</a></div>
+    </div>
+    <nav class="rod__linha" aria-label="Informações">
+      <p class="rod__rot">Informações</p>
+      <ul class="rod__info" role="list">{"".join(f'<li><a class="rod__a" href="{h}"{_ext(h)}>{t}</a></li>' for h, t in INFO)}</ul>
+    </nav>
+    <div class="rod__base">
+      <p class="rod__legal">© 2026 Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28. Rua São Paulo, 864, São Caetano do Sul – SP, 09530-211. <a class="rod__a" href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a></p>
+      <a class="rod__topo" href="#" data-topo>Voltar ao topo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </div>
   </div>
-  <nav class="links" aria-label="Rodapé">
-    <a href="index.html">Início</a><a href="sobre.html">Sobre nós</a>
-    <a href="mailto:loja@almaestudosvisuais.com.br?subject=Atacado">Atacado</a>
-    <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos e Condições</a>
-    <a href="{LOJA}/policies/shipping-policy" target="_blank" rel="noopener">Envio e Entrega</a>
-    <a href="{APP}" target="_blank" rel="noopener">App do aluno</a>
-  </nav>
 </footer>'''
 
 def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True):

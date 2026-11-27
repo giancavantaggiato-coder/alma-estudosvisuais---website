@@ -30,7 +30,7 @@ button,input,textarea{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Grade de 12 colunas ---------- */
-.grade12,.duas,.form-linha,.rodape .contatos,.faixa .lin,.hero .chamada{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.grade12,.duas,.form-linha,.faixa .lin,.hero .chamada{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 .duas > *:first-child{grid-column:1 / span 5}       /* título: colunas 1–5 */
 .duas > *:last-child{grid-column:7 / -1}            /* lado: colunas 7–12 */
 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gap)}
@@ -137,34 +137,83 @@ button,input,textarea{font:inherit;color:inherit}
 .meta .cat{font-weight:500}
 .meta time{color:var(--texto-card)}
 
-/* ---------- Como começar ---------- */
-.comecar{background:var(--claro2);padding-top:calc(var(--r) * .75);padding-bottom:var(--r)}
-.comecar p.corpo{color:var(--texto);max-width:65ch;margin-top:16px}
-.comecar .botoes{margin-top:32px}
-.form-linha{margin-top:32px;align-items:center;row-gap:12px}
-.form-linha .campo{grid-column:1 / span 6}
-.form-linha .btn{grid-column:7 / span 3;justify-self:start;min-height:44px}
+/* ---------- Como começar (mesmo padrão título à esquerda, texto e botão à direita) ---------- */
+.comecar{background:var(--claro2);padding-top:var(--r);padding-bottom:var(--r)}
+.comecar .corpo{max-width:65ch}
 .campo{height:44px;border:1px solid #8C8B7A;background:transparent;padding:0 14px;font-size:.875rem;line-height:1.4;width:100%;border-radius:0;outline:none}
 .campo::placeholder{color:var(--cinza)}
 .campo:focus{border-color:var(--preto)}
 .aviso{font-size:.75rem;line-height:1.4;margin-top:8px;min-height:17px}
 
-/* ---------- Rodapé ---------- */
-.rodape{background:var(--preto);color:var(--claro);padding-top:calc(var(--r) * .75);padding-bottom:40px;font-size:.875rem;line-height:1.6}
-.rodape .novidades{display:flex;flex-direction:column;gap:0}
-.rodape .campo{border-color:var(--claro3);color:var(--claro)}
-.rodape .campo::placeholder{color:var(--claro3)}
-.rodape .campo:focus{border-color:var(--claro)}
-.rodape .btn{background:var(--claro);border-color:var(--claro);color:var(--preto)}
-.rodape .termos{font-size:.75rem;line-height:1.4;margin-top:8px;color:var(--texto-claro)}
-.rodape .contatos{row-gap:24px;margin-top:var(--r);padding-top:calc(var(--r) * .75);border-top:1px solid var(--linha-escura)}
-.rodape .contatos > div:first-child{grid-column:1 / span 5}
-.rodape .contatos > div:last-child{grid-column:7 / -1}
-.rodape .contatos > div{display:flex;flex-direction:column;gap:12px}
-.rodape strong{font-weight:500}
-.rodape .links{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:var(--r);font-size:.75rem;line-height:1.4}
-.rodape .links a{text-decoration:none;color:var(--texto-claro)}
-.rodape .links a:hover{color:var(--claro);text-decoration:underline;text-underline-offset:4px}
+/* ---------- Acompanhe (como alma-acompanhe da loja) ---------- */
+.acomp{padding-top:var(--r);padding-bottom:var(--r)}
+.acomp__grade{display:grid;grid-template-columns:1fr;gap:20px}
+.acomp__painel{display:flex;flex-direction:column;gap:20px;padding:28px 24px;background:var(--f-painel);color:var(--t-painel)}
+.acomp__painel--redes{--f-painel:#5C5B52;--t-painel:var(--claro)}
+.acomp__painel--news{--f-painel:var(--preto);--t-painel:var(--claro);justify-content:space-between}
+.acomp__rot{font-size:.8125rem;line-height:1.3;opacity:.85}
+.acomp__redes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.acomp__rede{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.2;letter-spacing:-.01em;transition:opacity .2s ease}
+.acomp__rede .seta-ext{width:.55em;height:.55em;flex-shrink:0;opacity:0;transform:translate(-4px,4px);transition:opacity .2s ease,transform .2s ease}
+.acomp__redes:hover .acomp__rede,.acomp__redes:focus-within .acomp__rede{opacity:.4}
+.acomp__redes .acomp__rede:hover,.acomp__redes .acomp__rede:focus-visible{opacity:1;outline:none}
+.acomp__rede:hover .seta-ext,.acomp__rede:focus-visible .seta-ext{opacity:1;transform:none}
+@media (hover:none){.acomp__rede .seta-ext{opacity:1;transform:none}}
+.acomp__topo{display:flex;flex-direction:column;gap:12px}
+.acomp__titulo{font-weight:500;font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.15;letter-spacing:-.01em}
+.acomp__chamada{max-width:40ch;font-size:.875rem;line-height:1.45;opacity:.8}
+.acomp__form{display:flex;flex-direction:column;gap:24px}
+.acomp__campos{display:flex;flex-direction:column;gap:12px}
+.acomp__campos label{display:block}
+.acomp__input{-webkit-appearance:none;appearance:none;width:100%;height:44px;padding:0;border:0;border-bottom:1px solid rgb(254 252 230 / .45);border-radius:0;background:transparent;color:var(--claro);font-size:.875rem;outline:none}
+.acomp__input::placeholder{color:var(--claro);opacity:.55}
+.acomp__input:focus{border-bottom-color:var(--claro)}
+.acomp__fim{display:flex;flex-direction:column;gap:10px}
+.acomp__enviar{width:100%;min-height:44px;padding:0 20px;border:0;border-radius:2px;background:var(--claro);color:var(--preto);font-size:.875rem;cursor:pointer;transition:opacity .2s ease}
+.acomp__enviar:hover{opacity:.88}
+.acomp__termos{font-size:.75rem;line-height:1.4;opacity:.6;margin:0;min-height:0}
+.acomp__termos:empty{display:none}
+@media (min-width:990px){
+  .acomp__grade{grid-template-columns:1fr 1fr}
+  .acomp__painel{min-height:clamp(320px,26vw,380px);padding:32px}
+}
+
+/* ---------- Rodapé (como alma-rodape da loja) ---------- */
+.rod{background:var(--preto);color:var(--claro)}
+.rod__in{padding-top:56px;padding-bottom:20px;display:flex;flex-direction:column}
+.rod p{margin:0}
+.rod__rot{font-size:.8125rem;opacity:.55;margin-bottom:8px}
+.rod__linha{display:flex;flex-direction:column;gap:8px;padding:20px 0 24px;border-top:1px solid rgb(254 252 230 / .22)}
+.rod__sobre{border-top:0;padding-top:0;padding-bottom:40px}
+.rod__marca{display:block;color:inherit;line-height:0;width:100%;max-width:520px;margin-bottom:32px}
+.rod__marca svg{display:block;width:100%;height:auto}
+.rod__sobre-texto{font-size:clamp(1.1875rem,1.6vw,1.5rem);line-height:1.35;letter-spacing:-.005em;max-width:34ch}
+.rod__a{color:inherit;text-decoration:none;align-self:flex-start;background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat;transition:background-size .3s ease;padding-bottom:1px}
+.rod__a:hover,.rod__a:focus-visible{background-size:100% 1px;outline:none}
+.rod__mais{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:.9375rem}
+.rod__mais .seta-ext{width:12px;height:12px}
+.rod__lista{display:flex;flex-direction:column;gap:6px;font-size:.9375rem}
+.rod__info{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:6px;font-size:.9375rem}
+.rod__base{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.rod__legal{font-size:.75rem;line-height:1.45;opacity:.5}
+.rod__legal .rod__a{display:inline}
+.rod__topo{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:8px;padding-top:12px;border-top:1px solid rgb(254 252 230 / .22);color:inherit;text-decoration:none;font-size:.875rem;opacity:.85;transition:opacity .2s ease}
+.rod__topo:hover{opacity:1}
+.rod__topo svg{width:18px;height:18px;transition:transform .2s ease}
+.rod__topo:hover svg{transform:translateY(-3px)}
+@media (min-width:990px){
+  .rod__in{padding-top:64px;padding-bottom:24px}
+  .rod__linha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding:20px 0 28px}
+  .rod__linha > .rod__rot{grid-column:1 / 7;grid-row:1 / span 3;margin:0;font-size:.875rem;opacity:.6}
+  .rod__linha > :not(.rod__rot){grid-column:7 / 13}
+  .rod__sobre{padding:0 0 44px}
+  .rod__sobre > .rod__marca{grid-column:1 / 6;grid-row:1 / 4;margin:0;padding-top:4px;max-width:none}
+  .rod__sobre > .rod__rot{grid-column:7 / 13;grid-row:1;margin-bottom:16px}
+  .rod__sobre > .rod__sobre-texto{grid-row:2;font-size:1.0625rem;line-height:1.55;letter-spacing:0;max-width:54ch}
+  .rod__sobre > .rod__mais{grid-row:3;justify-self:start;margin-top:20px;font-size:.875rem}
+  .rod__lista,.rod__info{font-size:1.0625rem}
+}
+@media (prefers-reduced-motion:reduce){.rod__a,.rod__topo svg,.acomp__rede,.acomp__rede .seta-ext{transition:none}}
 
 /* ---------- Sobre ---------- */
 .sobre-topo{padding-bottom:0}
@@ -241,7 +290,6 @@ button,input,textarea{font:inherit;color:inherit}
 @media (max-width:989px){
   .duas > *:first-child,.duas > *:last-child,
   .hero h1,.hero .botoes,.faixa .txt,.faixa .botoes,
-  .rodape .contatos > div:first-child,.rodape .contatos > div:last-child,
   .form-linha .campo,.form-linha .btn,
   .formulario .grade > .col:first-child,.formulario .grade > .col:last-child{grid-column:1 / -1}
   .duas{row-gap:16px}
@@ -268,7 +316,6 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ---------- Selo e newsletter ---------- */
 .selo{font-size:.75rem;line-height:1.4;font-weight:500}
-.rodape .novidades__txt{color:var(--claro3);margin:12px 0 24px}
 .corpo strong{font-weight:500;color:var(--preto)}
 
 /* ---------- Seção escura (quebra) ---------- */

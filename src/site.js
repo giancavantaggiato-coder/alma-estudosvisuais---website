@@ -101,3 +101,8 @@
     if (!aberto) document.getElementById('manifesto').scrollIntoView({behavior:'smooth'});
   });
 })();
+
+// Rodapé: voltar ao topo
+document.querySelectorAll('[data-topo]').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+});
