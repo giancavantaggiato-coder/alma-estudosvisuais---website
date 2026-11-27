@@ -375,7 +375,7 @@ def build():
       ["Criamos e recriamos mundos, visões, valores.", "Superamos realidades e, a partir delas, fundamos outras.", "Cada criação se ergue sobre a anterior.", "E assim o mundo se configurou."],
       ["Vivemos tempos de aceleração.", "A cada época entregamos às máquinas uma parte de nós.", "Primeiro, a força do corpo. Depois, o cálculo, a memória.", "Agora, o próprio pensamento.", "Produzimos mais, com menos.", "E tudo o que se constrói é passageiro."],
       ["Mas olhamos ao redor, e pouco dessas grandes mudanças nos é devolvido.", "Num mundo utilitário, medido pelo rendimento e pela velocidade,", "a Arte parece não servir a fim algum.", "Como o amor. Como uma boa conversa.", "Mas aquilo que é um fim em si mesmo dá sentido a todo o resto."],
-      ["Olhamos para trás com saudosismo.", "Os grandes nomes do passado parecem distantes de quem somos,", "como se criar fosse um dom extinto."],
+      ["E quando olhamos para trás com saudosismo, os grandes nomes do passado parecem distantes de quem somos, como se criar fosse um dom extinto."],
       ["E, no entanto, nunca o passado esteve tão presente.", "Nunca pudemos aprender tanto com ele."],
       ["Ainda assim, perdemos a confiança na própria percepção.", "Justamente aquilo que nos torna tão humanos."],
       ["Mas a força que configurou o mundo segue em nós. À espera de movimento.", "Pede que voltemos a confiar no que percebemos,", "nos sentidos ao nosso alcance."],
