@@ -444,3 +444,31 @@ button,input,textarea{font:inherit;color:inherit}
 @media (max-width:749px){
   .continuar .tres.dois{grid-template-columns:1fr}
 }
+
+/* ---------- Colunas numeradas (percurso, como estudamos) ---------- */
+.secao--filete{border-top:1px solid var(--linha)}
+.wrap.secao--filete{border-top:0;background:linear-gradient(var(--linha),var(--linha)) var(--px) 0 / calc(100% - 2 * var(--px)) 1px no-repeat}
+.colunas{list-style:none;margin-bottom:0;padding:0;display:grid;gap:32px var(--gap)}
+.colunas--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.colunas--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.coluna{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--preto)}
+.coluna__num{font-size:.75rem;line-height:1.4;font-weight:500;font-variant-numeric:tabular-nums;margin-bottom:28px}
+.coluna .corpo{max-width:40ch}
+#percurso .larga.video{margin-top:var(--r)}
+
+/* ---------- Trabalhos de alunos ---------- */
+#trabalhos .trabalhos{margin-top:32px}
+
+/* ---------- Na prática ---------- */
+.numeros{margin-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px var(--gap)}
+.numero{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--preto)}
+.numero dt{font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;font-weight:500;letter-spacing:-.03em;color:var(--preto)}
+.numero dd{margin:0;font-size:.875rem;line-height:1.5;color:var(--texto);max-width:30ch}
+
+@media (max-width:989px){
+  .colunas--4,.colunas--3,.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:749px){
+  .colunas--4,.colunas--3,.numeros{grid-template-columns:1fr}
+  .coluna__num{margin-bottom:12px}
+}

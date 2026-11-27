@@ -177,7 +177,10 @@ INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários que têm
 # Enquanto não existir, aparece a foto escurecida com "Em breve", no mesmo padrão dos cartões.
 def video_percurso():
     capa = "img/hero-inicio.jpg"
-    if os.path.exists(os.path.join(RAIZ, "img", "percurso.mp4")):
+    # Só entra quando houver o vídeo de verdade (o arquivo atual é um vídeo vazio, de poucos KB)
+    v = os.path.join(RAIZ, "img", "percurso.mp4")
+    if not os.path.exists(v) or os.path.getsize(v) < 200_000: return ""
+    if True:
         return f'''<div class="larga video apos-cab rev"><video src="img/percurso.mp4" controls playsinline preload="metadata"></video></div>'''
     return f'''<div class="larga video video--breve apos-cab rev"><img src="{capa}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>'''
 
@@ -185,8 +188,9 @@ def frentes(qual):
     def cartao(img, t, d):
         chave = "jovens" if t == "Jovens Artistas" else "extensao"
         if t == "Nosso atelier":
-            return f'''<div class="frente rev"><a class="foto" href="{FRENTE_LINK[t]}" aria-label="{t}"><img src="img/{img}" alt="" loading="lazy"></a>
-<div class="txt"><h3 class="t3"><a href="{FRENTE_LINK[t]}">{t}</a></h3><p class="corpo">{d}</p></div>
+            lk = "#percurso" if qual == "aulas" else FRENTE_LINK[t]
+            return f'''<div class="frente rev"><a class="foto" href="{lk}" aria-label="{t}"><img src="img/{img}" alt="" loading="lazy"></a>
+<div class="txt"><h3 class="t3"><a href="{lk}">{t}</a></h3><p class="corpo">{d}</p></div>
 <div class="acao"><a class="btn btn-preto" href="faca-parte.html">Tenho interesse</a></div></div>'''
         return f'''<div class="frente frente--breve rev"><div class="foto"><img src="img/{img}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>
 <div class="txt"><h3 class="t3">{t}</h3><p class="corpo">{d}</p></div>
@@ -440,43 +444,47 @@ def build():
     def acordeao(itens, abrir_primeiro=True):
         return '<div class="acordeao">' + "".join(
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
+    def colunas(itens, n):
+        return f'<ol class="colunas colunas--{n} apos-cab">' + "".join(
+            f'<li class="coluna rev"><span class="coluna__num">{i:02d}</span><h3 class="t3">{t}</h3><p class="corpo">{d}</p></li>' for i, (t, d) in enumerate(itens, 1)) + '</ol>'
+    PRATICA = [("3 h", "de duração em cada aula, no atelier"),
+               ("até 8", "pessoas por turma, com acompanhamento individual"),
+               ("2 turnos", "à noite durante a semana e à tarde aos sábados"),
+               ("R$ 420", "por mês para uma aula semanal; outras frequências na aula experimental")]
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
-<section class="secao wrap" id="frentes">{frentes("aulas")}<hr class="filete"></section>
-<section class="secao wrap" id="percurso">
+<section class="secao wrap" id="frentes">{frentes("aulas")}</section>
+<section class="secao wrap secao--filete" id="percurso">
   {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>")}
+  {colunas(PERCURSO, 4)}
   {video_percurso()}
-  <hr class="filete">
 </section>
-<section class="secao wrap">
-  {intro(FORMACAO[0][0], "<p>" + FORMACAO[0][1] + "</p>")}
-  <hr class="filete">
-</section>
-<section class="secao wrap">
-  {intro(FORMACAO[1][0], "<p>" + FORMACAO[1][1] + "</p>")}
-  <hr class="filete">
-</section>
-<section class="secao wrap">
-  {intro(FORMACAO[2][0], "<p>" + FORMACAO[2][1] + "</p>")}
+<section class="secao wrap secao--filete" id="formacao">
+  {intro("Como estudamos", "<p>Uma formação de atelier, em que a base é comum e o caminho é de cada um.*</p>")}
+  {colunas(FORMACAO, 3)}
 </section>
 <section class="secao wrap escuro" id="ensino">
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
   {acordeao(ENSINO)}
 </section>
-<section class="secao" id="trabalhos">
-  <h2 class="t2 wrap rev">Trabalhos de Alunos</h2>
-  <div class="tres trabalhos wrap">
-    <figure><img src="img/trabalho-1.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
-    <figure><img src="img/trabalho-2.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
-    <figure><img src="img/trabalho-3.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
+<section class="secao wrap" id="trabalhos">
+  {intro("Trabalhos de alunos", "<p>Estudos e obras produzidos no atelier, em diferentes meios e momentos do percurso.*</p>")}
+  <div class="tres trabalhos">
+    <figure class="rev"><img src="img/trabalho-1.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
+    <figure class="rev"><img src="img/trabalho-2.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
+    <figure class="rev"><img src="img/trabalho-3.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
   </div>
-  <div class="wrap"><hr class="filete"></div>
 </section>
-<section class="secao wrap" id="faq">
-  {intro("FAQ", "<p>O que mais nos perguntam antes da primeira aula. Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
-  {acordeao(FAQ)}
-</section>''')
+<section class="secao wrap secao--filete" id="pratica">
+  {intro("Na prática", "<p>Como se organizam as aulas no atelier, em São Caetano do Sul.*</p>", '<a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a>')}
+  <dl class="numeros apos-cab">{"".join(f'<div class="numero rev"><dt>{n}</dt><dd>{d}</dd></div>' for n, d in PRATICA)}</dl>
+</section>
+<section class="secao wrap secao--filete" id="faq">
+  {intro("Perguntas frequentes", "<p>O que mais nos perguntam antes da primeira aula. Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
+  {acordeao(FAQ, abrir_primeiro=False)}
+</section>
+{continuar(excluir=("aulas",))}''')
 
     # ---------------- Blog ----------------
     TAGS = sorted({x["tag"] for x in TEXTOS})
