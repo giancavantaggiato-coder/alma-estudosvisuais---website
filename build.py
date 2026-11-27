@@ -449,37 +449,34 @@ def build():
     def itens(lista):
         return '<ul class="itens" role="list">' + "".join(
             f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></li>' for t, d in lista) + '</ul>'
-    # Faixa de informações logo abaixo da abertura: mesmo componente da loja (alma-beneficios)
-    BENEF = [("Aula experimental", "Conheça o atelier e a turma antes de decidir"),
-             ("Turmas de até 8 pessoas", "Aula coletiva, acompanhamento individual"),
-             ("Aulas de 3 horas", "À noite durante a semana e à tarde aos sábados"),
-             ("A partir de R$ 420 por mês", "Uma aula por semana")]
+    ENSINO_TODOS = ENSINO + FORMACAO[1:]
+    FAQ_AULAS = FAQ[:4] + [("Como são as turmas?", "Turmas de até 8 pessoas, à noite durante a semana e à tarde aos sábados. Cada aula dura 3 horas.*")] + FAQ[4:]
+    PREPARO = [("Jovens Artistas", FRENTES_TXT["aulas"][1][2]), ("Extensão", FRENTES_TXT["aulas"][2][2])]
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
-<div class="benef wrap"><ul class="benef__lista" role="list">{"".join(f'<li class="benef__item"><span class="benef__titulo">{t}</span><span class="benef__texto">{d}</span></li>' for t, d in BENEF)}</ul></div>
-<section class="secao wrap" id="frentes">
-  {intro("Três frentes", "<p>O atelier para adultos, aberto o ano todo, e dois programas em preparação, para crianças e adolescentes e para atividades fora do atelier.*</p>")}
-  <div class="apos-cab">{frentes("aulas")}</div>
-  <hr class="filete">
+<section class="aulas-foto">
+  <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO))}
   {video_percurso()}
-  <hr class="filete">
-</section>
-<section class="secao wrap" id="formacao">
-  {intro("Como estudamos", "<p>Uma formação de atelier, em que a base é comum e o caminho é de cada um.*</p>", itens(FORMACAO))}
 </section>
 <section class="secao wrap escuro" id="ensino">
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
-  {acordeao(ENSINO)}
+  {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
+</section>
+<section class="secao wrap" id="preparo">
+  {intro("Em preparação", "<p>Dois programas ampliam o atelier, um para crianças e adolescentes e outro com atividades abertas fora do espaço interno do Alma. Deixe seu e-mail para saber quando abrirem.*</p>",
+    itens(PREPARO) + '''<form class="avise avise--larga" data-form="aviso" novalidate><input type="hidden" name="interesse" value="Jovens Artistas e Extensão">
+<label class="sr" for="avise-preparo">Seu e-mail</label><input class="campo" id="avise-preparo" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
+<button class="btn btn-preto" type="submit">Avise-me</button><p class="aviso" role="status"></p></form>''')}
+  <hr class="filete">
 </section>
 <section class="secao wrap" id="faq">
-  {intro("Perguntas frequentes", "<p>O que mais nos perguntam antes da primeira aula. Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
-  {acordeao(FAQ, abrir_primeiro=False)}
-</section>
-{continuar(excluir=("aulas",))}''')
+  {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
+  {acordeao(FAQ_AULAS, abrir_primeiro=False)}
+</section>''')
 
     # ---------------- Blog ----------------
     TAGS = sorted({x["tag"] for x in TEXTOS})

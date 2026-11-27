@@ -463,3 +463,12 @@ button,input,textarea{font:inherit;color:inherit}
   .benef__lista{grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0}
   .benef__item + .benef__item{border-left:1px solid var(--linha);padding-left:var(--gap)}
 }
+
+/* Nossas aulas: foto larga logo após a abertura, sobre o preto */
+.aulas-foto{background:linear-gradient(var(--preto) 50%,transparent 50%);padding-left:max(var(--px), calc((100% - var(--largura)) / 2));padding-right:max(var(--px), calc((100% - var(--largura)) / 2))}
+.aulas-foto img{filter:grayscale(1);object-position:50% 40%}
+.avise--larga{flex-wrap:wrap;width:100%;max-width:65ch;margin-top:24px}
+.avise--larga .campo{height:44px}
+.avise--larga .btn{min-height:44px;min-width:144px}
+.avise--larga .aviso{flex-basis:100%;margin-top:0}
+.avise--larga .aviso:empty{display:none}
