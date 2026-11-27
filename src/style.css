@@ -483,3 +483,16 @@ button,input,textarea{font:inherit;color:inherit}
 .preparo__item .aviso:empty{display:none}
 .preparo .avise .campo{border-color:#8C8B7A}
 @media (max-width:749px){ .preparo__item,.preparo__item + .preparo__item{grid-column:1 / -1} }
+
+/* ---------- Cabeçalho das páginas internas: mesma estrutura e escala da loja
+   (título à esquerda nas colunas 1–5, texto à direita a partir da coluna 7; título em Host Grotesk 500, 26/32 px) ---------- */
+.abertura{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:16px;align-items:start;text-align:left;padding-top:calc(72px + var(--r) * 1.1);padding-bottom:var(--r)}
+.abertura > h1{grid-column:1 / span 5;font-size:1.625rem;line-height:1.15;letter-spacing:-.015em}
+.abertura > :not(h1){grid-column:7 / -1}
+.abertura h1 + p{max-width:65ch;margin:0;font-size:.875rem;line-height:1.6}
+.abertura .busca{max-width:none;margin:16px 0 0;text-align:left}
+.abertura .tags{justify-content:flex-start;margin-top:16px}
+@media (min-width:990px){ .abertura > h1{font-size:2rem} }
+@media (max-width:989px){ .abertura > h1,.abertura > :not(h1){grid-column:1 / -1} }
+@media (max-width:860px){ .abertura{padding-top:calc(56px + var(--r) * .9)} }
+.contagem{text-align:left;font-size:1rem;line-height:1.3;font-weight:500;letter-spacing:0;color:var(--texto-card)}
