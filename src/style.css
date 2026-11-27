@@ -138,7 +138,7 @@ button,input,textarea{font:inherit;color:inherit}
 .meta time{color:var(--texto-card)}
 
 /* ---------- Como começar (mesmo padrão título à esquerda, texto e botão à direita) ---------- */
-.comecar{background:var(--claro2);padding-top:var(--r);padding-bottom:var(--r)}
+.comecar{background:var(--claro2);padding-top:calc(var(--r) * .7);padding-bottom:calc(var(--r) * .7)}
 .comecar .corpo{max-width:65ch}
 .campo{height:44px;border:1px solid #8C8B7A;background:transparent;padding:0 14px;font-size:.875rem;line-height:1.4;width:100%;border-radius:0;outline:none}
 .campo::placeholder{color:var(--cinza)}

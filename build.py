@@ -38,7 +38,7 @@ def nav(atual, solida=False):
 </aside>'''
 
 COMECAR = '''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><h2 class="t2">Sua formação começa onde você está*</h2><div class="direita"><div class="corpo"><p>Entre em contato e desenvolva sua percepção, sua técnica e sua produção artística a partir de um percurso acompanhado de forma individual. Na aula experimental, você conhece o atelier, a turma e o modo de trabalho antes de decidir. Preencha o formulário de entrada e combinamos o dia pelo WhatsApp.*</p></div><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div>
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.*</p></div><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div>
 </section>'''
 
 SETA_EXT = '<svg class="seta-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
