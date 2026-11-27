@@ -449,9 +449,9 @@ def build():
     def itens(lista):
         return '<ul class="itens" role="list">' + "".join(
             f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></li>' for t, d in lista) + '</ul>'
-    ENSINO_TODOS = ENSINO + FORMACAO[1:]
+    ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
     FAQ_AULAS = FAQ[:4] + [("Como são as turmas?", "Turmas de até 8 pessoas, à noite durante a semana e à tarde aos sábados. Cada aula dura 3 horas.*")] + FAQ[4:]
-    PREPARO = [("Jovens Artistas", FRENTES_TXT["aulas"][1][2]), ("Extensão", FRENTES_TXT["aulas"][2][2])]
+    PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes.*"), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.*")]
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
@@ -466,16 +466,14 @@ def build():
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
-<section class="secao wrap" id="preparo">
-  {intro("Em preparação", "<p>Dois programas ampliam o atelier, um para crianças e adolescentes e outro com atividades abertas fora do espaço interno do Alma. Deixe seu e-mail para saber quando abrirem.*</p>",
-    itens(PREPARO) + '''<form class="avise avise--larga" data-form="aviso" novalidate><input type="hidden" name="interesse" value="Jovens Artistas e Extensão">
-<label class="sr" for="avise-preparo">Seu e-mail</label><input class="campo" id="avise-preparo" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
-<button class="btn btn-preto" type="submit">Avise-me</button><p class="aviso" role="status"></p></form>''')}
-  <hr class="filete">
-</section>
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
   {acordeao(FAQ_AULAS, abrir_primeiro=False)}
+</section>
+<section class="secao wrap preparo" id="preparo">
+  <p class="selo">Em preparação</p>
+  <div class="preparo__grade">{"".join(f'''<div class="preparo__item rev"><h2 class="t3">{t}</h2><p class="corpo">{d}</p>
+<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p></div>''' for k, t, d in PREPARO)}</div>
 </section>''')
 
     # ---------------- Blog ----------------

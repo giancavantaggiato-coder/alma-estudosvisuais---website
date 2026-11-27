@@ -472,3 +472,11 @@ button,input,textarea{font:inherit;color:inherit}
 .avise--larga .btn{min-height:44px;min-width:144px}
 .avise--larga .aviso{flex-basis:100%;margin-top:0}
 .avise--larga .aviso:empty{display:none}
+
+/* Nossas aulas: programas em preparação, compactos, lado a lado */
+.preparo{border-top:1px solid var(--linha);padding-top:calc(var(--r) * .6);padding-bottom:calc(var(--r) * .8);background:linear-gradient(var(--linha),var(--linha)) var(--px) 0 / calc(100% - 2 * var(--px)) 1px no-repeat;border-top:0}
+.preparo__grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap);margin-top:20px}
+.preparo__item{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.preparo__item .corpo{margin-bottom:10px}
+.preparo__item .aviso:empty{display:none}
+@media (max-width:749px){ .preparo__grade{grid-template-columns:1fr} }
