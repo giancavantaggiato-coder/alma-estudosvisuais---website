@@ -37,9 +37,10 @@ def nav(atual, solida=False):
   <a class="btn btn-claro loja-m" href="faca-parte.html">Faça Parte</a>
 </aside>'''
 
-def comecar_html(extra=""):
+def comecar_html(extra="", botao=True):
+    btn = '<a class="btn btn-preto" href="faca-parte.html">Faça Parte</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><div class="comecar__tit"><p class="selo">Atelier</p><h2 class="t2">Sua formação começa agora</h2></div><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.*</p></div><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div>{extra}
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.*</p></div>{btn}</div></div>{extra}
 </section>'''
 COMECAR = comecar_html()
 
@@ -451,9 +452,12 @@ def build():
     ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
     FAQ_AULAS = FAQ[:4] + [("Como são as turmas?", "Turmas de até 8 pessoas, à noite durante a semana e à tarde aos sábados. Cada aula dura 3 horas.*")] + FAQ[4:]
     PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes.*"), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.*")]
-    PREPARO_HTML = '<div class="preparo"><p class="selo">Em preparação</p><div class="preparo__grade">' + "".join(
-      f'''<div class="preparo__item rev"><h3 class="t3">{t}</h3><p class="corpo">{d}</p>
-<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p></div>''' for k, t, d in PREPARO) + '</div></div>'
+    def _aviso(k, t):
+        return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
+    PROGRAMAS = [("Inscrições abertas", "Atelier", "Formação para adultos, em aulas coletivas com acompanhamento individual.*", '<a class="btn btn-preto" href="faca-parte.html">Faça Parte</a>')] + \
+                [("Em breve", t, d, _aviso(k, t)) for k, t, d in PREPARO]
+    PREPARO_HTML = '<div class="preparo"><div class="preparo__grade">' + "".join(
+      f'<div class="preparo__item rev"><p class="selo">{rot}</p><h3 class="t3">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{acao}</div></div>' for rot, t, d, acao in PROGRAMAS) + '</div></div>'
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
@@ -471,7 +475,7 @@ def build():
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
   {acordeao(FAQ_AULAS, abrir_primeiro=False)}
-</section>''', fim=comecar_html(PREPARO_HTML))
+</section>''', fim=comecar_html(PREPARO_HTML, botao=False))
 
     # ---------------- Blog ----------------
     TAGS = sorted({x["tag"] for x in TEXTOS})

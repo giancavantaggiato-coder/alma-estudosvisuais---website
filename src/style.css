@@ -474,15 +474,16 @@ button,input,textarea{font:inherit;color:inherit}
 .avise--larga .aviso:empty{display:none}
 
 /* Bloco final: rótulo Atelier; em Nossas aulas, os programas em preparação dentro do mesmo bloco */
-.comecar__tit{display:flex;flex-direction:column;gap:10px}
 .preparo{margin-top:calc(var(--r) * .7);padding-top:calc(var(--r) * .5);border-top:1px solid rgb(0 0 0 / .18)}
-.preparo__grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;margin-top:20px}
-.preparo__item{display:flex;flex-direction:column;gap:6px;grid-column:span 5}
-.preparo__item + .preparo__item{grid-column:7 / span 5}
-.preparo__item .corpo{margin-bottom:10px}
+.preparo__grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:40px}
+.preparo__item{display:flex;flex-direction:column;gap:6px;max-width:440px}
+.preparo__item .selo{color:var(--texto-card);font-weight:400;margin-bottom:4px}
+.preparo__item .corpo{min-height:3.2em}
+.preparo__acao{margin-top:10px}
 .preparo__item .aviso:empty{display:none}
 .preparo .avise .campo{border-color:#8C8B7A}
-@media (max-width:749px){ .preparo__item,.preparo__item + .preparo__item{grid-column:1 / -1} }
+@media (max-width:989px){ .preparo__grade{grid-template-columns:1fr} .preparo__item .corpo{min-height:0} }
+
 
 /* ---------- Cabeçalho das páginas internas: centralizado, com o título na mesma escala da loja
    (Host Grotesk 500, 26 px no celular e 32 px no computador, como os títulos das categorias) ---------- */
