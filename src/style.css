@@ -495,3 +495,19 @@ button,input,textarea{font:inherit;color:inherit}
 /* Nossas aulas: os programas "Em breve" numa faixa logo abaixo do bloco final, um tom mais escura */
 .embreve{background:#CACAB3;padding-top:calc(var(--r) * .55);padding-bottom:calc(var(--r) * .6)}
 .embreve .avise .campo{border-color:#8C8B7A;background:transparent}
+
+/* ---------- Legibilidade: campos, rótulos e textos de apoio com mais contraste ---------- */
+.campo{border-color:rgb(0 0 0 / .42);color:var(--preto)}
+.campo::placeholder{color:rgb(0 0 0 / .58);opacity:1}
+.campo:focus{border-color:var(--preto)}
+.embreve .avise .campo,.preparo .avise .campo{border-color:rgb(0 0 0 / .45)}
+.embreve .campo::placeholder{color:rgb(0 0 0 / .62)}
+.preparo__item .selo{color:var(--texto)}
+.embreve .corpo,.comecar .corpo{color:rgb(0 0 0 / .8)}
+.aviso{color:var(--preto)}
+.acomp__input{border-bottom-color:rgb(254 252 230 / .55)}
+.acomp__input::placeholder{opacity:.7}
+.acomp__termos{opacity:.72}
+.rod__rot{opacity:.7}
+.rod__linha > .rod__rot{opacity:.72}
+.rod__legal{opacity:.65}
