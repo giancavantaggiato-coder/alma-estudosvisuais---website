@@ -473,8 +473,8 @@ def build():
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
 <section class="secao wrap" id="faq">
-  {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
-  {acordeao(FAQ_AULAS, abrir_primeiro=False)}
+  {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>", '<button class="btn btn-preto faq-abrir" type="button" aria-controls="faq-lista" aria-expanded="false" hidden>Ver perguntas</button>')}
+  <div id="faq-lista" class="faq-lista">{acordeao(FAQ_AULAS, abrir_primeiro=False)}</div>
 </section>''', fim=comecar_html(PREPARO_HTML, botao=False))
 
     # ---------------- Blog ----------------

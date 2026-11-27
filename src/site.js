@@ -106,3 +106,16 @@
 document.querySelectorAll('[data-topo]').forEach(function (a) {
   a.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 });
+
+// Nossas aulas: perguntas frequentes recolhidas, abertas por um botão
+(function(){
+  var l = document.getElementById('faq-lista'), b = document.querySelector('.faq-abrir');
+  if (!l || !b) return;
+  l.hidden = true; b.hidden = false;
+  b.addEventListener('click', function(){
+    var abrir = l.hidden; l.hidden = !abrir;
+    b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    b.textContent = abrir ? 'Ocultar perguntas' : 'Ver perguntas';
+    if (abrir) l.querySelectorAll('.rev').forEach(function(e){ e.classList.add('on'); });
+  });
+})();
