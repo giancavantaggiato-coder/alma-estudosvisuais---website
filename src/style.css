@@ -473,10 +473,13 @@ button,input,textarea{font:inherit;color:inherit}
 .avise--larga .aviso{flex-basis:100%;margin-top:0}
 .avise--larga .aviso:empty{display:none}
 
-/* Nossas aulas: programas em preparação, compactos, lado a lado */
-.preparo{border-top:1px solid var(--linha);padding-top:calc(var(--r) * .6);padding-bottom:calc(var(--r) * .8);background:linear-gradient(var(--linha),var(--linha)) var(--px) 0 / calc(100% - 2 * var(--px)) 1px no-repeat;border-top:0}
-.preparo__grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap);margin-top:20px}
-.preparo__item{display:flex;flex-direction:column;gap:6px;max-width:520px}
+/* Bloco final: rótulo Atelier; em Nossas aulas, os programas em preparação dentro do mesmo bloco */
+.comecar__tit{display:flex;flex-direction:column;gap:10px}
+.preparo{margin-top:calc(var(--r) * .7);padding-top:calc(var(--r) * .5);border-top:1px solid rgb(0 0 0 / .18)}
+.preparo__grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:32px;margin-top:20px}
+.preparo__item{display:flex;flex-direction:column;gap:6px;grid-column:span 5}
+.preparo__item + .preparo__item{grid-column:7 / span 5}
 .preparo__item .corpo{margin-bottom:10px}
 .preparo__item .aviso:empty{display:none}
-@media (max-width:749px){ .preparo__grade{grid-template-columns:1fr} }
+.preparo .avise .campo{border-color:#8C8B7A}
+@media (max-width:749px){ .preparo__item,.preparo__item + .preparo__item{grid-column:1 / -1} }
