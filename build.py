@@ -444,25 +444,33 @@ def build():
     def acordeao(itens, abrir_primeiro=True):
         return '<div class="acordeao">' + "".join(
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
-    def colunas(itens, n):
-        return f'<ol class="colunas colunas--{n} apos-cab">' + "".join(
-            f'<li class="coluna rev"><span class="coluna__num">{i:02d}</span><h3 class="t3">{t}</h3><p class="corpo">{d}</p></li>' for i, (t, d) in enumerate(itens, 1)) + '</ol>'
-    PRATICA = [("3 h", "de duração em cada aula, no atelier"),
-               ("até 8", "pessoas por turma, com acompanhamento individual"),
-               ("2 turnos", "à noite durante a semana e à tarde aos sábados"),
-               ("R$ 420", "por mês para uma aula semanal; outras frequências na aula experimental")]
+    # Princípios: mesmo componente da loja (alma-principios): filete no alto, título e descrição, sem numeração
+    def principios(itens, n):
+        return f'<ul class="princ princ--{n} apos-cab" role="list">' + "".join(
+            f'<li class="princ__item rev"><h3 class="princ__nome">{t}</h3><p class="princ__desc">{d}</p></li>' for t, d in itens) + '</ul>'
+    # Faixa de informações logo abaixo da abertura: mesmo componente da loja (alma-beneficios)
+    BENEF = [("Aula experimental", "Conheça o atelier e a turma antes de decidir"),
+             ("Turmas de até 8 pessoas", "Aula coletiva, acompanhamento individual"),
+             ("Aulas de 3 horas", "À noite durante a semana e à tarde aos sábados"),
+             ("A partir de R$ 420 por mês", "Uma aula por semana")]
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
-<section class="secao wrap" id="frentes">{frentes("aulas")}</section>
-<section class="secao wrap secao--filete" id="percurso">
-  {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>")}
-  {colunas(PERCURSO, 4)}
-  {video_percurso()}
+<div class="benef wrap"><ul class="benef__lista" role="list">{"".join(f'<li class="benef__item"><span class="benef__titulo">{t}</span><span class="benef__texto">{d}</span></li>' for t, d in BENEF)}</ul></div>
+<section class="secao wrap" id="frentes">
+  {intro("Três frentes", "<p>O atelier para adultos, aberto o ano todo, e dois programas em preparação, para crianças e adolescentes e para atividades fora do atelier.*</p>")}
+  <div class="apos-cab">{frentes("aulas")}</div>
+  <hr class="filete">
 </section>
-<section class="secao wrap secao--filete" id="formacao">
+<section class="secao wrap" id="percurso">
+  {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>")}
+  {principios(PERCURSO, 4)}
+  {video_percurso()}
+  <hr class="filete">
+</section>
+<section class="secao wrap" id="formacao">
   {intro("Como estudamos", "<p>Uma formação de atelier, em que a base é comum e o caminho é de cada um.*</p>")}
-  {colunas(FORMACAO, 3)}
+  {principios(FORMACAO, 3)}
 </section>
 <section class="secao wrap escuro" id="ensino">
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
@@ -470,17 +478,14 @@ def build():
 </section>
 <section class="secao wrap" id="trabalhos">
   {intro("Trabalhos de alunos", "<p>Estudos e obras produzidos no atelier, em diferentes meios e momentos do percurso.*</p>")}
-  <div class="tres trabalhos">
+  <div class="tres trabalhos apos-cab">
     <figure class="rev"><img src="img/trabalho-1.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
     <figure class="rev"><img src="img/trabalho-2.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
     <figure class="rev"><img src="img/trabalho-3.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
   </div>
+  <hr class="filete">
 </section>
-<section class="secao wrap secao--filete" id="pratica">
-  {intro("Na prática", "<p>Como se organizam as aulas no atelier, em São Caetano do Sul.*</p>", '<a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a>')}
-  <dl class="numeros apos-cab">{"".join(f'<div class="numero rev"><dt>{n}</dt><dd>{d}</dd></div>' for n, d in PRATICA)}</dl>
-</section>
-<section class="secao wrap secao--filete" id="faq">
+<section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>O que mais nos perguntam antes da primeira aula. Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
   {acordeao(FAQ, abrir_primeiro=False)}
 </section>

@@ -431,7 +431,8 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ---------- Continue no Alma: caminhos compactos, separados do conteúdo da página ---------- */
 .continuar{border-top:1px solid var(--preto);padding-top:calc(var(--r) * .6)}
-.continuar .tres.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+.continuar .tres.dois{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:989px){ .continuar .tres.dois{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .continuar .cartao .t3{margin-top:2px}
 .continuar .cartao .corpo{font-size:.75rem;line-height:1.5;color:var(--texto-card);margin-top:4px;max-width:40ch}
 .continuar .cartao:hover .foto img{opacity:.88}
@@ -445,30 +446,23 @@ button,input,textarea{font:inherit;color:inherit}
   .continuar .tres.dois{grid-template-columns:1fr}
 }
 
-/* ---------- Colunas numeradas (percurso, como estudamos) ---------- */
-.secao--filete{border-top:1px solid var(--linha)}
-.wrap.secao--filete{border-top:0;background:linear-gradient(var(--linha),var(--linha)) var(--px) 0 / calc(100% - 2 * var(--px)) 1px no-repeat}
-.colunas{list-style:none;margin-bottom:0;padding:0;display:grid;gap:32px var(--gap)}
-.colunas--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.colunas--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.coluna{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--preto)}
-.coluna__num{font-size:.75rem;line-height:1.4;font-weight:500;font-variant-numeric:tabular-nums;margin-bottom:28px}
-.coluna .corpo{max-width:40ch}
+/* ---------- Princípios (como alma-principios da loja) ---------- */
+.princ{list-style:none;margin-bottom:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--gap)}
+.princ__item{grid-column:1 / -1;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid currentColor}
+.princ__nome{font-size:1.25rem;line-height:1.2;font-weight:500}
+.princ__desc{font-size:.9375rem;line-height:1.6;color:var(--texto);max-width:44ch}
+.escuro .princ__item{border-top-color:rgb(254 252 230 / .35)}
 #percurso .larga.video{margin-top:var(--r)}
+@media (min-width:750px){ .princ__item{grid-column:span 6} }
+@media (min-width:990px){ .princ--3 .princ__item{grid-column:span 4} .princ--4 .princ__item{grid-column:span 3} }
 
-/* ---------- Trabalhos de alunos ---------- */
-#trabalhos .trabalhos{margin-top:32px}
-
-/* ---------- Na prática ---------- */
-.numeros{margin-bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px var(--gap)}
-.numero{display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--preto)}
-.numero dt{font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;font-weight:500;letter-spacing:-.03em;color:var(--preto)}
-.numero dd{margin:0;font-size:.875rem;line-height:1.5;color:var(--texto);max-width:30ch}
-
-@media (max-width:989px){
-  .colunas--4,.colunas--3,.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:749px){
-  .colunas--4,.colunas--3,.numeros{grid-template-columns:1fr}
-  .coluna__num{margin-bottom:12px}
+/* ---------- Faixa de informações (como alma-beneficios da loja) ---------- */
+.benef{border-bottom:1px solid var(--linha)}
+.benef__lista{list-style:none;margin:0;padding:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px var(--gap)}
+.benef__item{min-width:0}
+.benef__titulo{display:block;font-size:.875rem;font-weight:500;line-height:1.35}
+.benef__texto{display:block;margin-top:2px;font-size:.75rem;line-height:1.4;color:var(--cinza-baixo)}
+@media (min-width:990px){
+  .benef__lista{grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0}
+  .benef__item + .benef__item{border-left:1px solid var(--linha);padding-left:var(--gap)}
 }
