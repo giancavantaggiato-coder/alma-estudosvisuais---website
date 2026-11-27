@@ -491,3 +491,8 @@ button,input,textarea{font:inherit;color:inherit}
    (Host Grotesk 500, 26 px no celular e 32 px no computador, como os títulos das categorias) ---------- */
 .abertura h1.t1{font-size:1.625rem;line-height:1.15;letter-spacing:-.015em}
 @media (min-width:990px){ .abertura h1.t1{font-size:2rem} }
+
+/* Nossas aulas: os programas "Em breve" num painel claro dentro do bloco final, separados do Atelier */
+.comecar .preparo{border-top:0;padding:28px 24px;margin-top:calc(var(--r) * .6);background:var(--claro)}
+.comecar .preparo .avise .campo{background:transparent}
+@media (min-width:990px){ .comecar .preparo{padding:32px} }
