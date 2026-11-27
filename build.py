@@ -339,7 +339,7 @@ def continuar(excluir=()):
 <div class="meta"><span class="cat">{rot}{' <span class="seta">↗︎</span>' if ext else ''}</span></div><h3 class="t3">{t}</h3><p class="corpo">{d}</p></a>'''
       for k, h, img, c, rot, t, d, ext in itens if k not in excluir)
     return f'''<section class="secao wrap continuar" aria-labelledby="continuar-t">
-  <h2 class="t3" id="continuar-t">Continue no Alma</h2>
+  <h2 class="t3" id="continuar-t">Outros caminhos</h2>
   <div class="{'tres' if len(excluir) == 0 else 'tres dois'} apos-cab">{cards}</div>
 </section>'''
 
@@ -445,9 +445,10 @@ def build():
         return '<div class="acordeao">' + "".join(
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
     # Princípios: mesmo componente da loja (alma-principios): filete no alto, título e descrição, sem numeração
-    def principios(itens, n):
-        return f'<ul class="princ princ--{n} apos-cab" role="list">' + "".join(
-            f'<li class="princ__item rev"><h3 class="princ__nome">{t}</h3><p class="princ__desc">{d}</p></li>' for t, d in itens) + '</ul>'
+    # Itens na coluna da direita, abaixo do texto: mesma estrutura título à esquerda, conteúdo à direita
+    def itens(lista):
+        return '<ul class="itens" role="list">' + "".join(
+            f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></li>' for t, d in lista) + '</ul>'
     # Faixa de informações logo abaixo da abertura: mesmo componente da loja (alma-beneficios)
     BENEF = [("Aula experimental", "Conheça o atelier e a turma antes de decidir"),
              ("Turmas de até 8 pessoas", "Aula coletiva, acompanhamento individual"),
@@ -463,27 +464,16 @@ def build():
   <hr class="filete">
 </section>
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>")}
-  {principios(PERCURSO, 4)}
+  {intro("O percurso", "<p>Todo aluno começa pelo Desenho e pela Plástica. A partir deles, cada um encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO))}
   {video_percurso()}
   <hr class="filete">
 </section>
 <section class="secao wrap" id="formacao">
-  {intro("Como estudamos", "<p>Uma formação de atelier, em que a base é comum e o caminho é de cada um.*</p>")}
-  {principios(FORMACAO, 3)}
+  {intro("Como estudamos", "<p>Uma formação de atelier, em que a base é comum e o caminho é de cada um.*</p>", itens(FORMACAO))}
 </section>
 <section class="secao wrap escuro" id="ensino">
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
   {acordeao(ENSINO)}
-</section>
-<section class="secao wrap" id="trabalhos">
-  {intro("Trabalhos de alunos", "<p>Estudos e obras produzidos no atelier, em diferentes meios e momentos do percurso.*</p>")}
-  <div class="tres trabalhos apos-cab">
-    <figure class="rev"><img src="img/trabalho-1.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
-    <figure class="rev"><img src="img/trabalho-2.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
-    <figure class="rev"><img src="img/trabalho-3.jpg" alt="Trabalho de aluno" loading="lazy"></figure>
-  </div>
-  <hr class="filete">
 </section>
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>O que mais nos perguntam antes da primeira aula. Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>")}
