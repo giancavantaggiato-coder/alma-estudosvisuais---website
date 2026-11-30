@@ -595,3 +595,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* Sem viúvas: a última linha nunca fica com uma palavra sozinha */
 p,.corpo,dd,figcaption{text-wrap:pretty}
+
+/* Etiqueta (mesmo desenho das etiquetas do blog) */
+.intro__tit{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.etiqueta{display:inline-block;font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro);color:var(--preto);border-radius:2px}

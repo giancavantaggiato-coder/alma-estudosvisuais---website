@@ -467,8 +467,8 @@ def build():
     def _aviso(k, t):
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="selo">Inscrições abertas</p><h3 class="t3">Atelier</h3><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div></div>
+  <div class="duas intro rev"><div class="intro__tit"><span class="etiqueta">Inscrições abertas</span><h2 class="t2">Sua formação começa agora</h2></div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Conheça o atelier</a></div></div></div>
 </section>'''
     # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
