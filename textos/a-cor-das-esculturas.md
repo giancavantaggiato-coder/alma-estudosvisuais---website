@@ -38,7 +38,7 @@ Esse ideal teve consequências que vão além da arte. Historiadores como Nell I
 
 As provas, porém, nunca deixaram de aparecer. As escavações de Pompeia e Herculano, no século XVIII, revelaram esculturas com cor e afrescos que mostram esculturas pintadas em jardins. Em 1863 foi encontrado o *Augusto de Prima Porta*, com traços visíveis de pintura.
 
-Algumas obras sobreviveram melhor porque foram enterradas cedo. As *korai* da Acrópole de Atenas, esculturas de jovens derrubadas pelos persas em 480 a.C. e depois soterradas, conservam restos de vermelho, verde e azul nas roupas e nos cabelos. A *Kore de Phrasikleia*, do século VI a.C., guarda vestígios suficientes para que se identificassem cerca de onze pigmentos, entre vermelhos, amarelos, preto e branco, além de aplicações em ouro.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
+Algumas obras sobreviveram melhor porque foram enterradas cedo. As *korai* da Acrópole de Atenas, esculturas de jovens derrubadas pelos persas em 480 a.C. e depois soterradas, conservam restos de vermelho, verde e azul nas roupas e nos cabelos. A *Kore de Phrasikleia*, do século VI a.C., guarda vestígios suficientes para que se identificassem vários pigmentos, além de aplicações em ouro.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
 
 <figure class="figura vertical"><img src="img/vaso-centuripe-met.png" alt="Vaso de terracota com tampa, pintado com figuras femininas em vestes claras sobre fundo rosa-avermelhado" loading="lazy"><figcaption>Vaso de terracota pintado, Centuripe, Sicília, período helenístico. The Metropolitan Museum of Art, Nova York. Open Access.</figcaption></figure>
 
@@ -77,6 +77,6 @@ A escultura grega, portanto, só se completava com a pintura. Talha e Cor eram e
 <p id="nota-7"><a href="#ref-7">7</a>. BRINKMANN, Vinzenz; KOCH-BRINKMANN, Ulrike; DREYFUS, Renée. <em>Gods in Color: Polychromy in the Ancient World</em>. New York: Prestel, 2017.</p>
 <p id="nota-8"><a href="#ref-8">8</a>. EBBINGHAUS, Susanne. Em <em>Harvard Magazine</em>, nov. 2007.</p>
 <p id="nota-9"><a href="#ref-9">9</a>. VERRI, Giovanni. Entrevista à CNN, out. 2023.</p>
-<p id="nota-10"><a href="#ref-10">10</a>. THE METROPOLITAN MUSEUM OF ART. <em>Chroma: Ancient Sculpture in Color</em>. Ficha da reconstrução da estela funerária de Phrasikleia. New York, 2022.</p>
+<p id="nota-10"><a href="#ref-10">10</a>. THE METROPOLITAN MUSEUM OF ART. <em>Chroma: Ancient Sculpture in Color</em>. Ficha da reconstrução da <em>Kore de Phrasikleia</em>. New York, 2022.</p>
 <p id="nota-11"><a href="#ref-11">11</a>. BRINKMANN, Vinzenz; WÜNSCHE, Raimund (org.). <em>Bunte Götter: Die Farbigkeit antiker Skulptur</em>. München: Staatliche Antikensammlungen und Glyptothek, 2003.</p>
 </div>

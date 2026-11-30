@@ -46,9 +46,9 @@ Na pintura sobre madeira, em têmpera de ovo, a terra verde era aplicada sob tod
 <p class="fonte">Cennino Cennini, <em>Il libro dell'arte</em>, cap. CXLVII. Tradução livre<sup class="nota-ref"><a href="#nota-4">4</a></sup></p>
 </div>
 
-O motivo é óptico. O verde e o rosado são complementares. Com o rosado aplicado em camadas finas sobre o verde, os dois se neutralizam nas meias-sombras e produzem um cinza vivo que nenhuma mistura na paleta alcança. A pele ganha frescor, e as sombras não ficam sujas. O editor italiano do tratado observa que, em geral, as pinturas saem melhores quando os tons frios vêm antes dos quentes, e que os antigos muitas vezes deixavam o fundo verde aparecer intacto onde queriam.<sup class="nota-ref"><a href="#nota-4">4</a></sup>
+O verde e o rosado são complementares, e em camadas finas um corrige o outro nas meias-sombras. Moholy-Nagy descreve o mesmo princípio em Fra Angelico e Botticelli, que cobriam a fina camada verde dos rostos com inúmeras linhas vermelhas, deixando que a mistura acontecesse no olho de quem vê, e o reconhece na carnação da Madona de Manchester, de Michelangelo.<sup class="nota-ref"><a href="#nota-10" id="ref-10">10</a></sup> O editor italiano do tratado, apoiado em Rosa, observa que em geral as pinturas saem melhores quando os tons frios vêm antes dos quentes, e que os antigos muitas vezes deixavam o fundo verde ou cinza aparecer intacto onde queriam.<sup class="nota-ref"><a href="#nota-4">4</a></sup>
 
-O tempo, porém, mexeu nesse equilíbrio. Mayer lembra que toda pintura antiga tende a ficar mais transparente com os anos, deixando ver o que estava por baixo.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup> Com o desgaste e as limpezas, as finas camadas rosadas se perderam em muitas obras do século XIV, e o verde de baixo veio à tona. Por isso tantas Madonas daquele período têm hoje rostos esverdeados, que seus autores nunca pintaram assim.
+O tempo, porém, mexe nesse equilíbrio. Mayer lembra que toda pintura antiga tende a ficar mais transparente com os anos, deixando ver o que estava por baixo, e cita as pinturas italianas antigas em que as linhas da arquitetura atravessam as figuras pintadas por cima.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup> A camada de baixo, pensada para ficar quase oculta, acaba ganhando presença.
 
 ### A cor morta
 
@@ -69,9 +69,10 @@ Da parede de Pádua ao atelier de Ingres, o princípio se manteve. O estudo do V
 <p id="nota-2"><a href="#ref-2">2</a>. CAMPBELL, Stephen J.; COLE, Michael W. <em>Italian Renaissance Art</em>. 2. ed. London: Thames & Hudson, 2017, p. 29.</p>
 <p id="nota-3"><a href="#ref-3">3</a>. THE METROPOLITAN MUSEUM OF ART. The Ghent Altarpiece. <em>Heilbrunn Timeline of Art History</em>. New York: The Metropolitan Museum of Art.</p>
 <p id="nota-4"><a href="#ref-4">4</a>. CENNINI, Cennino. <em>Il libro dell'arte</em>, cap. XVI, LXVII, LXXXV e CXLVII, com as notas da edição comentada. O editor registra que a proporção do <em>verdaccio</em> nunca foi consenso. No cap. LXXXV, o próprio Cennini a resume em uma parte de preto para duas de ocre.</p>
-<p id="nota-5"><a href="#ref-5">5</a>. GOMBRICH, E. H. <em>The Heritage of Apelles</em>. Oxford: Phaidon, 1976, p. 25.</p>
+<p id="nota-5"><a href="#ref-5">5</a>. GOMBRICH, E. H. <em>The Heritage of Apelles</em>. Oxford: Phaidon, 1976, p. 25–26.</p>
 <p id="nota-6"><a href="#ref-6">6</a>. MAYER, Ralph. <em>The Artist's Handbook of Materials and Techniques</em>. 5. ed. New York: Viking, 1991, verbete "green earth" e p. 180–181.</p>
 <p id="nota-7"><a href="#ref-7">7</a>. MAYER, Ralph. <em>The Painter's Craft: An Introduction to Artists' Methods and Materials</em>. New York: Viking, 1975, p. 107.</p>
 <p id="nota-8"><a href="#ref-8">8</a>. WETERING, Ernst van de. <em>Rembrandt: The Painter at Work</em>. Amsterdam: Amsterdam University Press, 1997, cap. "Painting Materials and Working Methods of the Young Rembrandt".</p>
 <p id="nota-9"><a href="#ref-9">9</a>. THE METROPOLITAN MUSEUM OF ART. <em>Odalisque in Grisaille</em>, c. 1824–1834, nº 38.65. O museu registra que a obra não foi ligada com segurança a nenhuma gravura conhecida, de modo que sua finalidade exata é incerta.</p>
+<p id="nota-10"><a href="#ref-10">10</a>. MOHOLY-NAGY, László. <em>Vision in Motion</em>. Chicago: Paul Theobald, 1947, p. 156.</p>
 </div>
