@@ -444,7 +444,7 @@ def build():
     ENSINO = [("Percepção", "Perceber é organizar. Diante de qualquer coisa, a mente reúne o que vê em direções, formas e relações antes mesmo de nomeá-las. Esse trabalho acontece nos sentidos, mas tem a mesma natureza do raciocínio. Por isso entendemos a percepção como uma forma de inteligência."),
               ("Formação do Pensamento", "Ver já é compreender. Ao organizar o que vê, a pessoa aprende a relacionar a parte com o todo e a perceber quando algo está em tensão ou em equilíbrio. Essa capacidade serve ao trabalho no atelier e a qualquer outra experiência."),
               ("Técnica e Processo", "Cada material pede uma técnica própria, e o domínio dela permite ao artista levar a ideia até a forma."),
-              ("Composição", "Compor é organizar as partes de uma obra em função do todo. Cada elemento tem peso e direção e age sobre os outros. Quando essas forças se equilibram, a obra ganha unidade e passa a dizer alguma coisa.")]
+              ("Composição", "Compor é organizar as partes de uma obra em relação ao todo. Cada elemento tem movimento, peso e direção, e todos agem uns sobre os outros. Quando essas forças se equilibram, a obra ganha unidade e complexidade.")]
     FAQ = [("Preciso saber desenhar para começar?", "Não. Todos começam pelo currículo básico de Desenho e Plástica, com ou sem experiência anterior."),
            ("Para quem são as aulas?", "As aulas regulares são para adultos, de qualquer idade e em qualquer momento da vida. O programa para crianças e adolescentes, Jovens Artistas, abre em breve."),
            ("Quanto tempo dura o curso?", "Não há prazo de conclusão. Depois do currículo básico, cada aluno permanece o tempo que fizer sentido para o próprio percurso."),
