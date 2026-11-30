@@ -343,9 +343,9 @@ def continuar(excluir=("sobre",), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
       ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "O percurso de cada aluno, do currículo básico à pesquisa própria.", False),
-      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para desenho, pintura e escultura, escolhidos por quem os usa no atelier.", True),
       ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
       ("sobre", "sobre.html", "img/sobre-bauhaus.jpg", "", "Sobre", "O Alma", "O manifesto, a história do atelier e a direção pedagógica.", False),
+      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para desenho, pintura e escultura, escolhidos por quem os usa no atelier.", True),
     ]
     cards = "".join(
       f'''<a class="cartao rev" href="{h}"{' target="_blank" rel="noopener"' if ext else ''}><div class="foto{c}"><img src="{img}" alt="" loading="lazy"></div>
@@ -377,11 +377,11 @@ def build():
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
-      <p class="corpo">O Alma é um centro de estudos visuais. Partimos da percepção, porque é nela que toda obra começa, e organizamos o trabalho em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier a quem está de fora, em workshops e atividades ao longo do ano.</p></div>
+      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier ao público, com workshops e atividades ao longo do ano.</p></div>
     <div class="botoes rev"><a class="btn btn-claro" href="sobre.html">Saiba mais</a><a class="btn btn-linha" href="faca-parte.html">Quero começar</a></div>
   </div>
 </section>
-{continuar(titulo="Atelier, loja e textos")}''', atual="index.html")
+{continuar(titulo="Conheça mais")}''', atual="index.html")
 
     # ---------------- Sobre ----------------
     # Manifesto: texto do Giancarlo (versão de 16/nov/2026). Quando o vídeo da Cactos existir, salve como img/manifesto.mp4
@@ -408,15 +408,15 @@ def build():
         VIDEO_MANIFESTO = ""
     estrofes = "".join("<p>" + " ".join(v) + "</p>" for v in [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:]) + \
       "<p>A vida que queremos viver ainda está por ser criada. E nossa natureza é criadora.</p>"
-    HISTORIA = ("<p>O Alma nasceu em São Caetano do Sul, São Paulo, como espaço de trabalho de seu fundador, Giancarlo Avantaggiato. Da prática individual vieram as primeiras aulas, e delas as primeiras turmas. Aos poucos, o espaço assumiu a forma de um atelier dedicado à formação em Artes Visuais, onde ensino, pesquisa e produção acontecem no mesmo lugar.</p>"
-      "<p>A formação segue a lógica do atelier. Todos partem de uma base comum, o currículo básico de Desenho e Plástica, e a partir dela cada aluno desenvolve os temas e processos que lhe interessam — aquarela, guache, acrílica, óleo, escultura, gravura, colagem ou design. As aulas são coletivas e o acompanhamento é individual. Numa mesma aula trabalham lado a lado pessoas em técnicas e momentos diferentes, cada uma em seu próprio percurso.</p>"
-      "<p>Com o tempo, o atelier tornou-se também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições.</p>")
+    HISTORIA = ("<p>O Alma começou como o atelier de Giancarlo Avantaggiato, em São Caetano do Sul, onde ele desenvolvia o próprio trabalho de pintura e escultura. Pouco depois, uma colega passou a dividir o espaço para conduzir uma prática de desenho, e as primeiras aulas surgiram desse convívio. As turmas cresceram, e o atelier foi ganhando a forma de uma escola sem deixar de ser um lugar de produção.</p>"
+      "<p>O modo de ensinar vem da tradição dos ateliers e da Bauhaus, que começava a formação pelos sentidos e pelos materiais antes da técnica. Por isso todos passam pela mesma base de Desenho e Plástica e, depois, seguem caminhos diferentes, lado a lado com pessoas em outros momentos do percurso.</p>"
+      "<p>Com o tempo, o atelier passou a ser também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia.</p>")
     DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor do Alma. Há mais de treze anos trabalha entre desenho, pintura, colagem e escultura, com mostras individuais e coletivas em diferentes estados do Brasil e escultura pública em São Caetano do Sul.</p>"
       "<p>Graduado em Design de Produto e mestre em Arquitetura, Urbanismo e Design pelo Centro Universitário Belas Artes de São Paulo, pesquisa como as ideias se transformam em forma, tema de seu mestrado.</p>"
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relaciona as partes entre si. O artista trabalha diante dessas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver. As três frentes do Alma partem dessa mesma convicção — a percepção visual como um modo de compreender o mundo.</p></section>
+  <p>O Alma é um atelier-escola de Artes Visuais em São Caetano do Sul. Tudo o que fazemos parte da ideia de que toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relaciona as partes entre si, e o artista trabalha diante dessas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -477,7 +477,7 @@ def build():
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "R$ 420, uma vez por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
-  <p>O atelier é um lugar de trabalho, de estudo e de convivência. As aulas são coletivas, e cada aluno é acompanhado de perto. O trabalho parte do que ele já traz, passa pelo currículo básico e, aos poucos, se abre para os meios e temas que mais lhe interessam.</p></section>
+  <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os meios e os temas que quer aprofundar.</p></section>
 <section class="aulas-foto">
   <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
