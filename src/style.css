@@ -603,3 +603,10 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .etiqueta{background:var(--preto);color:var(--claro)}
 /* Manifesto em versos */
 .versos{text-wrap:wrap}
+/* Manifesto centralizado no celular, como as aberturas */
+@media (max-width:749px){
+  .manifesto .duas h2,.manifesto .direita{text-align:center}
+  .manifesto .direita{align-items:center}
+  .manifesto-texto{margin-left:auto;margin-right:auto}
+  .manifesto-abrir{margin-left:auto;margin-right:auto;display:flex}
+}
