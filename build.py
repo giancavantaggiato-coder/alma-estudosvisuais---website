@@ -95,7 +95,7 @@ RODAPE = f'''{ACOMPANHE}
     <div class="rod__linha">
       <p class="rod__rot">Atendimento</p>
       <div class="rod__lista">
-        <a class="rod__a" href="https://wa.me/5511993196228" target="_blank" rel="noopener" aria-label="WhatsApp do atelier, 11 99319-6228">WhatsApp</a>
+        <a class="rod__a" href="https://wa.me/5511993196228" target="_blank" rel="noopener" aria-label="WhatsApp do atelier, 11 99319-6228">WhatsApp{SETA_EXT}</a>
         <a class="rod__a" href="mailto:contato@almaestudosvisuais.com.br" aria-label="E-mail do atelier, contato@almaestudosvisuais.com.br">E-mail</a>
       </div>
     </div>
@@ -105,7 +105,7 @@ RODAPE = f'''{ACOMPANHE}
     </div>
     <nav class="rod__linha" aria-label="Informações">
       <p class="rod__rot">Informações</p>
-      <ul class="rod__info" role="list">{"".join(f'<li><a class="rod__a" href="{h}"{_ext(h)}>{t}</a></li>' for h, t in INFO)}</ul>
+      <ul class="rod__info" role="list">{"".join(f'<li><a class="rod__a" href="{h}"{_ext(h)}>{t}{SETA_EXT if h.startswith("http") else ""}</a></li>' for h, t in INFO)}</ul>
     </nav>
     <div class="rod__base">
       <p class="rod__legal">© 2026 Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28. Rua São Paulo, 864, São Caetano do Sul – SP, 09530-211. <a class="rod__a" href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a></p>
@@ -150,7 +150,8 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
     open(os.path.join(SAIDA, arquivo), "w").write(doc)
 
 def intro(titulo, texto_html, extra="", tag="h2"):
-    return f'''<div class="duas intro rev"><{tag} class="t2">{titulo}</{tag}><div class="direita"><div class="corpo">{texto_html}</div>{extra}</div></div>'''
+    corpo = f'<div class="corpo">{texto_html}</div>' if texto_html else ""
+    return f'''<div class="duas intro rev"><{tag} class="t2">{titulo}</{tag}><div class="direita">{corpo}{extra}</div></div>'''
 
 FRENTES_TXT = {
   "inicio": [
@@ -317,7 +318,7 @@ def tit_completo(x): return x["titulo"] + (": " + x["subtitulo"] if x.get("subti
 
 def cartao_nota(x):
     return f'''<a class="cartao rev" href="{x["slug"]}.html"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
-<div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{tit_completo(x)}</h3></a>'''
+<div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
 
 NOTAS_SEC = f'''<section class="secao wrap" id="notas">
   {intro("Notas e Ensaios", "<p>Notas e ensaios sobre percepção visual, processos de criação, técnica, história da arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>",
@@ -329,7 +330,7 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
 # ---------------- Continue no Alma ----------------
 # Nas páginas internas, os caminhos para o resto do site vêm num único bloco compacto de cartões,
 # separado do conteúdo da página por um filete preto. Os blocos grandes (Educação, Loja, Notas) ficam só no Início.
-def continuar(excluir=(), titulo="Outros caminhos"):
+def continuar(excluir=(), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
       ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.*", False),
@@ -499,7 +500,7 @@ def build():
   <h2 class="t2 contagem" data-total="{N}">{CONT}</h2>
   <div class="posts">''' + "".join(
         f'''<a class="post rev" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
-<div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{tit_completo(x)}</h3><span class="pill">{x["tag"]}</span></div><p class="corpo">{x["resumo"]}</p><span class="ler">Ler texto</span></a>''' for x in TEXTOS) + f'''</div>
+<div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3><span class="pill">{x["tag"]}</span></div><p class="corpo">{x["resumo"]}</p><span class="ler">Ler texto</span></a>''' for x in TEXTOS) + f'''</div>
   <p class="vazio" hidden>Nenhum texto encontrado com esses termos.</p>
 </section>
 {continuar(excluir=("blog",))}''')
@@ -530,7 +531,7 @@ def build():
       '''<section class="abertura escura wrap"><h1 class="t1">Faça Parte</h1>
   <p>O ingresso no Alma começa por uma aula experimental: um primeiro contato com o atelier, a turma e o método de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.*</p></section>
 <section class="secao wrap" id="ingresso">
-  ''' + intro("Como ingressar", lista(INGRESSO)) + '''
+  ''' + intro("Como ingressar", "", itens(INGRESSO, numerar=True)) + '''
 </section>
 <section class="wrap">
   <form class="formulario" data-form="candidatura" novalidate>
@@ -540,7 +541,7 @@ def build():
         <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
       </div>
       <div class="col">
-        <label>Whatsapp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></label>
         <label>Conte um pouco sobre você<textarea name="mensagem" required placeholder="Sua experiência com arte, o que procura, período de preferência"></textarea></label>
       </div>
     </div>
@@ -557,7 +558,7 @@ def build():
   <div class="duas">
     <div class="lista rev">
       <div><h2 class="t3">Endereço</h2><p class="corpo">Rua São Paulo, 864 — São Caetano do Sul, São Paulo. Entrada pelo portão lateral, sem campainha: bata na porta de vidro.*</p></div>
-      <div><h2 class="t3">Whatsapp</h2><p class="corpo"><a href="https://wa.me/5511993196228" target="_blank" rel="noopener">(11) 99319-6228</a>. Canal usado para agendamento de aula experimental, dúvidas sobre turmas e informações sobre materiais.*</p></div>
+      <div><h2 class="t3">WhatsApp</h2><p class="corpo"><a href="https://wa.me/5511993196228" target="_blank" rel="noopener">(11) 99319-6228 <span class="seta">↗︎</span></a>. Canal usado para agendamento de aula experimental, dúvidas sobre turmas e informações sobre materiais.*</p></div>
       <div><h2 class="t3">E-mail</h2><p class="corpo"><a href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a> para o atelier. <a href="mailto:loja@almaestudosvisuais.com.br">loja@almaestudosvisuais.com.br</a> para pedidos e materiais.*</p></div>
     </div>
     <iframe class="mapa rev" title="Mapa: Rua São Paulo, 864, São Caetano do Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
@@ -567,7 +568,7 @@ def build():
 </section>
 <section class="secao wrap">
   ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser apresentadas por e-mail ou WhatsApp.*</p>",
-      '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>Whatsapp</a></div>') + '''
+      '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>WhatsApp <span class="seta">↗︎</span></a></div>') + '''
 </section>''')
 
     # Endereços antigos que mudaram: redireciona para o novo

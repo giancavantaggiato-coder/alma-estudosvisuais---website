@@ -516,3 +516,7 @@ button,input,textarea{font:inherit;color:inherit}
 .itens--num li{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:baseline}
 .itens__num{font-size:.75rem;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--texto-card)}
 .itens--num li > div{display:flex;flex-direction:column;gap:6px}
+
+/* Links que saem do site levam a setinha */
+.rod__a .seta-ext{display:inline-block;width:.7em;height:.7em;margin-left:.4em;vertical-align:.05em}
+.intro .direita > .itens:first-child{margin-top:0}
