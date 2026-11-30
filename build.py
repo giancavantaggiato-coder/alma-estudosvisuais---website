@@ -571,7 +571,7 @@ def build():
 
     # ---------------- Contato ----------------
     pagina("contato.html", "Contato | Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
-      '''<section class="abertura escura wrap"><h1 class="t1">Contato</h1>
+      '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Contato</h1>
   <p>O Alma fica em São Caetano do Sul, no ABC Paulista. O atendimento acontece de segunda a sábado, e a visita ao atelier pode ser agendada por WhatsApp ou e-mail.</p></section>
 <section class="contatos-sec wrap">
   <div class="duas">
