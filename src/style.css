@@ -520,3 +520,23 @@ button,input,textarea{font:inherit;color:inherit}
 /* Links que saem do site levam a setinha */
 .rod__a .seta-ext{display:inline-block;width:.7em;height:.7em;margin-left:.4em;vertical-align:.05em}
 .intro .direita > .itens:first-child{margin-top:0}
+.intro .direita > .acordeao{margin-top:16px;width:100%;max-width:65ch}
+#embreve .preparo__acao{margin-top:8px;width:100%;max-width:440px}
+#embreve .aviso:empty{display:none}
+
+/* Ficha das aulas (Nossas aulas): ficha técnica presa à foto; no desktop, na coluna da direita (7–12) */
+.ficha{padding-top:calc(var(--r) * .75)}
+.ficha dl{margin:0;border-bottom:1px solid var(--linha)}
+.ficha__linha{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;padding:12px 0 14px;border-top:1px solid var(--linha)}
+.ficha__linha:first-child{border-top-color:var(--preto)}
+.ficha dt{grid-column:1 / span 2;font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.ficha dd{grid-column:3 / -1;margin:0;font-size:1rem;line-height:1.4;color:var(--preto)}
+@media (min-width:990px){
+  .ficha{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding-top:calc(var(--r) * .5);padding-bottom:calc(var(--r) * .25)}
+  .ficha dl{grid-column:7 / -1}
+}
+@media (max-width:749px){
+  .ficha__linha{grid-template-columns:1fr;row-gap:2px;padding:14px 0 16px}
+  .ficha dt,.ficha dd{grid-column:1 / -1}
+  .ficha dd{font-size:1.0625rem}
+}

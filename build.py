@@ -40,7 +40,7 @@ def nav(atual, solida=False):
 def comecar_html(extra="", botao=True):
     btn = '<a class="btn btn-preto" href="faca-parte.html">Faça Parte</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.*</p></div>{btn}</div></div>{extra}
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
 </section>'''
 COMECAR = comecar_html()
 
@@ -62,7 +62,7 @@ ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
       <div class="acomp__topo">
         <p class="acomp__rot">Newsletter</p>
         <h2 class="acomp__titulo">Acompanhe as novidades</h2>
-        <p class="acomp__chamada">Workshops, textos novos e a agenda do atelier, direto no seu e-mail.*</p>
+        <p class="acomp__chamada">Workshops, novos textos e a agenda do atelier, por e-mail.</p>
       </div>
       <form class="acomp__form" data-form="novidades" novalidate>
         <div class="acomp__campos">
@@ -89,7 +89,7 @@ RODAPE = f'''{ACOMPANHE}
     <div class="rod__linha rod__sobre">
       <a class="rod__marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
       <p class="rod__rot">Sobre o Alma</p>
-      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de Desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.*</p>
+      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de Desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.</p>
       <a class="rod__a rod__mais" href="{LOJA}" target="_blank" rel="noopener">Conheça a loja{SETA_EXT}</a>
     </div>
     <div class="rod__linha">
@@ -169,12 +169,12 @@ FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": 
 
 def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in itens)
 
-PERCURSO = [("Aula experimental", "Uma primeira aula orientada, junto à turma, para conhecer o atelier e o modo de trabalho.*"),
-            ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência.*"),
-            ("Formação Contínua", "Concluído o currículo básico, o aluno se aprofunda no meio que escolher — aquarela, guache, acrílica, óleo, escultura ou gravura —, sem prazo de conclusão, até encontrar a própria linguagem.*")]
-INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários que têm vaga e combinamos a data da sua aula.*"),
-            ("Aula no atelier", "Você participa de uma aula regular, junto à turma e com orientação individual. Conversamos sobre seu repertório e sobre o que pretende estudar.*"),
-            ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.*")]
+PERCURSO = [("Aula experimental", "Uma primeira aula orientada, junto ao grupo, para conhecer o atelier e o modo de trabalho."),
+            ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
+            ("Formação Contínua", "Concluído o currículo básico, o aluno escolhe o seu meio — aquarela, guache, acrílica, óleo, escultura ou gravura — e nele se aprofunda, sem prazo de conclusão.")]
+INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
+            ("Aula no atelier", "Você participa de uma aula regular, junto ao grupo e com orientação individual. Conversamos sobre seu repertório e sobre o que pretende estudar."),
+            ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
 
 # Vídeo "Como são nossas aulas": img/percurso.mp4 (hoje um vídeo vazio, só para ocupar o lugar; troque pelo vídeo final).
 # Enquanto não existir, aparece a foto escurecida com "Em breve", no mesmo padrão dos cartões.
@@ -277,7 +277,7 @@ TEXTOS = [
   {"slug": "movimento", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Horse_in_Motion_high_res.jpg?width=1280", "capa": "capa-muybridge", "tag": "Percepção Visual",
    "data": "2026-11-12", "data_txt": "12 nov 2026",
    "titulo": "Movimento", "subtitulo": "Como a obra imóvel conduz o olhar",
-   "resumo": "Movimento físico e movimento óptico, tensão dirigida e o percurso do olhar. O que Arnheim ensina sobre a dinâmica das imagens imóveis.*"},
+   "resumo": "Movimento físico e movimento óptico, tensão dirigida e o percurso do olhar. O que Arnheim ensina sobre a dinâmica nas obras que não se movem."},
   {"slug": "perceber-e-formar", "img": "capa-figura-fundo.svg", "tag": "Percepção Visual", "serie": "Leituras de atelier",
    "data": "2026-11-12", "data_txt": "12 nov 2026",
    "titulo": "Perceber é formar", "subtitulo": "Gyorgy Kepes e a Educação da Visão",
@@ -333,9 +333,9 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
 def continuar(excluir=(), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
-      ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.*", False),
-      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para Desenho, pintura e escultura, escolhidos a partir da prática de atelier.*", True),
-      ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, história da arte e pensamento artístico.*", False),
+      ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.", False),
+      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para Desenho, pintura e escultura, escolhidos a partir da prática de atelier.", True),
+      ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
     ]
     cards = "".join(
       f'''<a class="cartao rev" href="{h}"{' target="_blank" rel="noopener"' if ext else ''}><div class="foto{c}"><img src="{img}" alt="" loading="lazy"></div>
@@ -360,14 +360,14 @@ def build():
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
-    <h1 class="t1">Da Ideia à Forma.<br>No seu Ritmo.*</h1>
+    <h1 class="t1">Da Ideia à Forma.<br>No seu ritmo.</h1>
     <div class="botoes"><a class="btn" href="nossas-aulas.html">Nossas aulas</a><a class="btn" href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a></div>
   </div>
 </section>
 <section class="faixa wrap">
   <div class="lin">
-    <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.*</h2>
-      <p class="corpo">Somos um Centro de Estudos Visuais dedicado à formação, pesquisa e experimentação em Artes Visuais. Tratamos a percepção como forma ativa de compreensão do mundo e operamos em três frentes: o <em>Atelier</em>, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Extensão, que leva a prática visual para além do espaço interno do Atelier.</p></div>
+    <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
+      <p class="corpo">Somos um Centro de Estudos Visuais dedicado à formação, pesquisa e experimentação em Artes Visuais. Tratamos a percepção como forma ativa de compreensão do mundo e operamos em três frentes: o Atelier, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Extensão, que leva a prática visual para além do espaço interno do Atelier.</p></div>
     <div class="botoes rev"><a class="btn btn-claro" href="sobre.html">Saiba mais</a><a class="btn btn-linha" href="faca-parte.html">Quero começar</a></div>
   </div>
 </section>
@@ -406,7 +406,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre · Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda forma que vemos é resultado de uma operação: distribuição de luz, organização de valores, articulação de espaços positivos e negativos no campo. O olho não recebe uma imagem pronta — ele a constrói. O Alma forma o domínio dessa construção e o faz por <em>três</em> frentes que partem da mesma convicção: <em>a percepção visual como forma de compreensão do mundo.</em></p></section>
+  <p>Toda Forma que vemos resulta de uma operação do olho, que distribui a Luz e articula os espaços Positivos e Negativos no campo. O Alma ensina a dominar essa operação em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -428,20 +428,20 @@ def build():
 {continuar()}''')
 
     # ---------------- Nossas aulas ----------------
-    FORMACAO = [("Formação Básica e Contínua", "A formação segue princípios básicos como percepção visual, composição do espaço pictórico, e a luz à Forma."),
+    FORMACAO = [("Formação Básica e Contínua", "A formação parte de princípios como a percepção visual, a composição do espaço pictórico e a relação entre Luz e Forma."),
               ("Diferentes Materiais", "A abordagem de materiais é extensa e direcionada à autoexpressão de cada aluno, ao mesmo tempo que respeita as características intrínsecas do meio. Após um ciclo teórico básico, o aluno é conduzido ao seu trabalho pelo material que mais deseja explorar."),
               ("Diferentes Artistas", "Composto por diferentes artistas, o Alma promove um ambiente de aprendizado horizontal, no qual a mesma turma reúne alunos em materiais, meios e estágios diferentes — cada percurso seguindo sua própria lógica de desenvolvimento. Nesse espaço, a singularidade de cada um não é apagada pela comunidade — pelo contrário, se nutre dela.")]
     ENSINO = [("Percepção", "Percepção é a operação pela qual a mente organiza o mundo sensível em estruturas reconhecíveis — direções, formas, relações, tensões. A percepção, nesse sentido, opera ao nível dos sentidos o que o raciocínio realiza no nível do pensamento — ela já é, em si, uma forma de inteligência."),
               ("Formação do Pensamento", "O ver é compreender. O pensamento se forma dentro da atividade perceptiva, desde o primeiro instante em que se organiza o que se vê, constrói repertório, e passa a orientar como a pessoa relaciona parte e todo, reconhece padrão em meio à complexidade, julga tensão e equilíbrio em qualquer experiência, visual ou não."),
               ("Técnica e Processo", "A técnica se desenvolve de acordo com cada tipo de material, e é o meio que conduz o artista da ideia à forma."),
               ("Composição", "Composição é a organização das partes de uma obra em relação ao todo, como um sistema de tensões, proporções e direções — a construção de uma unidade que dá corpo visível a um sentido.")]
-    FAQ = [("Preciso saber desenhar para começar?", "Não. Todos começam pelo currículo básico de Desenho e Plástica, com ou sem experiência anterior.*"),
-           ("Para quem são as aulas?", "As aulas regulares são para adultos, de qualquer idade e em qualquer momento da vida. O programa para crianças e adolescentes, Jovens Artistas, abre em breve.*"),
-           ("Quanto tempo dura o curso?", "Não há prazo de conclusão. Depois do currículo básico, cada aluno permanece o tempo que fizer sentido para o próprio percurso.*"),
-           ("Quanto custa?", "As mensalidades começam em R$ 420, conforme a frequência semanal. Os valores completos são apresentados na aula experimental.*"),
-           ("Como escolho os dias de aula?", "Você escolhe dias fixos na semana, conforme a frequência do seu plano. O dia da aula experimental é combinado pelo WhatsApp.*"),
-           ("O que acontece além das aulas?", "Sessões de modelo vivo, encontros de história da arte, projetos especiais e visitas a exposições.*"),
-           ("E se eu precisar faltar?", "Basta desmarcar pelo app com pelo menos 4 horas de antecedência. A falta vira uma reposição, que pode ser usada em qualquer dia com vaga.*")]
+    FAQ = [("Preciso saber desenhar para começar?", "Não. Todos começam pelo currículo básico de Desenho e Plástica, com ou sem experiência anterior."),
+           ("Para quem são as aulas?", "As aulas regulares são para adultos, de qualquer idade e em qualquer momento da vida. O programa para crianças e adolescentes, Jovens Artistas, abre em breve."),
+           ("Quanto tempo dura o curso?", "Não há prazo de conclusão. Depois do currículo básico, cada aluno permanece o tempo que fizer sentido para o próprio percurso."),
+           ("Quanto custa?", "Os valores dependem da frequência. A mensalidade de uma aula por semana é R$ 420, e há também pacotes de 2 ou 3 aulas por mês e aula avulsa. O material não está incluído. Os valores completos são apresentados na aula experimental."),
+           ("Como escolho os dias de aula?", "Você escolhe dias fixos na semana, conforme a frequência do seu plano. O dia da aula experimental é combinado pelo WhatsApp."),
+           ("O que acontece além das aulas?", "Sessões de modelo vivo, encontros de História da Arte, projetos especiais e visitas a exposições."),
+           ("E se eu precisar faltar?", "Basta desmarcar pelo app com pelo menos 1 hora de antecedência. A falta vira uma reposição, que pode ser usada em qualquer dia com vaga.")]
     def acordeao(itens, abrir_primeiro=True):
         return '<div class="acordeao">' + "".join(
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
@@ -452,34 +452,40 @@ def build():
         return f'<ol class="{cls}" role="list">' + "".join(
             f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
     ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
-    FAQ_AULAS = FAQ[:4] + [("Como são as turmas?", "Turmas de até 8 pessoas, à noite durante a semana e à tarde aos sábados. Cada aula dura 3 horas.*")] + FAQ[4:]
-    PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes.*"), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.*")]
+    FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier funciona como um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
+    PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.")]
     def _aviso(k, t):
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="selo">Inscrições abertas</p><h3 class="t3">Atelier</h3><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, a turma e o modo de trabalho.*</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div></div>
-</section>
-<section class="embreve wrap" aria-label="Em breve"><div class="preparo__grade">''' + "".join(
-      f'<div class="preparo__item rev"><p class="selo">Em breve</p><h3 class="t3">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{_aviso(k, t)}</div></div>' for k, t, d in PREPARO) + '''</div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="selo">Inscrições abertas</p><h3 class="t3">Atelier</h3><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Faça Parte</a></div></div></div>
 </section>'''
+    # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
+    INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
+      f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
+        ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
+        ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "R$ 420, uma vez por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
 <section class="aulas-foto">
   <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
+{INFO_AULAS}
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO, numerar=True))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria linguagem.</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
-  {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, onde os artistas abordam os fundamentos básicos — e é a partir disso que cada artista é conduzido ao aprofundamento de sua prática.</p>")}
+  {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, em que todos estudam os mesmos fundamentos. A partir dela, cada artista é conduzido a aprofundar a própria prática.</p>")}
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
+<section class="secao wrap" id="embreve">
+  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>", '<ul class="itens" role="list">' + "".join(f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{_aviso(k, t)}</div></li>' for k, t, d in PREPARO) + '</ul>')}
+  <hr class="filete">
+</section>
 <section class="secao wrap" id="faq">
-  {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.*</p>", '<button class="btn btn-preto faq-abrir" type="button" aria-controls="faq-lista" aria-expanded="false" hidden>Ver perguntas</button>')}
-  <div id="faq-lista" class="faq-lista">{acordeao(FAQ_AULAS, abrir_primeiro=False)}</div>
+  {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.</p>", acordeao(FAQ_AULAS, abrir_primeiro=False))}
 </section>''', fim=ATELIER_FIM)
 
     # ---------------- Blog ----------------
@@ -529,7 +535,7 @@ def build():
     # ---------------- Faça Parte ----------------
     pagina("faca-parte.html", "Faça Parte · Alma", "Candidate-se para estudar no Alma: conte quem você é e o que procura.",
       '''<section class="abertura escura wrap"><h1 class="t1">Faça Parte</h1>
-  <p>O ingresso no Alma começa por uma aula experimental: um primeiro contato com o atelier, a turma e o método de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.*</p></section>
+  <p>O ingresso no Alma começa por uma aula experimental, um primeiro contato com o atelier, o grupo e o modo de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
 <section class="secao wrap" id="ingresso">
   ''' + intro("Como ingressar", "", itens(INGRESSO, numerar=True)) + '''
 </section>
@@ -553,13 +559,13 @@ def build():
     # ---------------- Contato ----------------
     pagina("contato.html", "Contato · Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
       '''<section class="abertura escura wrap"><h1 class="t1">Contato</h1>
-  <p>O Alma fica em São Caetano do Sul, no ABC Paulista. O atendimento acontece de segunda a sábado, e a visita ao atelier pode ser agendada previamente por WhatsApp ou e-mail.*</p></section>
+  <p>O Alma fica em São Caetano do Sul, no ABC Paulista. O atendimento acontece de segunda a sábado, e a visita ao atelier pode ser agendada por WhatsApp ou e-mail.</p></section>
 <section class="contatos-sec wrap">
   <div class="duas">
     <div class="lista rev">
-      <div><h2 class="t3">Endereço</h2><p class="corpo">Rua São Paulo, 864 — São Caetano do Sul, São Paulo. Entrada pelo portão lateral, sem campainha: bata na porta de vidro.*</p></div>
-      <div><h2 class="t3">WhatsApp</h2><p class="corpo"><a href="https://wa.me/5511993196228" target="_blank" rel="noopener">(11) 99319-6228 <span class="seta">↗︎</span></a>. Canal usado para agendamento de aula experimental, dúvidas sobre turmas e informações sobre materiais.*</p></div>
-      <div><h2 class="t3">E-mail</h2><p class="corpo"><a href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a> para o atelier. <a href="mailto:loja@almaestudosvisuais.com.br">loja@almaestudosvisuais.com.br</a> para pedidos e materiais.*</p></div>
+      <div><h2 class="t3">Endereço</h2><p class="corpo">Rua São Paulo, 864 — São Caetano do Sul, São Paulo. A entrada é pelo portão lateral. Como não há campainha, basta bater na porta de vidro.</p></div>
+      <div><h2 class="t3">WhatsApp</h2><p class="corpo"><a href="https://wa.me/5511993196228" target="_blank" rel="noopener">(11) 99319-6228 <span class="seta">↗︎</span></a>. Para agendar a aula experimental, tirar dúvidas sobre as aulas e pedir informações sobre materiais.</p></div>
+      <div><h2 class="t3">E-mail</h2><p class="corpo"><a href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a> para o atelier. <a href="mailto:loja@almaestudosvisuais.com.br">loja@almaestudosvisuais.com.br</a> para pedidos e materiais.</p></div>
     </div>
     <iframe class="mapa rev" title="Mapa: Rua São Paulo, 864, São Caetano do Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=Rua%20S%C3%A3o%20Paulo%2C%20864%2C%20S%C3%A3o%20Caetano%20do%20Sul%20-%20SP&output=embed"></iframe>
@@ -567,7 +573,7 @@ def build():
   <hr class="filete">
 </section>
 <section class="secao wrap">
-  ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser apresentadas por e-mail ou WhatsApp.*</p>",
+  ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser enviadas por e-mail ou WhatsApp.</p>",
       '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>WhatsApp <span class="seta">↗︎</span></a></div>') + '''
 </section>''')
 

@@ -72,7 +72,7 @@ O equilíbrio é parte dessa síntese. No *São Jerônimo* de El Greco, o leve d
 
 ### No atelier
 
-Para nós, compreender o movimento é compreender a relação entre forças no Espaço. São a direção, a posição e a dimensão dos elementos no plano que determinam para onde essas forças se dirigem e com que intensidade. Por isso esse estudo está na base do entendimento da composição, e de toda imagem que pretenda conduzir o olhar.*
+Para nós, compreender o movimento é compreender a relação entre forças no Espaço. São a direção, a posição e a dimensão dos elementos no plano que determinam para onde essas forças se dirigem e com que intensidade. Por isso esse estudo está na base do entendimento da composição e de toda imagem que pretenda conduzir o olhar.
 
 ## Referências
 
