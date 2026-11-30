@@ -89,7 +89,7 @@ RODAPE = f'''{ACOMPANHE}
     <div class="rod__linha rod__sobre">
       <a class="rod__marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
       <p class="rod__rot">Sobre o Alma</p>
-      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de Desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.</p>
+      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.</p>
       <a class="rod__a rod__mais" href="{LOJA}" target="_blank" rel="noopener">Conheça a loja{SETA_EXT}</a>
     </div>
     <div class="rod__linha">
@@ -157,23 +157,23 @@ def intro(titulo, texto_html, extra="", tag="h2"):
 
 FRENTES_TXT = {
   "inicio": [
-    ("frente-atelier.jpg", "Nosso atelier", "Formação em estrutura de atelier, onde o percurso do aluno é construído a partir de um currículo básico, com desenvolvimento gradual de sua percepção para explorar sua própria Forma."),
-    ("frente-jovens.jpg", "Jovens Artistas", "Introdução da prática artística e desenvolvimento da percepção visual para crianças e adolescentes, respeitando o tempo de aprendizagem de cada idade e estimulando a observação, a criatividade e a construção do repertório."),
-    ("frente-extensao.jpg", "Extensão", "Extensão leva a prática artística para além do espaço interno do Alma, desenvolvendo atividades abertas sazonais que ampliam o contato com as Artes Visuais e com a criação."),
+    ("frente-atelier.jpg", "Nosso atelier", "Formação contínua para adultos. O aluno começa pelo currículo básico e, aos poucos, desenvolve o olhar e o trabalho nos meios que escolher."),
+    ("frente-jovens.jpg", "Jovens Artistas", "Aulas para crianças e adolescentes, com a base do atelier adaptada a cada idade. O foco está em aprender a observar e em formar, desde cedo, um repertório próprio."),
+    ("frente-extensao.jpg", "Extensão", "Workshops e atividades abertas, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
   ],
   "aulas": [
-    ("frente-atelier.jpg", "Nosso atelier", "Formação em estrutura de atelier, onde o percurso do aluno é construído a partir de um currículo básico, com desenvolvimento gradual de sua percepção para explorar sua própria Forma."),
-    ("frente-jovens.jpg", "Jovens Artistas", "Introdução da prática artística e desenvolvimento da percepção visual para crianças e adolescentes, respeitando o tempo de aprendizagem de cada idade e estimulando a observação, a criatividade e a construção do repertório."),
-    ("frente-extensao.jpg", "Extensão", "Extensão leva a prática artística para além do espaço interno do Alma, desenvolvendo atividades abertas sazonais que ampliam o contato com as Artes Visuais e com a criação."),
+    ("frente-atelier.jpg", "Nosso atelier", "Formação contínua para adultos. O aluno começa pelo currículo básico e, aos poucos, desenvolve o olhar e o trabalho nos meios que escolher."),
+    ("frente-jovens.jpg", "Jovens Artistas", "Aulas para crianças e adolescentes, com a base do atelier adaptada a cada idade. O foco está em aprender a observar e em formar, desde cedo, um repertório próprio."),
+    ("frente-extensao.jpg", "Extensão", "Workshops e atividades abertas, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
   ],
 }
 FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": "nossas-aulas.html#frentes", "Extensão": "nossas-aulas.html#frentes"}
 
 def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in itens)
 
-PERCURSO = [("Aula experimental", "Uma primeira aula orientada, junto ao grupo, para conhecer o atelier e o modo de trabalho."),
+PERCURSO = [("Aula experimental", "Uma aula com o grupo, para você conhecer o atelier e o modo como trabalhamos."),
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
-            ("Formação Contínua", "Concluído o currículo básico, o aluno escolhe o seu meio — aquarela, guache, acrílica, óleo, escultura ou gravura — e nele se aprofunda, sem prazo de conclusão.")]
+            ("Formação Contínua", "Depois do currículo básico, o aluno escolhe o seu meio — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
             ("Aula no atelier", "Você participa de uma aula regular, junto ao grupo e com orientação individual. Conversamos sobre seu repertório e sobre o que pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
@@ -330,7 +330,7 @@ def cartao_nota(x):
 <div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
 
 NOTAS_SEC = f'''<section class="secao wrap" id="notas">
-  {intro("Notas e Ensaios", "<p>Notas e ensaios sobre percepção visual, processos de criação, técnica, História da Arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>",
+  {intro("Notas e Ensaios", "<p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>",
          '<a class="btn btn-preto" href="blog.html">Ver todos</a>')}
   <div class="tres apos-cab">''' + "".join(cartao_nota(x) for x in TEXTOS[:3]) + '''</div>
 </section>'''
@@ -342,8 +342,8 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
 def continuar(excluir=("sobre",), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
-      ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.", False),
-      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para Desenho, pintura e escultura, escolhidos a partir da prática de atelier.", True),
+      ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "O percurso de cada aluno, do currículo básico à pesquisa própria.", False),
+      ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para desenho, pintura e escultura, escolhidos por quem os usa no atelier.", True),
       ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
       ("sobre", "sobre.html", "img/sobre-bauhaus.jpg", "", "Sobre", "O Alma", "O manifesto, a história do atelier e a direção pedagógica.", False),
     ]
@@ -377,7 +377,7 @@ def build():
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
-      <p class="corpo">Somos um Centro de Estudos Visuais dedicado à formação, pesquisa e experimentação em Artes Visuais. Tratamos a percepção como forma ativa de compreensão do mundo e operamos em três frentes: o Atelier, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Extensão, que leva a prática visual para além do espaço interno do Atelier.</p></div>
+      <p class="corpo">O Alma é um centro de estudos visuais. Partimos da percepção, porque é nela que toda obra começa, e organizamos o trabalho em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier a quem está de fora, em workshops e atividades ao longo do ano.</p></div>
     <div class="botoes rev"><a class="btn btn-claro" href="sobre.html">Saiba mais</a><a class="btn btn-linha" href="faca-parte.html">Quero começar</a></div>
   </div>
 </section>
@@ -411,8 +411,8 @@ def build():
     HISTORIA = ("<p>O Alma nasceu em São Caetano do Sul, São Paulo, como espaço de trabalho de seu fundador, Giancarlo Avantaggiato. Da prática individual vieram as primeiras aulas, e delas as primeiras turmas. Aos poucos, o espaço assumiu a forma de um atelier dedicado à formação em Artes Visuais, onde ensino, pesquisa e produção acontecem no mesmo lugar.</p>"
       "<p>A formação segue a lógica do atelier. Todos partem de uma base comum, o currículo básico de Desenho e Plástica, e a partir dela cada aluno desenvolve os temas e processos que lhe interessam — aquarela, guache, acrílica, óleo, escultura, gravura, colagem ou design. As aulas são coletivas e o acompanhamento é individual. Numa mesma aula trabalham lado a lado pessoas em técnicas e momentos diferentes, cada uma em seu próprio percurso.</p>"
       "<p>Com o tempo, o atelier tornou-se também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições.</p>")
-    DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor do Alma. Há mais de treze anos trabalha entre Desenho, pintura, colagem e escultura, com mostras individuais e coletivas em diferentes Estados do Brasil e escultura pública em São Caetano do Sul.</p>"
-      "<p>Graduado em Design de Produto e mestre em Arquitetura, Urbanismo e Design pelo Centro Universitário Belas Artes de São Paulo, dedica sua pesquisa à transposição <em>da Ideia à Forma</em>, tema de seu mestrado.</p>"
+    DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor do Alma. Há mais de treze anos trabalha entre desenho, pintura, colagem e escultura, com mostras individuais e coletivas em diferentes estados do Brasil e escultura pública em São Caetano do Sul.</p>"
+      "<p>Graduado em Design de Produto e mestre em Arquitetura, Urbanismo e Design pelo Centro Universitário Belas Artes de São Paulo, pesquisa como as ideias se transformam em forma, tema de seu mestrado.</p>"
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
@@ -438,13 +438,13 @@ def build():
 {continuar()}''')
 
     # ---------------- Nossas aulas ----------------
-    FORMACAO = [("Formação Básica e Contínua", "A formação parte de princípios como a percepção visual, a composição do espaço pictórico e o modo como a luz constrói a forma."),
-              ("Diferentes Materiais", "A abordagem de materiais é extensa e direcionada à autoexpressão de cada aluno, ao mesmo tempo que respeita as características intrínsecas do meio. Após um ciclo teórico básico, o aluno é conduzido ao seu trabalho pelo material que mais deseja explorar."),
-              ("Diferentes Artistas", "Composto por diferentes artistas, o Alma promove um ambiente de aprendizado horizontal, no qual a mesma turma reúne alunos em materiais, meios e estágios diferentes — cada percurso seguindo sua própria lógica de desenvolvimento. Nesse espaço, a singularidade de cada um não é apagada pela comunidade — pelo contrário, se nutre dela.")]
-    ENSINO = [("Percepção", "Percepção é a operação pela qual a mente organiza o mundo sensível em estruturas reconhecíveis — direções, formas, relações, tensões. A percepção, nesse sentido, opera ao nível dos sentidos o que o raciocínio realiza no nível do pensamento — ela já é, em si, uma forma de inteligência."),
-              ("Formação do Pensamento", "O ver é compreender. O pensamento se forma dentro da atividade perceptiva, desde o primeiro instante em que se organiza o que se vê, constrói repertório, e passa a orientar como a pessoa relaciona parte e todo, reconhece padrão em meio à complexidade, julga tensão e equilíbrio em qualquer experiência, visual ou não."),
-              ("Técnica e Processo", "A técnica se desenvolve de acordo com cada tipo de material, e é o meio que conduz o artista da ideia à forma."),
-              ("Composição", "Composição é a organização das partes de uma obra em relação ao todo, como um sistema de tensões, proporções e direções — a construção de uma unidade que dá corpo visível a um sentido.")]
+    FORMACAO = [("Formação Básica e Contínua", "Todo aluno começa pelo mesmo lugar. No Desenho e na Plástica se aprende a observar proporções, espaço e a luz que constrói a forma."),
+              ("Diferentes Materiais", "O aluno conhece muitos materiais e aprende o que cada um permite. Depois do currículo básico, escolhe aquele que mais deseja explorar e passa a desenvolver o seu trabalho a partir dele."),
+              ("Diferentes Artistas", "O Alma reúne pessoas de trajetórias diferentes. Numa mesma aula, alunos trabalham em materiais e etapas distintas, cada um no seu percurso, e aprendem também uns com os outros. A convivência alimenta o trabalho de cada um.")]
+    ENSINO = [("Percepção", "Perceber é organizar. Diante de qualquer coisa, a mente reúne o que vê em direções, formas e relações antes mesmo de nomeá-las. Esse trabalho acontece nos sentidos, mas tem a mesma natureza do raciocínio. Por isso entendemos a percepção como uma forma de inteligência."),
+              ("Formação do Pensamento", "Ver já é compreender. Ao organizar o que vê, a pessoa aprende a relacionar a parte com o todo e a perceber quando algo está em tensão ou em equilíbrio. Essa capacidade serve ao trabalho no atelier e a qualquer outra experiência."),
+              ("Técnica e Processo", "Cada material pede uma técnica própria, e o domínio dela permite ao artista levar a ideia até a forma."),
+              ("Composição", "Compor é organizar as partes de uma obra em função do todo. Cada elemento tem peso e direção e age sobre os outros. Quando essas forças se equilibram, a obra ganha unidade e passa a dizer alguma coisa.")]
     FAQ = [("Preciso saber desenhar para começar?", "Não. Todos começam pelo currículo básico de Desenho e Plástica, com ou sem experiência anterior."),
            ("Para quem são as aulas?", "As aulas regulares são para adultos, de qualquer idade e em qualquer momento da vida. O programa para crianças e adolescentes, Jovens Artistas, abre em breve."),
            ("Quanto tempo dura o curso?", "Não há prazo de conclusão. Depois do currículo básico, cada aluno permanece o tempo que fizer sentido para o próprio percurso."),
@@ -477,17 +477,17 @@ def build():
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "R$ 420, uma vez por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
-  <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
+  <p>O atelier é um lugar de trabalho, de estudo e de convivência. As aulas são coletivas, e cada aluno é acompanhado de perto. O trabalho parte do que ele já traz, passa pelo currículo básico e, aos poucos, se abre para os meios e temas que mais lhe interessam.</p></section>
 <section class="aulas-foto">
   <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
 {INFO_AULAS}
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, desenvolve uma pesquisa própria.</p>", itens(PERCURSO, numerar=True))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Depois, cada um escolhe o seu meio e, com o tempo, desenvolve uma pesquisa própria.</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
-  {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, em que todos estudam os mesmos fundamentos. A partir dela, cada artista é conduzido a aprofundar a própria prática.</p>")}
+  {intro("Sobre o ensino", "<p>O ensino do Alma se apoia em algumas ideias. Elas estão presentes desde a primeira aula e acompanham o aluno em todo o percurso.</p>")}
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
 <section class="secao wrap" id="frentes">
@@ -503,7 +503,7 @@ def build():
     CONT = f"{N} texto publicado" if N == 1 else f"{N} textos publicados"
     pagina("blog.html", "Blog | Alma", "Notas e Ensaios: textos sobre percepção visual, processos de criação, técnica e história da arte.",
       f'''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Blog</h1>
-  <p>Notas e ensaios sobre percepção visual, processos de criação, técnica, História da Arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>
+  <p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>
   <div class="busca">
     <label for="q">O que você procura?</label>
     <div class="barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
