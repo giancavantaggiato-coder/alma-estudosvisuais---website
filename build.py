@@ -187,7 +187,7 @@ def video_percurso():
         return f'''<div class="larga video apos-cab rev"><video src="img/percurso.mp4" controls playsinline preload="metadata"></video></div>'''
     return f'''<div class="larga video video--breve apos-cab rev"><img src="{capa}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>'''
 
-def frentes(qual):
+def frentes(qual, so_breve=False):
     def cartao(img, t, d):
         chave = "jovens" if t == "Jovens Artistas" else "extensao"
         if t == "Nosso atelier":
@@ -201,7 +201,10 @@ def frentes(qual):
 <label class="sr" for="avise-{qual}-{chave}">Seu e-mail para saber quando {t} abrir</label>
 <input class="campo" id="avise-{qual}-{chave}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
 <button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p></div></div>'''
-    return '<div class="tres">' + "".join(cartao(*c) for c in FRENTES_TXT[qual]) + '</div>'
+    lista = [c for c in FRENTES_TXT[qual] if not (so_breve and c[1] == "Nosso atelier")]
+    if so_breve:
+        return "".join(cartao(*c) for c in lista)
+    return '<div class="tres">' + "".join(cartao(*c) for c in lista) + '</div>'
 
 EDUCACAO = f'''<section class="secao wrap" id="educacao">
   {intro("Educação", "<p>A formação no Alma acontece em três segmentos: nosso Atelier, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Extensão, que leva a prática visual para além do espaço interno do Atelier.</p>")}
@@ -325,7 +328,7 @@ def cartao_nota(x):
 <div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
 
 NOTAS_SEC = f'''<section class="secao wrap" id="notas">
-  {intro("Notas e Ensaios", "<p>Notas e ensaios sobre percepção visual, processos de criação, técnica, história da arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>",
+  {intro("Notas e Ensaios", "<p>Notas e ensaios sobre percepção visual, processos de criação, técnica, História da Arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>",
          '<a class="btn btn-preto" href="blog.html">Ver todos</a>')}
   <div class="tres apos-cab">''' + "".join(cartao_nota(x) for x in TEXTOS[:3]) + '''</div>
 </section>'''
@@ -411,7 +414,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda Forma que vemos resulta de uma operação do olho, que distribui a Luz e articula os espaços Positivos e Negativos no campo. O Alma ensina a dominar essa operação em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
+  <p>Toda Forma que vemos é construída pela percepção. Antes de reconhecermos qualquer coisa, ela já organizou a Luz em Valores, separou o Positivo do Negativo e estabeleceu relações de direção e peso no campo. O Alma ensina a dominar essa construção em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -478,16 +481,15 @@ def build():
 </section>
 {INFO_AULAS}
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria linguagem.</p>", itens(PERCURSO, numerar=True))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, um modo próprio de trabalhar.</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
   {intro("Sobre o ensino", "<p>O percurso começa por uma base comum, em que todos estudam os mesmos fundamentos. A partir dela, cada artista é conduzido a aprofundar a própria prática.</p>")}
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
-<section class="secao wrap" id="embreve">
-  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>", '<ul class="itens" role="list">' + "".join(f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p><div class="preparo__acao">{_aviso(k, t)}</div></li>' for k, t, d in PREPARO) + '</ul>')}
-  <hr class="filete">
+<section class="secao wrap" id="frentes">
+  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>", '<div class="breve-cartoes">' + frentes("aulas", so_breve=True) + '</div>')}
 </section>
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.</p>", acordeao(FAQ_AULAS, abrir_primeiro=False))}
@@ -498,8 +500,8 @@ def build():
     N = len(TEXTOS)
     CONT = f"{N} texto publicado" if N == 1 else f"{N} textos publicados"
     pagina("blog.html", "Blog | Alma", "Notas e Ensaios: textos sobre percepção visual, processos de criação, técnica e história da arte.",
-      f'''<section class="abertura escura wrap"><h1 class="t1">Blog</h1>
-  <p>Notas e ensaios sobre percepção visual, processos de criação, técnica, história da arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>
+      f'''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Blog</h1>
+  <p>Notas e ensaios sobre percepção visual, processos de criação, técnica, História da Arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>
   <div class="busca">
     <label for="q">O que você procura?</label>
     <div class="barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
