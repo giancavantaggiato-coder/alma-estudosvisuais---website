@@ -600,3 +600,5 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .intro__tit{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .etiqueta{display:inline-block;font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro);color:var(--preto);border-radius:2px}
 .etiqueta{background:var(--preto);color:var(--claro)}
+/* Manifesto em versos */
+.versos{text-wrap:balance}

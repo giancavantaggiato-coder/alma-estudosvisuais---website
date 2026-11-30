@@ -406,8 +406,12 @@ def build():
         VIDEO_MANIFESTO = f'<div class="larga video manifesto-video rev"><video src="img/manifesto.mp4"{capa} controls playsinline preload="metadata"></video></div>'
     else:
         VIDEO_MANIFESTO = ""
-    estrofes = "".join("<p>" + " ".join(v) + "</p>" for v in [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:]) + \
-      "<p>A vida que queremos viver ainda está por ser criada. E nossa natureza é criadora.</p>"
+    # Manifesto em versos: cada verso numa linha, e a última palavra de cada verso presa à anterior (sem viúvas)
+    def _verso(v):
+        i = v.rfind(" ")
+        return v if i < 0 else v[:i] + "&nbsp;" + v[i+1:]
+    estrofes = "".join('<p class="versos">' + "<br>".join(_verso(x) for x in v) + "</p>" for v in
+      [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver ainda está por ser criada.", "E nossa natureza é criadora."]])
     HISTORIA = ("<p>O Alma começou como o atelier de Giancarlo Avantaggiato, em São Caetano do Sul, onde ele desenvolvia o próprio trabalho de pintura e escultura. Pouco depois, uma colega passou a dividir o espaço para conduzir uma prática de desenho, e as primeiras aulas surgiram desse convívio. As turmas cresceram, e o atelier foi ganhando a forma de uma escola sem deixar de ser um lugar de produção.</p>"
       "<p>O modo de ensinar vem da tradição dos ateliers e da Bauhaus, que começava a formação pelos sentidos e pelos materiais antes da técnica. Por isso todos passam pela mesma base de Desenho e Plástica e, depois, seguem caminhos diferentes, lado a lado com pessoas em outros momentos do percurso.</p>"
       "<p>Com o tempo, o atelier passou a ser também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia.</p>")
