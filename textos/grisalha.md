@@ -60,7 +60,7 @@ A camada de baixo nunca desaparece por completo, e os pintores aprenderam a cont
 
 <figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ingres_Odalisque_in_Grisaille.jpg" alt="Pintura em tons de cinza de uma mulher nua reclinada de costas sobre um divã, com o rosto voltado para o observador" loading="lazy"><figcaption>Jean-Auguste-Dominique Ingres e atelier, Odalisca em grisalha, c. 1824–1834. The Metropolitan Museum of Art, Nova York. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
-Da parede de Pádua ao atelier de Ingres, o princípio se manteve. O estudo do Valor foi, e continua sendo, fundamental para entender a chave de uma composição — se ela se constrói nos tons claros, nos escuros ou no contraste entre os dois, e quanto pesa cada massa de sombra diante da Luz. Antes de decidir de que cor é a Luz, o pintor decide onde ela está. A grisalha torna essa decisão visível.
+Entre a parede de Pádua e o atelier de Ingres mudaram os materiais e a função da camada de baixo, mas a ordem do trabalho continuou a mesma, com o Valor resolvido antes da cor. É na fase monocromática que se define a chave da pintura, se ela será conduzida pelos claros, pelos escuros ou por um contraste forte entre eles, e como as grandes massas de sombra se distribuem em relação às áreas iluminadas. Uma cor pode ser corrigida nas camadas seguintes. Já um erro de Valor na base, como uma sombra clara demais ou um plano que avança quando deveria recuar, atravessa todas as camadas e é muito mais difícil de remediar. Por isso a grisalha segue útil como exercício, mesmo para quem pinta direto na cor.
 
 ## Referências
 
