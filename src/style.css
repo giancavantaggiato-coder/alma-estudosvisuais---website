@@ -592,13 +592,6 @@ button,input,textarea{font:inherit;color:inherit}
 .breve-cartoes .avise .btn{min-width:0}
 @media (max-width:480px){ .breve-cartoes{grid-template-columns:1fr;gap:40px} .breve-cartoes .frente .foto{aspect-ratio:4/3} }
 
-/* Celular: texto corrido justificado, última linha à esquerda, com hifenização */
-@media (max-width:749px){
-  .abertura:not(.abertura--centro) h1 + p,
-  main .corpo p, main p.corpo, .manifesto p, .artigo-corpo p, .acordeao .corpo{
-    text-align:justify;text-align-last:left;hyphens:manual;-webkit-hyphens:manual}
-  .frente .corpo,.post .corpo,.cartao .corpo,.ficha dd,.selo,.aviso{text-align:left;hyphens:manual}
-}
 
 /* Sem viúvas: a última linha nunca fica com uma palavra sozinha */
 p,.corpo,dd,figcaption{text-wrap:pretty}

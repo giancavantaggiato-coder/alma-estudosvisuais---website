@@ -416,7 +416,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda obra visual nasce da percepção. A luz que chega ao olho ganha Forma quando é ordenada em relações de Valor, de direção e de proximidade, e essa ordem se estabelece antes mesmo de reconhecermos o que vemos. Cada parte se define pelo todo de que participa. O Alma ensina a perceber e a conduzir essa organização em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
+  <p>Toda obra visual nasce da percepção. Antes mesmo de reconhecermos o que está diante de nós, o olhar já organizou o que vê, aproximou o que se parece, separou o que contrasta e deu a cada parte um peso e uma direção. É dessa organização que parte o trabalho do artista. O Alma ensina a perceber esse processo e a conduzi-lo, em três frentes que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -438,7 +438,7 @@ def build():
 {continuar()}''')
 
     # ---------------- Nossas aulas ----------------
-    FORMACAO = [("Formação Básica e Contínua", "A formação parte de princípios como a percepção visual, a composição do espaço pictórico e a relação entre Luz e Forma."),
+    FORMACAO = [("Formação Básica e Contínua", "A formação parte de princípios como a percepção visual, a composição do espaço pictórico e o modo como a luz constrói a forma."),
               ("Diferentes Materiais", "A abordagem de materiais é extensa e direcionada à autoexpressão de cada aluno, ao mesmo tempo que respeita as características intrínsecas do meio. Após um ciclo teórico básico, o aluno é conduzido ao seu trabalho pelo material que mais deseja explorar."),
               ("Diferentes Artistas", "Composto por diferentes artistas, o Alma promove um ambiente de aprendizado horizontal, no qual a mesma turma reúne alunos em materiais, meios e estágios diferentes — cada percurso seguindo sua própria lógica de desenvolvimento. Nesse espaço, a singularidade de cada um não é apagada pela comunidade — pelo contrário, se nutre dela.")]
     ENSINO = [("Percepção", "Percepção é a operação pela qual a mente organiza o mundo sensível em estruturas reconhecíveis — direções, formas, relações, tensões. A percepção, nesse sentido, opera ao nível dos sentidos o que o raciocínio realiza no nível do pensamento — ela já é, em si, uma forma de inteligência."),
