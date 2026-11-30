@@ -49,7 +49,7 @@ Ele observa ainda que os objetos de uso diário marcam a identidade de um lugar 
 
 ### O objeto na obra de arte
 
-A segunda metade do ensaio segue o objeto na arte. Dorfles lembra que a natureza-morta autônoma, feita apenas para representar objetos, surgiu por volta do início do Barroco. Ali, as coisas feitas pelo homem passaram a ser protagonistas da pintura, no lugar das cenas sagradas e históricas. Daí foi um passo curto para que o objeto deixasse de ser representado e passasse a ser apresentado, incluído fisicamente na obra, como nas colagens de Kurt Schwitters e nas *combine paintings* de Robert Rauschenberg.
+A segunda metade do ensaio segue o objeto na arte. Dorfles lembra que a natureza-morta autônoma, feita apenas para representar objetos, surgiu por volta do início do Barroco. Ali, as coisas feitas pelo homem passaram a ser protagonistas da pintura, no lugar dos temas sagrados e históricos. Daí foi um passo curto para que o objeto deixasse de ser representado e passasse a ser apresentado, incluído fisicamente na obra, como nas colagens de Kurt Schwitters e nas *combine paintings* de Robert Rauschenberg.
 
 <figure class="figura vertical"><img src="img/schwitters-merzzeichnung-85.png" alt="Colagem de recortes de jornal, bilhetes e papéis coloridos sobrepostos em ângulos diversos, com um triângulo vermelho ao centro" loading="lazy"><figcaption>Kurt Schwitters, Merzzeichnung 85, Zickzackrot, 1920, colagem. Domínio público, via Wikimedia Commons.</figcaption></figure>
 

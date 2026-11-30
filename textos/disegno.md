@@ -4,7 +4,7 @@ Quando falamos em Desenho, não falamos apenas da linha traçada sobre o papel. 
 
 *Disegno* vem do latim *designare*, que os dicionários do século XVI definiam como indicar por meio de sinais. Nos documentos da construção da catedral de Florença, ainda no século XIV, a palavra já aparecia ligada a projeto, e um registro de 1367 manda desfazer todos os outros *disegnamenti* — os modelos e projetos da obra —, fossem de tijolo, de madeira ou de papel. Desenho, ali, era uma ideia que se tornava visível, qualquer que fosse o material.
 
-Pouco depois, por volta de 1400, Cennino Cennini escreveu um dos primeiros manuais de pintura, o *Libro dell'arte*. Para ele, o fundamento da arte estava no desenho e na cor, mas o estudo devia começar pelo desenho. E o exercício diário com a pena tinha um efeito que ia além da habilidade da mão.
+Pouco depois, por volta de 1400, Cennino Cennini escreveu um dos primeiros manuais de pintura, o *Libro dell'arte*. Para ele, o fundamento da arte estava no desenho e na cor, mas o estudo devia começar pelo desenho. E o exercício diário com a pena tinha um alcance que ia além da habilidade da mão.
 
 <div class="citacao">
 
@@ -55,7 +55,7 @@ Do lado veneziano, Lodovico Dolce respondia que invenção, desenho e cor tinham
 
 ### No atelier
 
-No Alma, o Desenho é a base de todos os cursos, da pintura à escultura. Não pela tradição, e sim porque nele se forma o que Cennini chamava de desenho dentro da cabeça — a capacidade de ver a proporção do todo com as partes, de organizar a Configuração antes de executá-la, de saber o que se quer antes de tocar o material. A técnica de cada meio vem depois e se apoia nessa base. Escrever Desenho com maiúscula é um modo de lembrar que ele é, ao mesmo tempo, ideia e linha.
+No Alma, o Desenho é a base de todos os cursos, da pintura à escultura. A razão está menos na tradição do que no que nele se forma, o que Cennini chamava de desenho dentro da cabeça — a capacidade de ver a proporção do todo com as partes, de organizar a Configuração antes de executá-la, de saber o que se quer antes de tocar o material. A técnica de cada meio vem depois e se apoia nessa base. Escrever Desenho com maiúscula é um modo de lembrar que ele é, ao mesmo tempo, ideia e linha.
 
 ## Referências
 

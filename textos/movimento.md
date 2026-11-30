@@ -13,7 +13,7 @@ Antes de ser um tema da arte, portanto, o movimento é uma das condições mais 
 
 Nas Artes Visuais convém separar dois fenômenos que o uso comum confunde. O movimento físico é a mudança de posição de um corpo ao longo do tempo — alguém que corre, um carro que passa, um bailarino que cruza o palco. O movimento óptico é o percurso que o olhar faz diante de uma estrutura visual. Uma pintura pendurada na parede não se desloca e, ainda assim, conduz nossos olhos de um ponto a outro, segundo uma dinâmica pensada pelo artista que a compôs.
 
-Um não depende do outro. Arnheim observa que, cada vez que mudamos o ponto de fixação diante de um quadro, a imagem inteira se desloca na retina no sentido contrário, e mesmo assim o quadro continua imóvel para nós. O corpo informa ao cérebro cada movimento dos olhos e da cabeça, e a visão atribui o deslocamento a nós, e não às coisas. O que vemos, portanto, já é uma organização feita pela percepção.
+Um não depende do outro. Arnheim observa que, cada vez que mudamos o ponto de fixação diante de uma pintura, a imagem inteira se desloca na retina no sentido contrário, e mesmo assim a pintura continua imóvel para nós. O corpo informa ao cérebro cada movimento dos olhos e da cabeça, e a visão atribui o deslocamento a nós, e não às coisas. O que vemos, portanto, já é uma organização feita pela percepção.
 
 ### O que se move e o que fica
 
@@ -57,7 +57,7 @@ O cavalo a galope é o caso mais conhecido. Durante séculos foi pintado com as 
 
 <figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jean_Louis_Th%C3%A9odore_G%C3%A9ricault_001.jpg?width=1200" alt="Pintura de quatro cavalos de corrida com jóqueis, as pernas estendidas, sobre uma paisagem de céu nublado" loading="lazy"><figcaption>Théodore Géricault, O Derby de Epsom, 1821. Museu do Louvre, Paris. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
-Ainda assim, observa Arnheim, os pintores sustentaram com boa razão que a fotografia estava errada e os artistas certos, porque só a extensão máxima das pernas traduz em imagem a intensidade da corrida. Comparadas lado a lado, as fotografias de Muybridge são exatas, e o cavalo de Géricault é o que corre. Uma obra bem-sucedida não se dá pelo registro fiel de um instante, e sim pela sua totalidade.
+Ainda assim, observa Arnheim, os pintores sustentaram com boa razão que a fotografia estava errada e os artistas certos, porque só a extensão máxima das pernas traduz em imagem a intensidade da corrida. Comparadas lado a lado, as fotografias de Muybridge são exatas, e o cavalo de Géricault é o que corre. Uma obra bem-sucedida se sustenta pela sua totalidade, mais do que pelo registro fiel de um instante.
 
 <div class="citacao">
 
@@ -66,7 +66,7 @@ Ainda assim, observa Arnheim, os pintores sustentaram com boa razão que a fotog
 <p class="fonte">Rudolf Arnheim, <em>Arte e percepção visual</em>, p. 429–430<sup class="nota-ref"><a href="#nota-1" id="ref-1-4">1</a></sup></p>
 </div>
 
-O equilíbrio é parte dessa síntese. No *São Jerônimo* de El Greco, o leve desvio da barba para a direita compensa o peso das mãos e do livro, que estão à esquerda. Se cobrirmos a parte de baixo do quadro, esse contrapeso desaparece, e a barba passa a parecer deslocada por uma força externa, com tendência a retornar à vertical. Arnheim observa que, numa composição desequilibrada, as Formas não estabilizam suas posições umas em relação às outras e parecem fixadas em lugares arbitrários. A tensão dirigida deixa de ser lida como dinâmica e passa a ser lida como instabilidade.
+O equilíbrio é parte dessa síntese. No *São Jerônimo* de El Greco, o leve desvio da barba para a direita compensa o peso das mãos e do livro, que estão à esquerda. Se cobrirmos a parte de baixo da pintura, esse contrapeso desaparece, e a barba passa a parecer deslocada por uma força externa, com tendência a retornar à vertical. Arnheim observa que, numa composição desequilibrada, as Formas não estabilizam suas posições umas em relação às outras e parecem fixadas em lugares arbitrários. A tensão dirigida deixa de ser lida como dinâmica e passa a ser lida como instabilidade.
 
 <figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/TitiaanElGeromeFrick.jpg?width=1000" alt="Retrato de São Jerônimo, idoso, de barba branca longa, vestido de vermelho, com as mãos sobre um livro aberto" loading="lazy"><figcaption>El Greco, São Jerônimo, c. 1590–1600. The Frick Collection, Nova York. Domínio público, via Wikimedia Commons.</figcaption></figure>
 

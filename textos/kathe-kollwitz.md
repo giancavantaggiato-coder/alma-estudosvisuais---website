@@ -19,7 +19,7 @@ A escolha encontrou apoio em Max Klinger, cujos ciclos de gravuras ela conheceu 
 
 ### Os ciclos
 
-Em 1893, assistiu à estreia de *Os tecelões*, peça de Gerhart Hauptmann sobre a revolta dos tecelões da Silésia em 1844. Levou cinco anos para transformar a experiência em seis gravuras, publicadas em 1897 como *Uma revolta dos tecelões*. O título já diz muito. Não era a ilustração de uma peça nem de um episódio histórico, e sim uma sequência de gravuras que se sustentava sozinha, sobre uma condição que se repetia. Quando a série foi indicada para uma medalha de ouro no Salão de Berlim, em 1898, o próprio imperador Guilherme II vetou o prêmio.
+Em 1893, assistiu à estreia de *Os tecelões*, peça de Gerhart Hauptmann sobre a revolta dos tecelões da Silésia em 1844. Levou cinco anos para transformar a experiência em seis gravuras, publicadas em 1897 como *Uma revolta dos tecelões*. O título já diz muito. Em vez de ilustrar uma peça ou um episódio histórico, era uma sequência de gravuras que se sustentava sozinha, sobre uma condição que se repetia. Quando a série foi indicada para uma medalha de ouro no Salão de Berlim, em 1898, o próprio imperador Guilherme II vetou o prêmio.
 
 O ciclo seguinte, *Guerra dos camponeses*, concluído em 1908, foi o mais ambicioso do ponto de vista técnico. Para construir os tons, Kollwitz transferia para a chapa a trama do papel e até a textura de um tecido, usando o verniz mole, e acrescentava retículas de pontos com processos fotomecânicos. Na terceira folha, *Afiando a foice*, uma camponesa aparece de perto, iluminada de baixo, com os olhos reduzidos a fendas. Um gesto comum da vida no campo se torna o preparo de uma arma.
 
@@ -33,7 +33,7 @@ Em 1903, Kollwitz gravou *Mulher com criança morta*, talvez a gravura mais fort
 
 Em outubro de 1914, Peter morreu na Bélgica, nos primeiros meses da Primeira Guerra, aos dezoito anos. Kollwitz passou quase duas décadas trabalhando num memorial para ele, as figuras de pedra de um pai e uma mãe em luto, instaladas em 1932 num cemitério militar em Flandres, perto de onde o filho caiu.
 
-A guerra também mudou seus meios expressivos. Depois de anos de tentativas frustradas em gravura em metal e em litografia, ela se voltou para a xilogravura, seguindo o exemplo de Ernst Barlach. O ciclo *Guerra*, de 1922 e 1923, tem sete xilogravuras e nenhuma cena de combate. Como tema, seu valor de atenção se dá a partir de quem fica — as mães, os pais, as viúvas. Os planos de preto e branco cortados na madeira dão às figuras um peso quase escultórico. Sobre uma das folhas, anotou no diário que a prova tinha ficado clara e nítida demais.
+A guerra também mudou seus meios expressivos. Depois de anos de tentativas frustradas em gravura em metal e em litografia, ela se voltou para a xilogravura, seguindo o exemplo de Ernst Barlach. O ciclo *Guerra*, de 1922 e 1923, tem sete xilogravuras e nenhuma representação de combate. Como tema, seu valor de atenção se dá a partir de quem fica — as mães, os pais, as viúvas. Os planos de preto e branco cortados na madeira dão às figuras um peso quase escultórico. Sobre uma das folhas, anotou no diário que a prova tinha ficado clara e nítida demais.
 
 <div class="citacao">
 

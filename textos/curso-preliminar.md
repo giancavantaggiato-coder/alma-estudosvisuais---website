@@ -23,7 +23,7 @@ Itten deixou a Bauhaus em 1923, após divergências com Gropius. Gropius queria 
 
 ### Moholy-Nagy e a experiência direta
 
-Moholy-Nagy assumiu o curso em 1923 e o conduziu até 1928, com uma orientação mais racional e construtiva. Os exercícios táteis deixaram de ser livres e se tornaram sistemáticos. Os alunos montavam quadros táteis que reuniam sensações afins e contrastantes — pressão, atrito, temperatura, vibração —, organizadas de modo que cada qualidade fosse percebida com o menor estímulo possível. Com isso aprendiam a nomear com precisão as qualidades dos materiais. Depois vinham as construções em madeira, chapa de metal, vidro, arame e barbante, em que se estudavam o equilíbrio das forças, a estabilidade das estruturas e a economia no uso dos materiais.
+Moholy-Nagy assumiu o curso em 1923 e o conduziu até 1928, com uma orientação mais racional e construtiva. Os exercícios táteis deixaram de ser livres e se tornaram sistemáticos. Os alunos montavam pranchas táteis que reuniam sensações afins e contrastantes — pressão, atrito, temperatura, vibração —, organizadas de modo que cada qualidade fosse percebida com o menor estímulo possível. Com isso aprendiam a nomear com precisão as qualidades dos materiais. Depois vinham as construções em madeira, chapa de metal, vidro, arame e barbante, em que se estudavam o equilíbrio das forças, a estabilidade das estruturas e a economia no uso dos materiais.
 
 Para Moholy-Nagy, esse começo pelos sentidos não era um exercício gratuito. Era uma necessidade de seu tempo.
 
@@ -40,7 +40,7 @@ Viver de segunda mão, aqui, é conhecer as coisas pelo que se lê e se ouve sob
 
 Albers entrou na Bauhaus como aluno em 1920, fez o curso de Itten e passou a lecionar em 1923. A partir de 1928 conduziu sozinho o curso até o fechamento da escola. Antes de chegar a Weimar havia sido professor de crianças no ensino primário alemão, e trazia dessa experiência uma crítica à escola que apenas transmite conhecimento pronto. Tinha como princípio aprender pela experiência.
 
-Nos seus exercícios as ferramentas eram restritas, e o aluno não podia recorrer às soluções que já conhecia. Era levado a descobrir o que o próprio material permitia. Em vez de colar o papel, por exemplo, os alunos o costuravam, rebitavam ou prendiam com alfinetes, e o papel, o papelão e o celofane eram dobrados, cortados e tensionados até revelarem sua resistência e sua estabilidade. Usava-se o mínimo de material e, muitas vezes, uma única operação. Albers não oferecia soluções prontas nem corrigia os trabalhos. Aceitava muitas respostas, desde que cumprissem o critério que ele resumia na relação entre o esforço empregado e o efeito alcançado. Contra o velho lema de que conhecimento é poder, propunha outro para a educação: ver é poder.
+Nos seus exercícios as ferramentas eram restritas, e o aluno não podia recorrer às soluções que já conhecia. Era levado a descobrir o que o próprio material permitia. Em vez de colar o papel, por exemplo, os alunos o costuravam, rebitavam ou prendiam com alfinetes, e o papel, o papelão e o celofane eram dobrados, cortados e tensionados até revelarem sua resistência e sua estabilidade. Usava-se o mínimo de material e, muitas vezes, uma única operação. Albers não oferecia soluções prontas nem corrigia os trabalhos. Aceitava muitas respostas, desde que cumprissem o critério que ele resumia na relação entre o esforço empregado e o resultado alcançado. Contra o velho lema de que conhecimento é poder, propunha outro para a educação, o de que ver é poder.
 
 <div class="citacao">
 
