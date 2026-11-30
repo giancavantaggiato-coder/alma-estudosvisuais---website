@@ -15,7 +15,7 @@ Ela ainda insistiu na pintura, estudando cor em Munique entre 1888 e 1889. Numa 
 
 <figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Biergarten_mit_Figuren,_K%C3%A4the_Kollwitz_(K%C3%A4the_Kollwitz_Museum_K%C3%B6ln).jpg?width=1280" alt="Pintura a óleo de um jardim com mesas e figuras sentadas à sombra das árvores, em pinceladas soltas" loading="lazy"><figcaption>Käthe Kollwitz, Jardim de cervejaria com figuras, c. 1889, óleo sobre madeira. Käthe Kollwitz Museum Köln. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
-A escolha encontrou apoio em Max Klinger, cujos ciclos de gravuras ela conheceu ainda estudante. Em *Pintura e desenho*, de 1891, Klinger defendia que as artes em preto e branco mantinham uma relação mais livre com o mundo visível do que a pintura. Presa à cor e às aparências, a pintura servia ao prazer dos olhos. O desenho e a gravura estavam mais próximos da poesia, das ideias, e por isso podiam encarar o que não é belo. Kollwitz encontrou ali a justificativa para o caminho que já vinha tomando.
+A escolha encontrou apoio em Max Klinger, cujos ciclos de gravuras ela conheceu ainda estudante. Em *Pintura e desenho*, de 1891, Klinger defendia que as Artes em preto e branco mantinham uma relação mais livre com o mundo visível do que a pintura. Presa à cor e às aparências, a pintura servia ao prazer dos olhos. O desenho e a gravura estavam mais próximos da poesia, das ideias, e por isso podiam encarar o que não é belo. Kollwitz encontrou ali a justificativa para o caminho que já vinha tomando.
 
 ### Os ciclos
 
@@ -42,7 +42,7 @@ A guerra também mudou seus meios expressivos. Depois de anos de tentativas frus
 <p class="fonte">Käthe Kollwitz, diário, 13 de dezembro de 1922, citada por Elizabeth Prelinger, <em>Käthe Kollwitz</em>. Tradução livre<sup class="nota-ref"><a href="#nota-1" id="ref-1-3">1</a></sup></p>
 </div>
 
-Na mesma época, escreveu que se contentava em que sua arte tivesse um propósito. Queria agir no seu tempo, num momento em que as pessoas estavam perdidas e precisando de ajuda. Daí também os cartazes, como *Nunca mais guerra!*, de 1924, desenhados em litografia, técnica que ela, em 1919, definiu como quase não parecendo uma técnica, por ser tão simples e por reter apenas o essencial.
+Na mesma época, escreveu que se contentava em que sua Arte tivesse um propósito. Queria agir no seu tempo, num momento em que as pessoas estavam perdidas e precisando de ajuda. Daí também os cartazes, como *Nunca mais guerra!*, de 1924, desenhados em litografia, técnica que ela, em 1919, definiu como quase não parecendo uma técnica, por ser tão simples e por reter apenas o essencial.
 
 <figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/K%C3%A4the_Kollwitz_(1867-1945),_Plakat_%C2%BBNie_wieder_Krieg%C2%AB,_1924.jpg?width=1000" alt="Cartaz em litografia com uma figura jovem de braço erguido e boca aberta, ao lado das palavras Nie wieder Krieg escritas à mão" loading="lazy"><figcaption>Käthe Kollwitz, Nunca mais guerra!, 1924, cartaz em litografia. Domínio público, via Wikimedia Commons.</figcaption></figure>
 

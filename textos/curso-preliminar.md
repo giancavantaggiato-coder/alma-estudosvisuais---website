@@ -1,4 +1,4 @@
-Em 1919, ao fundar a Bauhaus em Weimar, Walter Gropius precisava resolver um problema anterior a qualquer oficina que viria a abrir. Os alunos chegavam trazendo hábitos de escola — o desenho de academia, a imitação de estilos, a ideia de que aprender arte é reproduzir modelos consagrados. Antes de ensinar qualquer ofício, era preciso desfazer esses hábitos.
+Em 1919, ao fundar a Bauhaus em Weimar, Walter Gropius precisava resolver um problema anterior a qualquer oficina que viria a abrir. Os alunos chegavam trazendo hábitos de escola — o desenho de academia, a imitação de estilos, a ideia de que aprender Arte é reproduzir modelos consagrados. Antes de ensinar qualquer ofício, era preciso desfazer esses hábitos.
 
 A resposta foi o curso preliminar, o *Vorkurs*. No início durava um semestre e, mais tarde, passou a durar dois. Era obrigatório, e só quem passava por ele era admitido nas oficinas, o que fazia do curso ao mesmo tempo o fundamento pedagógico da escola e uma espécie de rito de entrada. O mais importante, porém, não está apenas no que o curso propunha, mas também no que deixava de fora. Ele não pretendia ensinar Desenho no sentido acadêmico, aprendido em etapas que começavam pela cópia de desenhos e passavam depois aos moldes de gesso. Seu ponto de partida era outro, a experiência dos sentidos, dos materiais e da relação entre as Formas.
 
@@ -55,11 +55,11 @@ Albers sabia que esse caminho era mais lento. A aprendizagem por experimentaçã
 
 Itten partia da sensibilidade e dos contrastes, Moholy-Nagy do tato e da construção, Albers do material e da economia de meios. O ponto de partida, contudo, era o mesmo. Antes de representar qualquer coisa, o aluno aprendia a perceber — o contraste, a textura, o peso, o equilíbrio, as propriedades de cada material. O que se formava ali era um modo de ver.
 
-Com o fechamento da Bauhaus em 1933, essas ideias se espalharam. Albers levou o curso ao Black Mountain College e depois a Yale. Moholy-Nagy fundou em Chicago a New Bauhaus, onde lecionou ao lado de Gyorgy Kepes. A partir dali, o curso básico se tornou o início de inúmeras escolas de arte e design ao longo do século XX.
+Com o fechamento da Bauhaus em 1933, essas ideias se espalharam. Albers levou o curso ao Black Mountain College e depois a Yale. Moholy-Nagy fundou em Chicago a New Bauhaus, onde lecionou ao lado de Gyorgy Kepes. A partir dali, o curso básico se tornou o início de inúmeras escolas de Arte e design ao longo do século XX.
 
 ### No atelier
 
-No Alma, todo aluno começa por um ciclo básico de Desenho e Plástica, com ou sem experiência anterior. Antes da técnica de cada meio expressivo vem a formação da percepção e o domínio dos elementos da linguagem visual — a Linha, o Valor, a Cor, a Textura, a Forma e o Espaço — e das relações entre eles. Só a partir dessa base cada um encontra o meio em que quer se aprofundar e, com o tempo, sua própria Configuração.
+No Alma, todo aluno começa por um ciclo básico de Desenho e Plástica, com ou sem experiência anterior. Antes da técnica de cada meio expressivo vem a formação da percepção e o domínio dos elementos visuais — a Linha, o Valor, a Cor, a Textura, a Forma e o Espaço — e das relações entre eles. Só a partir dessa base cada um encontra o meio em que quer se aprofundar e, com o tempo, sua própria Configuração.
 
 ## Referências
 

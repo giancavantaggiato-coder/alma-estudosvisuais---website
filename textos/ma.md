@@ -28,7 +28,7 @@ A raiz desse pensamento está no *Tao Te Ching*, de Lao-Tsé. Ali se lê que a u
 <p class="fonte">Okakura Kakuzō, <em>O livro do chá</em>. Tradução livre</p>
 </div>
 
-A sala de chá leva isso ao limite. Ela se chama *sukiya*, que Okakura traduz como morada do vazio, e fica inteiramente vazia, exceto pelo que se coloca ali por um momento. O mesmo vale para a arte. Ao deixar algo por dizer, a obra dá a quem olha a chance de completar a ideia.
+A sala de chá leva isso ao limite. Ela se chama *sukiya*, que Okakura traduz como morada do vazio, e fica inteiramente vazia, exceto pelo que se coloca ali por um momento. O mesmo vale para a Arte. Ao deixar algo por dizer, a obra dá a quem olha a chance de completar a ideia.
 
 No século XX, os teóricos ocidentais da Percepção reconheceram essa ideia e a levaram para o ensino. Gyorgy Kepes cita a mesma passagem de Lao-Tsé em *Language of Vision*<sup class="nota-ref"><a href="#nota-5" id="ref-5">5</a></sup> e observa que os pintores chineses e japoneses dividem a superfície em intervalos desiguais, que obrigam o olho a se mover em velocidades diferentes de uma relação a outra. A caligrafia obedece à mesma lógica. Cada caractere é escrito dentro de um quadrado imaginário, e as áreas brancas desse quadrado recebem tanta atenção quanto as linhas.
 

@@ -21,7 +21,7 @@ Os artistas do Renascimento sabiam, pelos textos, que a escultura antiga era pin
 
 ### Winckelmann e o ideal branco
 
-O ideal do mármore branco ganhou uma teoria em 1764, quando Johann Joachim Winckelmann publicou a *História da arte da Antiguidade*, livro considerado o ponto de partida da história da arte como disciplina. Para ele, a beleza estava na Forma, e não na Cor.
+O ideal do mármore branco ganhou uma teoria em 1764, quando Johann Joachim Winckelmann publicou a *História da arte da Antiguidade*, livro considerado o ponto de partida da História da Arte como disciplina. Para ele, a beleza estava na Forma, e não na Cor.
 
 <div class="citacao">
 
@@ -30,9 +30,9 @@ O ideal do mármore branco ganhou uma teoria em 1764, quando Johann Joachim Winc
 <p class="fonte">Johann Joachim Winckelmann, <em>História da arte da Antiguidade</em>, 1764. Tradução livre</p>
 </div>
 
-O argumento de Winckelmann era sobretudo óptico. O branco é a cor que mais reflete a Luz e, por isso, a que melhor revela a Forma. Daí ele concluir que um corpo esculpido parece tanto mais belo quanto mais branco for o mármore.<sup class="nota-ref"><a href="#nota-5" id="ref-5">5</a></sup> Winckelmann conhecia casos de esculturas pintadas, mas tratou a cor como acessória. O ideal que construiu dominou o Neoclassicismo por mais de um século. Canova e Thorvaldsen esculpiram nesse mármore sem cor, e as academias de arte formaram gerações de alunos desenhando a partir de cópias em gesso branco.
+O argumento de Winckelmann era sobretudo óptico. O branco é a cor que mais reflete a Luz e, por isso, a que melhor revela a Forma. Daí ele concluir que um corpo esculpido parece tanto mais belo quanto mais branco for o mármore.<sup class="nota-ref"><a href="#nota-5" id="ref-5">5</a></sup> Winckelmann conhecia casos de esculturas pintadas, mas tratou a cor como acessória. O ideal que construiu dominou o Neoclassicismo por mais de um século. Canova e Thorvaldsen esculpiram nesse mármore sem cor, e as academias de Arte formaram gerações de alunos desenhando a partir de cópias em gesso branco.
 
-Esse ideal teve consequências que vão além da arte. Historiadores como Nell Irvin Painter mostraram como a associação entre brancura, beleza e civilização clássica alimentou, nos séculos seguintes, hierarquias raciais que se diziam herdeiras da Grécia.<sup class="nota-ref"><a href="#nota-6" id="ref-6">6</a></sup>
+Esse ideal teve consequências que vão além da Arte. Historiadores como Nell Irvin Painter mostraram como a associação entre brancura, beleza e civilização clássica alimentou, nos séculos seguintes, hierarquias raciais que se diziam herdeiras da Grécia.<sup class="nota-ref"><a href="#nota-6" id="ref-6">6</a></sup>
 
 ### Os vestígios
 
@@ -50,7 +50,7 @@ Em 2023, a técnica foi aplicada às esculturas do Partenon no Museu Britânico,
 
 ### As reconstruções
 
-Há mais de quarenta anos, os arqueólogos Vinzenz Brinkmann e Ulrike Koch-Brinkmann reconstroem esculturas antigas com as cores identificadas nos originais. A exposição *Bunte Götter* — Deuses coloridos —, aberta em Munique em 2003<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup>, percorreu o mundo e chegou ao Metropolitan de Nova York em 2022, na mostra *Chroma*. Em Atenas, o público fez fila e saiu chocado. Em Hamburgo, houve quem declarasse que a arte clássica estava morta.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup>
+Há mais de quarenta anos, os arqueólogos Vinzenz Brinkmann e Ulrike Koch-Brinkmann reconstroem esculturas antigas com as cores identificadas nos originais. A exposição *Bunte Götter* — Deuses coloridos —, aberta em Munique em 2003<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup>, percorreu o mundo e chegou ao Metropolitan de Nova York em 2022, na mostra *Chroma*. Em Atenas, o público fez fila e saiu chocado. Em Hamburgo, houve quem declarasse que a Arte clássica estava morta.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup>
 
 
 Uma das reconstruções mais conhecidas é a da chamada *Kore de Quios*, da Acrópole de Atenas. Sobre o mármore claro da pele e dos cabelos, as vestes recebem azul intenso e vermelho, com meandros, rosetas e barras ornamentais — o mesmo tipo de padrão tecido que a equipe de Verri encontrou nas roupas das deusas do Partenon.

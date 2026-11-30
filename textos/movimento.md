@@ -25,7 +25,7 @@ Para quem compõe, portanto, a escolha dessa moldura orienta o fluxo da ação e
 
 ### Tensão dirigida
 
-Na pintura, no Desenho e na escultura, tal como foram praticados durante séculos, nada se desloca de fato. A arte do século XX mudou parte disso. Os móbiles de Calder<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup>, movidos pelo ar, e a máquina de luz de Moholy-Nagy<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> trouxeram o movimento real para dentro da obra. Ainda assim, na imensa maioria das imagens que vemos e fazemos, o movimento continua sendo uma construção da percepção. Por isso Arnheim recomenda cautela com a própria palavra.
+Na pintura, no Desenho e na escultura, tal como foram praticados durante séculos, nada se desloca de fato. A Arte do século XX mudou parte disso. Os móbiles de Calder<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup>, movidos pelo ar, e a máquina de luz de Moholy-Nagy<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> trouxeram o movimento real para dentro da obra. Ainda assim, na imensa maioria das imagens que vemos e fazemos, o movimento continua sendo uma construção da percepção. Por isso Arnheim recomenda cautela com a própria palavra.
 
 <div class="citacao">
 

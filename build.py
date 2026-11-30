@@ -573,7 +573,7 @@ def build():
       </div>
       <div class="col">
         <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></label>
-        <label>Conte um pouco sobre você<textarea name="mensagem" required placeholder="Sua experiência com arte, o que procura, período de preferência"></textarea></label>
+        <label>Conte um pouco sobre você<textarea name="mensagem" required placeholder="Sua experiência com Arte, o que procura, período de preferência"></textarea></label>
       </div>
     </div>
     <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button></div>

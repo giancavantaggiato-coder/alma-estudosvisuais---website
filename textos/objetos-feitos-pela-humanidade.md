@@ -47,9 +47,9 @@ Ele observa ainda que os objetos de uso diário marcam a identidade de um lugar 
 
 <figure class="figura"><img src="img/mmo-ceramica-vidro.jpg" alt="Duas fotografias lado a lado, à esquerda um vaso de cerâmica bojudo com padrões geométricos pintados, à direita três vasos de vidro lisos de perfis diferentes" loading="lazy"><figcaption>Cerâmica pueblo, Novo México, c. 1200, Peabody Museum, Harvard University. Vasos de vidro soprado e moldado, projeto de Flavio Poli, produção Seguso Vetri d'Arte, Murano. Reprodução de Gyorgy Kepes (org.), The Man-Made Object, 1966.</figcaption></figure>
 
-### O objeto na obra de arte
+### O objeto na obra de Arte
 
-A segunda metade do ensaio segue o objeto na arte. Dorfles lembra que a natureza-morta autônoma, feita apenas para representar objetos, surgiu por volta do início do Barroco. Ali, as coisas feitas pelo homem passaram a ser protagonistas da pintura, no lugar dos temas sagrados e históricos. Daí foi um passo curto para que o objeto deixasse de ser representado e passasse a ser apresentado, incluído fisicamente na obra, como nas colagens de Kurt Schwitters e nas *combine paintings* de Robert Rauschenberg.
+A segunda metade do ensaio segue o objeto na Arte. Dorfles lembra que a natureza-morta autônoma, feita apenas para representar objetos, surgiu por volta do início do Barroco. Ali, as coisas feitas pelo homem passaram a ser protagonistas da pintura, no lugar dos temas sagrados e históricos. Daí foi um passo curto para que o objeto deixasse de ser representado e passasse a ser apresentado, incluído fisicamente na obra, como nas colagens de Kurt Schwitters e nas *combine paintings* de Robert Rauschenberg.
 
 <figure class="figura vertical"><img src="img/schwitters-merzzeichnung-85.png" alt="Colagem de recortes de jornal, bilhetes e papéis coloridos sobrepostos em ângulos diversos, com um triângulo vermelho ao centro" loading="lazy"><figcaption>Kurt Schwitters, Merzzeichnung 85, Zickzackrot, 1920, colagem. Domínio público, via Wikimedia Commons.</figcaption></figure>
 

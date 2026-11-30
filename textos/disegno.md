@@ -4,7 +4,7 @@ Quando falamos em Desenho, não falamos apenas da linha traçada sobre o papel. 
 
 *Disegno* vem do latim *designare*, que os dicionários do século XVI definiam como indicar por meio de sinais. Nos documentos da construção da catedral de Florença, ainda no século XIV, a palavra já aparecia ligada a projeto, e um registro de 1367 manda desfazer todos os outros *disegnamenti* — os modelos e projetos da obra —, fossem de tijolo, de madeira ou de papel. Desenho, ali, era uma ideia que se tornava visível, qualquer que fosse o material.
 
-Pouco depois, por volta de 1400, Cennino Cennini escreveu um dos primeiros manuais de pintura, o *Libro dell'arte*. Para ele, o fundamento da arte estava no desenho e na cor, mas o estudo devia começar pelo desenho. E o exercício diário com a pena tinha um alcance que ia além da habilidade da mão.
+Pouco depois, por volta de 1400, Cennino Cennini escreveu um dos primeiros manuais de pintura, o *Libro dell'arte*. Para ele, o fundamento da Arte estava no desenho e na cor, mas o estudo devia começar pelo desenho. E o exercício diário com a pena tinha um alcance que ia além da habilidade da mão.
 
 <div class="citacao">
 
@@ -19,7 +19,7 @@ Desenho dentro da cabeça. A frase antecipa o que a teoria do Renascimento iria 
 
 ### Vasari e as três artes
 
-Quem deu ao conceito sua forma mais conhecida foi Giorgio Vasari, pintor e arquiteto, considerado o fundador da História da Arte por suas *Vidas* dos artistas. Já em uma carta de 1546 ele apontava o Desenho como origem comum da pintura, da escultura e da arquitetura. Na segunda edição das *Vidas*, de 1568, chamou-o de pai das três artes e desenvolveu a ideia. Segundo ele, o Desenho nasce do intelecto, que extrai de muitas coisas particulares um juízo geral, e por isso conhece a proporção do todo com as partes e das partes entre si, seja num corpo, numa planta ou num edifício.
+Quem deu ao conceito sua forma mais conhecida foi Giorgio Vasari, pintor e arquiteto, considerado o fundador da História da Arte por suas *Vidas* dos artistas. Já em uma carta de 1546 ele apontava o Desenho como origem comum da pintura, da escultura e da arquitetura. Na segunda edição das *Vidas*, de 1568, chamou-o de pai das três Artes e desenvolveu a ideia. Segundo ele, o Desenho nasce do intelecto, que extrai de muitas coisas particulares um juízo geral, e por isso conhece a proporção do todo com as partes e das partes entre si, seja num corpo, numa planta ou num edifício.
 
 <div class="citacao">
 
@@ -28,7 +28,7 @@ Quem deu ao conceito sua forma mais conhecida foi Giorgio Vasari, pintor e arqui
 <p class="fonte">Giorgio Vasari, <em>Le Vite</em>, 2ª ed., 1568, introdução. Tradução livre<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup></p>
 </div>
 
-A consequência foi decisiva. Segundo Panofsky,<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> Vasari foi o primeiro a afirmar a unidade interna do que hoje chamamos de artes visuais e a tratá-las num só livro. Pintura, escultura e arquitetura deixavam de ser ofícios separados, cada um com sua corporação, e passavam a ter uma origem comum. Em 1563, Vasari esteve entre os fundadores da Accademia del Disegno, em Florença, a primeira academia oficial de arte. O nome diz tudo.
+A consequência foi decisiva. Segundo Panofsky,<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> Vasari foi o primeiro a afirmar a unidade interna do que hoje chamamos de Artes visuais e a tratá-las num só livro. Pintura, escultura e arquitetura deixavam de ser ofícios separados, cada um com sua corporação, e passavam a ter uma origem comum. Em 1563, Vasari esteve entre os fundadores da Accademia del Disegno, em Florença, a primeira academia oficial de Arte.
 
 ### Desenho interno e Desenho externo
 
