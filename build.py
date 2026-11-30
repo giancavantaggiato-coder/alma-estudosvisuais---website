@@ -14,7 +14,7 @@ def e(t): return html.escape(t, quote=False)
 
 def _v(f): return hashlib.md5(open(os.path.join(RAIZ, "src", f), "rb").read()).hexdigest()[:8]
 
-MENU = [("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas Aulas"), ("blog.html", "Blog"),
+MENU = [("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
         ("contato.html", "Contato")]
 
 def nav(atual, solida=False):
@@ -71,7 +71,7 @@ ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
         </div>
         <div class="acomp__fim">
           <button class="acomp__enviar" type="submit">Inscrever</button>
-          <p class="acomp__termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso</a>.</p>
+          <p class="acomp__termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso{SETA_EXT}</a>.</p>
           <p class="aviso acomp__termos" role="status"></p>
         </div>
       </form>
@@ -79,7 +79,7 @@ ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
   </div>
 </section>'''
 
-INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas Aulas"), ("blog.html", "Blog"),
+INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
         ("faca-parte.html", "Faça Parte"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições")]
 def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
@@ -290,6 +290,8 @@ def _inline(t):
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])', r'<em>\1</em>', t)
     return t
 
+FIM = {"Referências", "Referência", "Bibliografia complementar", "Para ler mais", "Sobre o autor e o livro"}
+
 def markdown(txt):
     """Markdown mínimo: ## / ### títulos, listas com '- ', parágrafos, **negrito**, *itálico*.
     Linhas que começam com '<' passam como HTML."""
@@ -302,7 +304,9 @@ def markdown(txt):
         if not l: fecha(); continue
         if l.startswith('<'): fecha(); out.append(l); continue
         if l.startswith('### '): fecha(); out.append(f'<h3>{_inline(l[4:])}</h3>'); continue
-        if l.startswith('## '): fecha(); out.append(f'<h2>{_inline(l[3:])}</h2>'); continue
+        if l.startswith('## '):
+            fecha(); cls = ' class="fim"' if l[3:].strip() in FIM else ''
+            out.append(f'<h2{cls}>{_inline(l[3:])}</h2>'); continue
         if l.startswith('- '):
             if par: fecha()
             lst.append(l[2:]); continue
@@ -330,12 +334,13 @@ NOTAS_SEC = f'''<section class="secao wrap" id="notas">
 # ---------------- Continue no Alma ----------------
 # Nas páginas internas, os caminhos para o resto do site vêm num único bloco compacto de cartões,
 # separado do conteúdo da página por um filete preto. Os blocos grandes (Educação, Loja, Notas) ficam só no Início.
-def continuar(excluir=(), titulo="Continue no Alma"):
+def continuar(excluir=("sobre",), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
       ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "Atelier, Jovens Artistas e Extensão, e o percurso de cada aluno a partir do Desenho e da Plástica.", False),
       ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para Desenho, pintura e escultura, escolhidos a partir da prática de atelier.", True),
       ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
+      ("sobre", "sobre.html", "img/sobre-bauhaus.jpg", "", "Sobre", "O Alma", "O manifesto, a história do atelier e a direção pedagógica.", False),
     ]
     cards = "".join(
       f'''<a class="cartao rev" href="{h}"{' target="_blank" rel="noopener"' if ext else ''}><div class="foto{c}"><img src="{img}" alt="" loading="lazy"></div>
@@ -343,7 +348,7 @@ def continuar(excluir=(), titulo="Continue no Alma"):
       for k, h, img, c, rot, t, d, ext in itens if k not in excluir)
     return f'''<section class="secao wrap continuar" aria-labelledby="continuar-t">
   <h2 class="t3" id="continuar-t">{titulo}</h2>
-  <div class="{'tres' if len(excluir) == 0 else 'tres dois'} apos-cab">{cards}</div>
+  <div class="tres apos-cab">{cards}</div>
 </section>'''
 
 def build():
@@ -355,7 +360,7 @@ def build():
         if os.path.exists(p): shutil.copy(p, SAIDA)
 
     # ---------------- Início ----------------
-    pagina("index.html", "Alma · Centro de Estudos Visuais",
+    pagina("index.html", "Alma Centro de Estudos Visuais",
       "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura, Jovens Artistas e Extensão.",
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
@@ -404,7 +409,7 @@ def build():
     DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor do Alma. Há mais de treze anos trabalha entre Desenho, pintura, colagem e escultura, com mostras individuais e coletivas em diferentes Estados do Brasil e escultura pública em São Caetano do Sul.</p>"
       "<p>Graduado em Design de Produto e mestre em Arquitetura, Urbanismo e Design pelo Centro Universitário Belas Artes de São Paulo, dedica sua pesquisa à transposição <em>da Ideia à Forma</em>, tema de seu mestrado.</p>"
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
-    pagina("sobre.html", "Sobre · Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
+    pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
   <p>Toda Forma que vemos resulta de uma operação do olho, que distribui a Luz e articula os espaços Positivos e Negativos no campo. O Alma ensina a dominar essa operação em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
@@ -465,7 +470,7 @@ def build():
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "R$ 420, uma vez por semana")]) + '</dl></section>'
-    pagina("nossas-aulas.html", "Nossas aulas · Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
+    pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é, ao mesmo tempo, espaço de trabalho, de estudo e de convivência. O desenvolvimento de cada aluno acontece de forma individualizada, em aulas coletivas: as atividades partem do repertório do aluno, constroem o currículo básico a partir dele e, progressivamente, abrem espaço para a investigação visual própria, através de diferentes meios e técnicas.</p></section>
 <section class="aulas-foto">
@@ -492,7 +497,7 @@ def build():
     TAGS = sorted({x["tag"] for x in TEXTOS})
     N = len(TEXTOS)
     CONT = f"{N} texto publicado" if N == 1 else f"{N} textos publicados"
-    pagina("blog.html", "Blog · Alma", "Notas e Ensaios: textos sobre percepção visual, processos de criação, técnica e história da arte.",
+    pagina("blog.html", "Blog | Alma", "Notas e Ensaios: textos sobre percepção visual, processos de criação, técnica e história da arte.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Blog</h1>
   <p>Notas e ensaios sobre percepção visual, processos de criação, técnica, história da arte e pensamento artístico. Aqui, reunimos reflexões que atravessam a prática do atelier e ampliam o olhar sobre a Arte.</p>
   <div class="busca">
@@ -503,7 +508,7 @@ def build():
   <div class="tags" role="group" aria-label="Filtrar por tema">{"".join(f'<button type="button" aria-pressed="false" data-tag="{t}">{t}</button>' for t in TAGS)}</div>
 </section>
 <section class="secao wrap">
-  <h2 class="t2 contagem" data-total="{N}">{CONT}</h2>
+  <h2 class="t3 contagem" data-total="{N}" aria-live="polite">{CONT}</h2>
   <div class="posts">''' + "".join(
         f'''<a class="post rev" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
 <div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3><span class="pill">{x["tag"]}</span></div><p class="corpo">{x["resumo"]}</p><span class="ler">Ler texto</span></a>''' for x in TEXTOS) + f'''</div>
@@ -533,7 +538,7 @@ def build():
 </article>''', atual="blog.html", solida=True)
 
     # ---------------- Faça Parte ----------------
-    pagina("faca-parte.html", "Faça Parte · Alma", "Candidate-se para estudar no Alma: conte quem você é e o que procura.",
+    pagina("faca-parte.html", "Faça Parte | Alma", "Candidate-se para estudar no Alma: conte quem você é e o que procura.",
       '''<section class="abertura escura wrap"><h1 class="t1">Faça Parte</h1>
   <p>O ingresso no Alma começa por uma aula experimental, um primeiro contato com o atelier, o grupo e o modo de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
 <section class="secao wrap" id="ingresso">
@@ -552,12 +557,12 @@ def build():
       </div>
     </div>
     <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button></div>
-    <p class="aviso" role="status" style="text-align:right"></p>
+    <p class="aviso" role="status"></p>
   </form>
 </section>''', comecar=False)
 
     # ---------------- Contato ----------------
-    pagina("contato.html", "Contato · Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
+    pagina("contato.html", "Contato | Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
       '''<section class="abertura escura wrap"><h1 class="t1">Contato</h1>
   <p>O Alma fica em São Caetano do Sul, no ABC Paulista. O atendimento acontece de segunda a sábado, e a visita ao atelier pode ser agendada por WhatsApp ou e-mail.</p></section>
 <section class="contatos-sec wrap">

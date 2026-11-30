@@ -249,7 +249,7 @@ button,input,textarea{font:inherit;color:inherit}
 .tags button{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border:1px solid #8C8B7A;border-radius:6px;background:transparent;font-size:.75rem;color:var(--cinza-baixo);cursor:pointer;transition:border-color .15s ease,color .15s ease}
 .tags button:hover{border-color:var(--preto);color:var(--preto)}
 .tags button[aria-pressed="true"]{background:var(--preto);border-color:var(--preto);color:var(--claro)}
-.contagem{text-align:center}
+.contagem{text-align:left}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px var(--gap);margin-top:32px}
 .post{display:flex;flex-direction:column;text-decoration:none}
 .post .foto{aspect-ratio:4/3;overflow:hidden;background:var(--claro2);margin-bottom:12px}
@@ -540,3 +540,50 @@ button,input,textarea{font:inherit;color:inherit}
   .ficha dt,.ficha dd{grid-column:1 / -1}
   .ficha dd{font-size:1.0625rem}
 }
+
+/* =========== Revisão fina (nov/2026), dentro do padrão =========== */
+/* Celular: aberturas e blog alinhados à esquerda */
+@media (max-width:749px){
+  .abertura,.busca,.contagem,.vazio,.figura.vertical figcaption{text-align:left}
+  .abertura h1 + p,.busca{margin-left:0;margin-right:0}
+  .tags{justify-content:flex-start}
+}
+/* Faça Parte: formulário na coluna da direita, botão à esquerda */
+.formulario .enviar{justify-content:flex-start;margin-top:24px}
+@media (min-width:990px){
+  #ingresso{padding-bottom:40px}
+  .formulario{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .formulario > *{grid-column:7 / -1}
+  .formulario .grade{display:flex;flex-direction:column;gap:20px}
+  .formulario textarea{height:200px}
+}
+/* Coluna da direita com uma só margem direita */
+.intro .direita > .itens,.intro .direita > .acordeao{max-width:none}
+.itens .corpo{max-width:65ch}
+/* Setas de links externos sempre visíveis */
+.acomp__rede .seta-ext{opacity:1;transform:none}
+.rod__mais{gap:0}
+.acomp__termos .seta-ext{display:inline-block;width:.75em;height:.75em;margin-left:.25em;vertical-align:-.05em}
+/* Botões com a mesma largura mínima */
+.avise .btn{min-width:144px}
+/* Blog: títulos inteiros, sem reticências */
+.post .uma-linha{white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance}
+/* Continue no Alma: filete dentro das margens */
+.continuar{border-top:0;padding-top:0}
+.continuar::before{content:"";display:block;border-top:1px solid var(--preto);margin-bottom:calc(var(--r) * .6)}
+/* Faixa final de Nossas aulas com a mesma medida das outras páginas */
+.comecar .preparo__item--atelier{max-width:none}
+/* Em breve: sem filete duplo */
+#embreve .itens{border-bottom:0}
+/* Foco visível e hover nos cartões do blog */
+:where(a,button,summary):focus-visible{outline:2px solid var(--preto);outline-offset:3px}
+:where(.hero,.faixa,.abertura.escura,.manifesto,.escuro,.acomp__painel,.rod,.gaveta,.nav:not(.solida)) :focus-visible{outline-color:var(--claro)}
+.campo:focus-visible,.formulario input:focus-visible,.formulario textarea:focus-visible{outline:1px solid var(--preto);outline-offset:-2px}
+.busca .barra:focus-within,.abertura.escura .busca .barra:focus-within{border-bottom-color:currentColor;box-shadow:0 1px 0 currentColor}
+.acomp__input:focus{box-shadow:0 1px 0 var(--claro)}
+.post .foto img{transition:opacity .2s ease}
+.post:hover .foto img{opacity:.88}
+.post:hover .ler{opacity:1}
+/* Artigos: Referências mais discreta que as seções do texto */
+.artigo-corpo h2.fim{font-size:1.125rem;line-height:1.3;letter-spacing:-.005em;margin-top:64px;padding-top:20px}
+.artigo-corpo h2.fim + .notas{margin-top:0}
