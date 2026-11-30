@@ -596,6 +596,9 @@ button,input,textarea{font:inherit;color:inherit}
 @media (max-width:749px){
   .abertura:not(.abertura--centro) h1 + p,
   main .corpo p, main p.corpo, .manifesto p, .artigo-corpo p, .acordeao .corpo{
-    text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:6 3 3;word-spacing:-.01em}
+    text-align:justify;text-align-last:left;hyphens:manual;-webkit-hyphens:manual}
   .frente .corpo,.post .corpo,.cartao .corpo,.ficha dd,.selo,.aviso{text-align:left;hyphens:manual}
 }
+
+/* Sem viúvas: a última linha nunca fica com uma palavra sozinha */
+p,.corpo,dd,figcaption{text-wrap:pretty}

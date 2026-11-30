@@ -147,6 +147,8 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
     # Endereços limpos, sem ".html" (o GitHub Pages serve /sobre a partir de sobre.html)
     doc = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: f'href="./{m.group(1) or ""}"', doc)
     doc = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', doc)
+    # Sem viúvas: a última palavra de cada parágrafo fica presa à anterior
+    doc = re.sub(r'(?<=[^\s>]) ([^\s<]{1,16})(</p>|</dd>)', r'&nbsp;\1\2', doc)
     open(os.path.join(SAIDA, arquivo), "w").write(doc)
 
 def intro(titulo, texto_html, extra="", tag="h2"):
@@ -414,7 +416,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda Forma que vemos é construída pela percepção. Antes de reconhecermos qualquer coisa, ela já organizou a Luz em Valores, separou o Positivo do Negativo e estabeleceu relações de direção e peso no campo. O Alma ensina a dominar essa construção em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
+  <p>Toda obra visual nasce da percepção. A luz que chega ao olho ganha Forma quando é ordenada em relações de Valor, de direção e de proximidade, e essa ordem se estabelece antes mesmo de reconhecermos o que vemos. Cada parte se define pelo todo de que participa. O Alma ensina a perceber e a conduzir essa organização em três frentes, que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -481,7 +483,7 @@ def build():
 </section>
 {INFO_AULAS}
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, um modo próprio de trabalhar.</p>", itens(PERCURSO, numerar=True))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, desenvolve uma pesquisa própria.</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
