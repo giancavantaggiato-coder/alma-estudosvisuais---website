@@ -511,3 +511,8 @@ button,input,textarea{font:inherit;color:inherit}
 .rod__rot{opacity:.7}
 .rod__linha > .rod__rot{opacity:.72}
 .rod__legal{opacity:.65}
+
+/* Percurso numerado */
+.itens--num li{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:baseline}
+.itens__num{font-size:.75rem;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--texto-card)}
+.itens--num li > div{display:flex;flex-direction:column;gap:6px}

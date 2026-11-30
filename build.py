@@ -446,9 +446,10 @@ def build():
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
     # Princípios: mesmo componente da loja (alma-principios): filete no alto, título e descrição, sem numeração
     # Itens na coluna da direita, abaixo do texto: mesma estrutura título à esquerda, conteúdo à direita
-    def itens(lista):
-        return '<ul class="itens" role="list">' + "".join(
-            f'<li class="rev"><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></li>' for t, d in lista) + '</ul>'
+    def itens(lista, numerar=False):
+        cls = "itens itens--num" if numerar else "itens"
+        return f'<ol class="{cls}" role="list">' + "".join(
+            f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
     ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
     FAQ_AULAS = FAQ[:4] + [("Como são as turmas?", "Turmas de até 8 pessoas, à noite durante a semana e à tarde aos sábados. Cada aula dura 3 horas.*")] + FAQ[4:]
     PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes.*"), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.*")]
@@ -468,7 +469,7 @@ def build():
   <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Todo aluno começa pelo Desenho e pela Plástica e, a partir deles, encontra o seu meio e, com o tempo, a própria luz.*</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
