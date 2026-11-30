@@ -408,8 +408,20 @@ def build():
         VIDEO_MANIFESTO = ""
     # Manifesto em versos: cada verso numa linha, e a última palavra de cada verso presa à anterior (sem viúvas)
     def _verso(v):
-        i = v.rfind(" ")
-        return v if i < 0 else v[:i] + "&nbsp;" + v[i+1:]
+        # o verso só quebra depois de vírgula; trechos curtos ficam inteiros, e a última palavra nunca fica sozinha
+        partes = re.split(r"(?<=,) ", v)
+        out = []
+        for t in partes:
+            if len(t) <= 30:
+                t = t.replace(" ", "&nbsp;")
+            else:
+                w = t.split(" ")
+                k = len(w) - 1
+                while k > 1 and len(" ".join(w[k:])) < 16:
+                    k -= 1
+                t = " ".join(w[:k]) + " " + "&nbsp;".join(w[k:])
+            out.append(t)
+        return " ".join(out)
     estrofes = "".join('<p class="versos">' + "<br>".join(_verso(x) for x in v) + "</p>" for v in
       [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver ainda está por ser criada.", "E nossa natureza é criadora."]])
     HISTORIA = ("<p>O Alma começou como o atelier de Giancarlo Avantaggiato, em São Caetano do Sul, onde ele desenvolvia o próprio trabalho de pintura e escultura. Pouco depois, uma colega passou a dividir o espaço para conduzir uma prática de desenho, e as primeiras aulas surgiram desse convívio. As turmas cresceram, e o atelier foi ganhando a forma de uma escola sem deixar de ser um lugar de produção.</p>"

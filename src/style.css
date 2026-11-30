@@ -544,8 +544,9 @@ button,input,textarea{font:inherit;color:inherit}
 /* =========== Revisão fina (nov/2026), dentro do padrão =========== */
 /* Celular: aberturas e blog alinhados à esquerda */
 @media (max-width:749px){
-  .abertura:not(.abertura--centro),.figura.vertical figcaption{text-align:left}
-  .abertura:not(.abertura--centro) h1 + p{margin-left:0;margin-right:0}
+  .abertura{text-align:center}
+  .abertura h1 + p{margin-left:auto;margin-right:auto}
+  .figura.vertical figcaption{text-align:left}
 }
 /* Faça Parte: formulário na coluna da direita, botão à esquerda */
 .formulario .enviar{justify-content:flex-start;margin-top:24px}
@@ -601,4 +602,4 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .etiqueta{display:inline-block;font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro);color:var(--preto);border-radius:2px}
 .etiqueta{background:var(--preto);color:var(--claro)}
 /* Manifesto em versos */
-.versos{text-wrap:balance}
+.versos{text-wrap:wrap}
