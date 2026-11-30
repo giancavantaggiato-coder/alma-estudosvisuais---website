@@ -49,13 +49,13 @@ Uma pista vem de uma pintura que Žižek retoma de Lacan e que não pertence à 
 
 Lacan usou essa pintura em 1964 para pensar o olhar, e Žižek a desenvolve em *Olhando de esguelha*, de 1991<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup>. A caveira é o ponto em que o quadro parece nos olhar de volta. A pintura deixa de ser uma superfície contemplada à distância e passa a incluir a posição de quem a observa, obrigando-o a se mover para compreender o que vê.
 
-## O Lugar dentro da moldura
+## O Lugar dentro da pintura
 
-Žižek lê a caveira como estrutura, a mancha que rompe a coerência do quadro e marca o ponto em que o olhar do espectador é capturado. A leitura é precisa, mas deixa de lado o modo como a mancha foi feita. A caveira é uma projeção calculada para um ponto de vista exato, junto à lateral da tela, pintada com o mesmo rigor de Valor e de modelado que os tecidos, os instrumentos e os rostos. Ela atravessa em diagonal o piso de mosaico, cuja perspectiva central torna a deformação ainda mais evidente.
+Žižek lê a caveira pelo que ela faz com o quadro. Ela rompe a coerência da cena e marca o ponto em que o espectador é capturado. Fica de fora dessa leitura um dado simples, o de que a mancha foi pintada. Holbein calculou a deformação para um único ponto de vista, junto à borda da tela, e pintou o crânio com o mesmo cuidado que deu aos tecidos, aos instrumentos e aos rostos. A forma alongada cruza o piso de mosaico, desenhado em perspectiva central, e é contra essa grade regular que a deformação se torna visível.
 
-A caveira funciona como aquilo que a música chama de dissonância, um intervalo que só soa como tensão porque o sistema harmônico à sua volta é estável. Ela contradiz a perspectiva que organiza a cena, e essa contradição tem força porque todo o resto foi construído com absoluta coerência. A tensão é interna à obra e nasce dos mesmos meios que constroem a pintura.
+A deformação do crânio funciona como aquilo que a música chama de dissonância, um intervalo que só soa como tensão porque o sistema harmônico à sua volta é estável. Ela contradiz a perspectiva que organiza a cena, e essa contradição tem força porque todo o resto foi construído com absoluta coerência. A tensão é interna à obra e nasce da dinâmica da própria pintura.
 
-Para Žižek, a Arte de hoje precisa criar o próprio Lugar, e a subtração diz o que abandonar sem dizer como construir. Holbein oferece a parte que falta. O mictório de Duchamp dependeu da galeria para significar e ajudou a desfazer o Lugar que o sustentava. A pintura de Holbein constrói o seu dentro da moldura, com a perspectiva, o Valor e o modelado, e com a posição que essa Configuração exige de quem olha. São meios que continuam ao alcance de qualquer artista.
+Volta-se, assim, ao problema do início. Se a Arte de hoje precisa criar o próprio Lugar, como diz Žižek, a subtração resolve apenas metade da tarefa. Ela ensina a recusar as fórmulas gastas, mas não diz o que construir no espaço que se abre. Holbein oferece um caminho. O mictório de Duchamp precisou da galeria para ganhar sentido e, com isso, ajudou a esvaziar esse mesmo Lugar. A pintura de Holbein constrói o seu dentro da moldura, na perspectiva, no Valor e no modelado, e na posição que tudo isso exige de quem olha. São meios que continuam ao alcance de qualquer artista.
 
 ## Referências
 
