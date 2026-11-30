@@ -416,7 +416,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda obra visual nasce da percepção. Antes mesmo de reconhecermos o que está diante de nós, o olhar já organizou o que vê, aproximou o que se parece, separou o que contrasta e deu a cada parte um peso e uma direção. É dessa organização que parte o trabalho do artista. O Alma ensina a perceber esse processo e a conduzi-lo, em três frentes que partem da mesma convicção, a de que a percepção visual é um modo de compreender o mundo.</p></section>
+  <p>Toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relacionou as partes entre si, e só depois reconhecemos ali uma figura ou um espaço. O artista trabalha sobre essas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver. As três frentes do Alma partem dessa mesma convicção — a percepção visual como um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
@@ -462,7 +462,7 @@ def build():
         return f'<ol class="{cls}" role="list">' + "".join(
             f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
     ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
-    FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier funciona como um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
+    FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier é um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
     PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.")]
     def _aviso(k, t):
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
