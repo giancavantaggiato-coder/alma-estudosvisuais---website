@@ -416,7 +416,7 @@ def build():
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
     pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
-  <p>Toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relacionou as partes entre si, e só depois reconhecemos ali uma figura ou um espaço. O artista trabalha sobre essas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver. As três frentes do Alma partem dessa mesma convicção — a percepção visual como um modo de compreender o mundo.</p></section>
+  <p>Toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relaciona as partes entre si. O artista trabalha diante dessas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver. As três frentes do Alma partem dessa mesma convicção — a percepção visual como um modo de compreender o mundo.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   <div class="duas apos-cab">
