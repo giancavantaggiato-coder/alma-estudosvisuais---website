@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "estrutura-subestrutura-superestrutura", "img": "smith-estrela-antimonio.jpg", "tag": "Teoria da Arte",
+   "data": "2026-12-01", "data_txt": "1 dez 2026",
+   "titulo": "Estrutura, subestrutura, superestrutura", "subtitulo": "Cyril Stanley Smith e as escalas de uma obra",
+   "resumo": "A partir de um ensaio da série Vision + Value, de Gyorgy Kepes, como um metalurgista encontrou nos cristais, nas espumas e nas ramificações a mesma relação entre escalas que a pintura e a escultura constroem, e por que as imperfeições de um nível formam a estrutura do nível seguinte."},
   {"slug": "pintura-como-estrutura", "img": "staber-mondrian-estrutura-cinza.jpg", "tag": "Teoria da Arte",
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Pintura como estrutura", "subtitulo": "Margit Staber e o que sustenta uma pintura",

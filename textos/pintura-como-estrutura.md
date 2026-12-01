@@ -48,9 +48,9 @@ Max Bill e Richard Lohse, ao contrário, tornam a ordem visível de propósito.
 
 <figure class="figura vertical"><img src="img/staber-bill-quatro-sistemas.jpg" alt="Pintura quadrada de Max Bill com uma trama regular de pequenos quadrados cuja luminosidade varia em zonas" loading="lazy"><figcaption>Max Bill, <em>Integração de quatro sistemas</em>, 1958–1960. Reprodução de <em>Structure in Art and in Science</em>, 1965, fig. 8.</figcaption></figure>
 
-Lohse descreveu uma de suas obras, *Doze progressões verticais e doze horizontais*, de 1943–1944. Doze faixas verticais têm cada uma doze cores, que crescem de tamanho de cima para baixo. Cada cor aparece uma única vez em cada linha e em cada coluna.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup> O diagrama a seguir apresenta o mesmo princípio de forma simplificada, com seis valores de cinza.
+Lohse descreveu uma de suas obras, *Doze progressões verticais e doze horizontais*, de 1943–1944. Doze faixas verticais têm cada uma doze cores, que aumentam sua dimensão de cima para baixo. Cada cor aparece uma única vez em cada linha e em cada coluna.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup> O diagrama a seguir apresenta o mesmo princípio de forma simplificada, com seis valores de cinza.
 
-<figure class="figura"><img src="img/progressao-serial.svg" alt="Seis colunas com seis valores de cinza dispostos em diagonal, com faixas que crescem em altura de cima para baixo" loading="lazy"><figcaption>Seis colunas e seis valores de cinza. Cada valor aparece uma vez em cada linha e em cada coluna, e as faixas crescem em altura de cima para baixo. Esquema simplificado do princípio usado por Lohse.</figcaption></figure>
+<figure class="figura"><img src="img/progressao-serial.svg" alt="Seis colunas com seis valores de cinza dispostos em diagonal, com faixas que crescem em altura de cima para baixo" loading="lazy"><figcaption>Seis colunas e seis valores de cinza. Cada valor aparece uma vez em cada linha e em cada coluna, e as faixas aumentam sua dimensão de cima para baixo. Esquema simplificado do princípio usado por Lohse.</figcaption></figure>
 
 Segundo Lohse, a regra não elimina a intuição. Ela exige mais imaginação e um tempo mais longo de amadurecimento, e o trabalho assume o caráter de uma experiência paciente e demorada.<sup class="nota-ref"><a href="#nota-8">8</a></sup>
 
