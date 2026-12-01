@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "mascaras-africanas", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ngontang_helmet_mask_with_four_faces_-_Fang_people,_Gazbon_-_Royal_Museum_for_Central_Africa_-_DSC06615.JPG?width=1600", "tag": "História da Arte",
+   "data": "2026-12-02", "data_txt": "2 dez 2026",
+   "titulo": "Máscaras africanas", "subtitulo": "Do egungun iorubá à máscara de quatro faces dos fang",
+   "resumo": "A partir do egungun, das máscaras Gelede, da máscara de quatro faces dos fang, da akua'ba e das ibeji, como essas tradições tornam presente quem não está, por que poucas marcas bastam para formar um rosto e por que uma máscara só está completa quando é dançada."},
   {"slug": "as-seis-leis-de-xie-he", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liang_Kai_-_Li_Bai_Strolling.jpg?width=1600", "tag": "Teoria da Arte",
    "data": "2026-12-01", "data_txt": "1 dez 2026",
    "titulo": "As seis leis de Xie He", "subtitulo": "O que um tratado chinês do século V ensina sobre desenhar",
