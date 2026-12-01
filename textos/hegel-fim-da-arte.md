@@ -51,7 +51,7 @@ Jean-Marie Schaeffer chama a atenção para esse ponto. À medida que, na forma 
 
 Lida assim, a tese de Hegel é menos sombria do que costuma parecer. A Arte não desaparece quando deixa de ser o lugar onde uma cultura reconhece sua verdade mais alta. Liberada dessa tarefa, pode se dedicar aos próprios meios, à Forma, à cor, à Luz, ao modo como uma superfície pintada faz aparecer um mundo.
 
-Fica a pergunta que Hegel deixou e que Heidegger recolocou mais de um século depois. Se a Arte já não é a forma mais alta da verdade, o que ela ainda nos dá que nenhuma outra forma de conhecimento pode dar? Boa parte da Arte moderna e contemporânea pode ser lida como uma série de tentativas de responder a essa pergunta.
+Fica a pergunta que Hegel deixou e que Heidegger recolocou mais de um século depois. Se a Arte já não é a forma mais alta da verdade, o que ela ainda nos entrega que nenhuma outra forma de conhecimento poderia?
 
 ## Referências
 
