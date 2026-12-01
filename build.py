@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Nebamun.jpg?width=1600", "tag": "Teoria da Arte",
+   "data": "2026-11-30", "data_txt": "30 nov 2026",
+   "titulo": "Fazer, conhecer, exprimir", "subtitulo": "Como diferentes épocas responderam à pergunta sobre o que é a Arte",
+   "resumo": "Do Egito a Duchamp, passando por Platão, Suger, a pintura chinesa, Alberti e Kant, um percurso pelas respostas à pergunta sobre o que é a Arte, guiado pela reflexão de Luigi Pareyson."},
   {"slug": "como-se-faz-um-afresco", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Triumph-Death-Buffalmacco-Pisa-after-restoration.jpg?width=1600", "tag": "História da Arte",
    "data": "2026-11-17", "data_txt": "17 nov 2026",
    "titulo": "Como se pinta um afresco", "subtitulo": "Da preparação da parede ao Desenho escondido sob a cor",
