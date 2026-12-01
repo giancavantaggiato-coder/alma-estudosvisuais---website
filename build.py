@@ -227,7 +227,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "mascaras-africanas", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Brooklyn_Museum_1991.226.3_Gelede_Helmet_Mask_of_a_Gendarme.jpg?width=1600", "tag": "História da Arte",
+  {"slug": "mascaras-africanas", "img": "capa-mascaras-ngontang.jpg", "tag": "História da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",
    "titulo": "Máscaras africanas", "subtitulo": "Do egungun iorubá à máscara de quatro faces dos fang",
    "resumo": "A partir do egungun, das máscaras Gelede, da máscara de quatro faces dos fang, da akua'ba e das ibeji, como essas tradições tornam presente quem não está, por que poucas marcas bastam para formar um rosto e por que uma máscara só está completa quando é dançada."},
