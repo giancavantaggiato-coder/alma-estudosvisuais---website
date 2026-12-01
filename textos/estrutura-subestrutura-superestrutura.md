@@ -6,7 +6,7 @@ Quem chama a atenção para esse desenho é Cyril Stanley Smith, metalurgista qu
 
 Smith conta que quem trabalha com o microscópio muitas vezes interrompe o trabalho apenas para apreciar os padrões que vê, porque eles têm muito em comum com a Arte. Em outro livro, sobre a história da metalografia, ele havia tratado do caminho inverso, de como as técnicas descobertas por artesãos ao fazer obras de Arte contribuíram para o desenvolvimento da ciência dos metais.<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup>
 
-Na introdução do livro, Kepes explica por que um metalurgista tinha algo a dizer a pintores e escultores. Para os gregos, uma coisa tinha uma matéria e uma forma. Hoje sabemos que a mesma coisa tem um tipo de organização no nível em que a vemos e a temos nas mãos, outro no nível atômico, e muitos níveis intermediários entre os dois, cada um tão real quanto o outro.<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> O ensaio de Smith trata da passagem de um nível a outro.
+Na introdução do livro, Kepes explica por que um metalurgista tinha algo a dizer a pintores e escultores. Para os gregos, toda coisa resultava de uma forma imposta a uma matéria sem ordem, por uma inteligência divina ou humana. Como o mundo grego se limitava ao que os sentidos alcançam a olho nu, cada coisa tinha uma única matéria e uma única forma. Hoje sabemos que a mesma coisa tem um tipo de organização no nível em que a vemos e a temos nas mãos, outro no nível atômico, e muitos níveis intermediários entre os dois, cada um tão real quanto o outro.<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> O ensaio de Smith trata da passagem de um nível a outro.
 
 ## A pedra e a montanha
 
@@ -14,7 +14,7 @@ O primeiro exemplo de Smith não vem do laboratório, e sim da pintura de paisag
 
 Smith acrescenta que estruturas apenas imaginadas, que não chegam a aparecer, são necessárias para sustentar o que se vê. Separação e continuidade se entrelaçam, e cada uma depende da outra. Para ele, existe uma analogia próxima entre uma obra que sugere essa relação entre escalas e a estrutura interna real de um pedaço de metal ou de rocha.<sup class="nota-ref"><a href="#nota-4">4</a></sup>
 
-<figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg?width=1000" alt="Pintura vertical em tinta sobre seda com uma montanha imensa ao fundo e, embaixo, rochas, árvores e pequenos viajantes" loading="lazy"><figcaption>Fan Kuan, <em>Viajantes entre montanhas e riachos</em>, início do século XI. Museu do Palácio Nacional, Taipei. Smith não identifica a obra que tinha em mente, mas a relação que ele descreve pode ser acompanhada aqui, entre as rochas do primeiro plano e a montanha ao fundo. Domínio público, via Wikimedia Commons.</figcaption></figure>
+<figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_-_Early_Spring_(large).jpg?width=1000" alt="Pintura vertical em tinta sobre seda com montanhas envoltas em névoa, árvores retorcidas sobre rochas no primeiro plano e picos ao fundo" loading="lazy"><figcaption>Guo Xi, <em>Início da primavera</em>, 1072. Museu do Palácio Nacional, Taipei. Smith não identifica a obra que tinha em mente, mas a relação que ele descreve pode ser acompanhada aqui, entre as rochas e árvores do primeiro plano e as encostas da montanha ao fundo. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
 ## O cristal perfeito e o cristal real
 
@@ -92,7 +92,7 @@ Smith observa ainda que não conseguimos perceber nem pensar muita coisa num mes
 
 No mesmo volume, o físico e filósofo Lancelot Law Whyte define estrutura como a forma vista por dentro, um arranjo definido de partes em que importam mais as relações do que as próprias partes.<sup class="nota-ref"><a href="#nota-16" id="ref-16">16</a></sup> Whyte descreve dois temperamentos. Um decompõe tudo em unidades e estuda suas propriedades. O outro responde à forma inteira e dispensa a análise. Para ele, os dois são complementares. A análise é indispensável, mas precisa chegar ao estudo da ordem, e a resposta à forma inteira, que é natural, pode amadurecer com o conhecimento da estrutura.<sup class="nota-ref"><a href="#nota-17" id="ref-17">17</a></sup>
 
-No atelier, esse movimento faz parte do trabalho diário. Diante do cavalete, o aluno trabalha próximo à tela, na escala da pincelada, e se afasta para ver a pintura inteira. A cada distância aparece uma ordem diferente, e a obra se sustenta quando as relações construídas de perto continuam válidas de longe.
+O desenho na maçaneta gasta reúne o que Smith e Whyte descrevem. Na escala dos átomos, os limites entre os cristais são apenas falhas. Na escala da mão, são eles que formam o desenho que vemos. Compreendê-lo exige acompanhar a passagem de um nível a outro, observando as partes sem perder a ordem do conjunto. Smith reconhece que a ciência ainda buscava métodos para trabalhar nessa passagem, e que o artista há muito tempo faz afirmações sobre ela.
 
 ## Referências
 
