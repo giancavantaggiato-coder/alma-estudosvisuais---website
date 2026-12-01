@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "pintura-como-estrutura", "img": "staber-mondrian-estrutura-cinza.jpg", "tag": "Teoria da Arte",
+   "data": "2026-11-30", "data_txt": "30 nov 2026",
+   "titulo": "Pintura como estrutura", "subtitulo": "Margit Staber e o que sustenta uma pintura",
+   "resumo": "A partir de um ensaio da série Vision + Value, de Gyorgy Kepes, o que é a estrutura de uma pintura, da perspectiva renascentista a Klee, Mondrian e Max Bill, e por que direção, peso, ritmo e tensão são as qualidades com que descrevemos qualquer obra."},
   {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomb_of_Nebamun.jpg?width=1600", "tag": "Teoria da Arte",
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Fazer, conhecer, exprimir", "subtitulo": "Como diferentes épocas responderam à pergunta sobre o que é a Arte",

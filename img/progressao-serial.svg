@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Esquema de seis colunas com seis valores que aparecem uma vez em cada linha e em cada coluna, com alturas progressivas">
+<rect width="1200" height="760" fill="#FEFCE6"/>
+<rect x="150" y="40" width="150" height="60" fill="#111111"/>
+<rect x="150" y="100" width="150" height="80" fill="#3a3a3a"/>
+<rect x="150" y="180" width="150" height="100" fill="#5f5f5f"/>
+<rect x="150" y="280" width="150" height="120" fill="#8a8a8a"/>
+<rect x="150" y="400" width="150" height="140" fill="#b5b5b5"/>
+<rect x="150" y="540" width="150" height="160" fill="#dcdcdc"/>
+<rect x="300" y="40" width="150" height="60" fill="#3a3a3a"/>
+<rect x="300" y="100" width="150" height="80" fill="#5f5f5f"/>
+<rect x="300" y="180" width="150" height="100" fill="#8a8a8a"/>
+<rect x="300" y="280" width="150" height="120" fill="#b5b5b5"/>
+<rect x="300" y="400" width="150" height="140" fill="#dcdcdc"/>
+<rect x="300" y="540" width="150" height="160" fill="#111111"/>
+<rect x="450" y="40" width="150" height="60" fill="#5f5f5f"/>
+<rect x="450" y="100" width="150" height="80" fill="#8a8a8a"/>
+<rect x="450" y="180" width="150" height="100" fill="#b5b5b5"/>
+<rect x="450" y="280" width="150" height="120" fill="#dcdcdc"/>
+<rect x="450" y="400" width="150" height="140" fill="#111111"/>
+<rect x="450" y="540" width="150" height="160" fill="#3a3a3a"/>
+<rect x="600" y="40" width="150" height="60" fill="#8a8a8a"/>
+<rect x="600" y="100" width="150" height="80" fill="#b5b5b5"/>
+<rect x="600" y="180" width="150" height="100" fill="#dcdcdc"/>
+<rect x="600" y="280" width="150" height="120" fill="#111111"/>
+<rect x="600" y="400" width="150" height="140" fill="#3a3a3a"/>
+<rect x="600" y="540" width="150" height="160" fill="#5f5f5f"/>
+<rect x="750" y="40" width="150" height="60" fill="#b5b5b5"/>
+<rect x="750" y="100" width="150" height="80" fill="#dcdcdc"/>
+<rect x="750" y="180" width="150" height="100" fill="#111111"/>
+<rect x="750" y="280" width="150" height="120" fill="#3a3a3a"/>
+<rect x="750" y="400" width="150" height="140" fill="#5f5f5f"/>
+<rect x="750" y="540" width="150" height="160" fill="#8a8a8a"/>
+<rect x="900" y="40" width="150" height="60" fill="#dcdcdc"/>
+<rect x="900" y="100" width="150" height="80" fill="#111111"/>
+<rect x="900" y="180" width="150" height="100" fill="#3a3a3a"/>
+<rect x="900" y="280" width="150" height="120" fill="#5f5f5f"/>
+<rect x="900" y="400" width="150" height="140" fill="#8a8a8a"/>
+<rect x="900" y="540" width="150" height="160" fill="#b5b5b5"/>
+</svg>

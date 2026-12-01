@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="A mesma disposição de quadrados com a grade aparente e com a grade oculta">
+<rect width="1200" height="560" fill="#FEFCE6"/>
+<line x1="80" y1="40" x2="80" y2="480" stroke="#000" stroke-width="2"/>
+<line x1="80" y1="40" x2="520" y2="40" stroke="#000" stroke-width="2"/>
+<line x1="190" y1="40" x2="190" y2="480" stroke="#000" stroke-width="2"/>
+<line x1="80" y1="150" x2="520" y2="150" stroke="#000" stroke-width="2"/>
+<line x1="300" y1="40" x2="300" y2="480" stroke="#000" stroke-width="2"/>
+<line x1="80" y1="260" x2="520" y2="260" stroke="#000" stroke-width="2"/>
+<line x1="410" y1="40" x2="410" y2="480" stroke="#000" stroke-width="2"/>
+<line x1="80" y1="370" x2="520" y2="370" stroke="#000" stroke-width="2"/>
+<line x1="520" y1="40" x2="520" y2="480" stroke="#000" stroke-width="2"/>
+<line x1="80" y1="480" x2="520" y2="480" stroke="#000" stroke-width="2"/>
+<rect x="80" y="40" width="110" height="110" fill="#1a1a1a"/>
+<rect x="300" y="40" width="110" height="110" fill="#8a8a8a"/>
+<rect x="190" y="150" width="110" height="110" fill="#3a3a3a"/>
+<rect x="410" y="150" width="110" height="110" fill="#c9c9c9"/>
+<rect x="80" y="260" width="110" height="110" fill="#c9c9c9"/>
+<rect x="300" y="260" width="110" height="110" fill="#1a1a1a"/>
+<rect x="190" y="370" width="110" height="110" fill="#8a8a8a"/>
+<rect x="410" y="370" width="110" height="110" fill="#3a3a3a"/>
+<text x="300" y="535" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#3A3A3A">Estrutura exposta</text>
+<rect x="694" y="54" width="82" height="82" fill="#1a1a1a"/>
+<rect x="914" y="54" width="82" height="82" fill="#8a8a8a"/>
+<rect x="804" y="164" width="82" height="82" fill="#3a3a3a"/>
+<rect x="1024" y="164" width="82" height="82" fill="#c9c9c9"/>
+<rect x="694" y="274" width="82" height="82" fill="#c9c9c9"/>
+<rect x="914" y="274" width="82" height="82" fill="#1a1a1a"/>
+<rect x="804" y="384" width="82" height="82" fill="#8a8a8a"/>
+<rect x="1024" y="384" width="82" height="82" fill="#3a3a3a"/>
+<text x="900" y="535" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#3A3A3A">Estrutura latente</text>
+</svg>
