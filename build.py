@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "as-seis-leis-de-xie-he", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Liang_Kai_-_Li_Bai_Strolling.jpg?width=1600", "tag": "Teoria da Arte",
+   "data": "2026-12-01", "data_txt": "1 dez 2026",
+   "titulo": "As seis leis de Xie He", "subtitulo": "O que um tratado chinês do século V ensina sobre desenhar",
+   "resumo": "As seis leis da pintura reunidas por Xie He no século V, do ritmo e dos ossos do pincel à composição pensada num só ato e ao método de Guo Xi antes de pintar, e como Vernon Blake construiu a partir delas o seu ensino de desenho."},
   {"slug": "estrutura-subestrutura-superestrutura", "img": "smith-estrela-antimonio.jpg", "tag": "Teoria da Arte",
    "data": "2026-12-01", "data_txt": "1 dez 2026",
    "titulo": "Estrutura, subestrutura, superestrutura", "subtitulo": "Cyril Stanley Smith e as escalas de uma obra",
