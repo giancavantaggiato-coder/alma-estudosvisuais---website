@@ -490,7 +490,7 @@ def build():
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
-        ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "R$ 420, uma vez por semana")]) + '</dl></section>'
+        ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420, com uma aula por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os meios e os temas que quer aprofundar.</p></section>

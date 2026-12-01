@@ -59,11 +59,11 @@ Dulgheru observa que a pintura ocupa o centro semântico do filme e que Leonardo
 
 Em *Nostalgia*, de 1983, a *Madonna del Parto* de Piero della Francesca cumpre papel semelhante. Ivanycheva analisa o uso de exposições duplas nesse filme, situadas no limite entre o movimento e a imobilidade, e vê no afresco o ponto em que essas duas condições se reconciliam.<sup class="nota-ref"><a href="#nota-4" id="ref-4-5">4</a></sup>
 
-### O que a pintura faz no filme
+### O papel da pintura no cinema de Tarkovsky
 
 Em *Esculpir o tempo*, Tarkovsky recorre ao conceito japonês de *saba*, a beleza dos objetos marcados pelo uso e pela passagem do tempo — a madeira escurecida, a pedra áspera, a pátina — e afirma que o cinema seria a manifestação ideal desse conceito.<sup class="nota-ref"><a href="#nota-2" id="ref-2-2">2</a></sup> Nos filmes, as pinturas raramente aparecem como originais. São reproduções impressas em livros, cópias montadas no cenário, ícones com a superfície fissurada. O que a câmera registra é a obra já atravessada por sua história material e por sua circulação, e não um objeto intocado.
 
-Ao inserir uma pintura, Tarkovsky buscava o contraste entre duas formas de tempo, e não um modelo de enquadramento.
+Ao inserir uma pintura, Tarkovsky buscava o contraste entre duas formas de expressar o tempo.
 
 ## Referências
 
