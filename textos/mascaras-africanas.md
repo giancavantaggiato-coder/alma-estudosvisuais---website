@@ -1,10 +1,10 @@
 ## A máscara na vitrine
 
-No museu, uma máscara africana costuma aparecer sozinha, presa a um suporte de metal e iluminada contra um fundo escuro, parada e separada de quem a vestia. Ela foi feita, porém, para ser vestida por um dançarino, num dia determinado, diante de uma comunidade que a esperava, e para agir ali como a presença de alguém. O historiador da Arte David Summers lembra que as máscaras só estão completas e vivas no espaço e no tempo que lhes são próprios.<sup class="nota-ref"><a href="#nota-1" id="ref-1">1</a></sup> O que chega ao museu é uma parte da obra.
+No museu, uma máscara africana costuma aparecer sozinha, presa a um suporte de metal e iluminada contra um fundo escuro, estática e separada de quem a vestia. Ela foi feita, porém, para ser vestida por um dançarino, num dia determinado, diante de uma comunidade que a esperava, e para agir ali como a presença de alguém. O historiador da Arte David Summers lembra que as máscaras só estão completas e vivas no espaço e no tempo que lhes são próprios.<sup class="nota-ref"><a href="#nota-1" id="ref-1">1</a></sup> O que chega ao museu é uma parte da obra.
 
 Entre os iorubás, povo que vive no território da atual Nigéria e do Benim, a adivinhação pode revelar que um ancestral importante precisa ser honrado. Faz-se então um traje chamado egungun. Depois de pronto, o dono lhe dá um nome e o leva ao chefe da sociedade Egungun, que o desperta ritualmente e escolhe quem vai dançá-lo. No dia da saída, mulheres cantando acompanham o egungun desde a floresta dos ancestrais até a cidade, e o cortejo percorre as casas onde vivem as filhas casadas da família.<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup>
 
-<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Egungun_Masquerades_in_Oyo-_A_Display_of_Spiritual_Majesty_09.jpg?width=1000" alt="Egungun coberto de camadas de tecido vermelho entre pessoas em um gramado, durante um festival em Oyó" loading="lazy"><figcaption>Egungun em festival em Oyó, Nigéria. Fotografia de Aborisade Adetona, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Festival_Egungun_Agan_Adjarra_2024_au_B%C3%A9nin_05.jpg?width=1600" alt="Egungun coberto de tecidos estampados e bordados, cercado por tocadores de tambor e pela comunidade durante um festival" loading="lazy"><figcaption>Egungun no festival Agan de Adjarra, Benim, 2024. Fotografia de Fermi12, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
 
 Para os iorubás, os ancestrais continuam presentes e poderosos, e é preciso manter a comunicação com eles para que sigam participando da vida de todos.<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> O egungun não esconde ninguém. Ele torna visível o que não se vê, e Summers o considera, por isso, um exemplo perfeito do que uma máscara faz.<sup class="nota-ref"><a href="#nota-2">2</a></sup>
 
@@ -18,9 +18,9 @@ Quando essa pedra recebe olhos, boca e marcas, ela passa a ter um rosto e a enca
 
 ## Uma segunda pele
 
-A palavra máscara chegou até nós pelo italiano *maschera*, que vem de uma raiz árabe ligada à ideia de transformar e, mais longe, de uma raiz egípcia que designava o couro como uma segunda pele. Para Summers, as máscaras tornam manifesto aquilo que apresentam, de modo que se possa encará-lo, e permitem que aquilo aja no mundo. Isso implica sempre alguma transformação de quem a veste.<sup class="nota-ref"><a href="#nota-1">1</a></sup>
+A palavra máscara chegou até nós pelo italiano *maschera*, que vem de uma raiz árabe ligada à ideia de transformar e, mais longe, de uma raiz egípcia que designava o couro como uma segunda pele. Para Summers, as máscaras tornam manifesto aquilo que apresentam, de modo que se possa encará-lo, e permitem que ele aja no mundo. Isso implica sempre alguma transformação de quem a veste.<sup class="nota-ref"><a href="#nota-1">1</a></sup>
 
-Em muitas tradições se diz que quem veste a máscara é a máscara. Durante o rito, o dançarino se torna a força que dá vida ao objeto, e os presentes podem reconhecê-lo, ao mesmo tempo, como uma pessoa da comunidade e como a entidade que a máscara apresenta.<sup class="nota-ref"><a href="#nota-1">1</a></sup>
+Em muitas tradições se diz que quem veste a máscara é a máscara. Durante o rito, o dançarino se torna a força que dá vida à máscara, e os presentes podem reconhecê-lo, ao mesmo tempo, como uma pessoa da comunidade e como a entidade que a máscara apresenta.<sup class="nota-ref"><a href="#nota-1">1</a></sup>
 
 ## O rosto do egungun
 
@@ -34,15 +34,15 @@ O traje, porém, não basta. Ele precisa ser dançado. Os dançarinos permanecem
 
 ## O rosto mínimo
 
-Como na tela do egungun, para que uma superfície seja lida como rosto, explica Summers, não é preciso imitar olhos, nariz e boca. Basta respeitar um esquema mínimo de relações, como duas marcas lado a lado na parte de cima da forma. Mantido esse esquema, coisas que não são olhos passam a ser olhos. Conchas ou pedras preciosas colocadas nessas cavidades não imitam a aparência de um olho, elas afirmam suas qualidades, o brilho e o valor.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
+Como na tela do egungun, para que uma superfície seja lida como rosto, explica Summers, não é preciso imitar olhos, nariz e boca. Basta respeitar um esquema mínimo de relações, como duas marcas lado a lado na parte de cima da forma. Mantido esse esquema, elementos que não são olhos passam a ser lidos como olhos. Conchas ou pedras preciosas colocadas nessas cavidades não imitam a aparência de um olho, elas afirmam suas qualidades, o brilho e o valor.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
 
 <figure class="figura"><img src="img/esquema-minimo-do-rosto.svg" alt="Quatro ovais com marcas diferentes, incisões, conchas, triângulos e uma trama de pontos, todas dispostas como dois olhos lado a lado e uma marca vertical abaixo" loading="lazy"><figcaption>O mesmo esquema mínimo com quatro tipos de marca. Incisões, conchas, triângulos ou uma trama de pontos são lidos como rosto enquanto mantêm a mesma ordem de relações.</figcaption></figure>
 
-Quem desenha conhece bem essa experiência. O que faz um rosto ser reconhecido não é cada detalhe, e sim a relação entre as partes. Os escultores dessas tradições trabalhavam com plena consciência disso, e Summers acrescenta que, se o esquema for alterado demais, o reconhecimento se perde.<sup class="nota-ref"><a href="#nota-7">7</a></sup>
+Quem desenha conhece essa experiência. O que faz um rosto ser reconhecido não é cada detalhe, e sim a relação entre as partes. Os escultores dessas tradições trabalhavam com plena consciência disso, e Summers acrescenta que, se o esquema for alterado demais, o reconhecimento se perde.<sup class="nota-ref"><a href="#nota-7">7</a></sup>
 
 ## Gelede, o riso e a invenção
 
-Nem toda máscara busca a transformação completa. Entre os iorubás, as danças da sociedade Gelede são feitas em honra das mães vivas, cujos poderes são vistos como ambivalentes e precisam ser voltados, pela cerimônia, para o bem de todos. Ali os dançarinos são menos anônimos e as máscaras escondem menos. Summers descreve as máscaras Gelede como objetos de engenho e invenção sem fim. Os dançarinos são abertamente admirados pela habilidade, às vezes imitam animais e seus movimentos, às vezes fazem sátira.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup>
+Nem toda máscara busca a transformação completa. Entre os iorubás, as danças da sociedade Gelede são feitas em honra das mães vivas, cujos poderes são vistos como ambivalentes e precisam ser voltados, pela cerimônia, para o bem de todos. Ali os dançarinos são menos anônimos e as máscaras escondem menos. Summers descreve as máscaras Gelede como obras de engenho e invenção sem fim. Os dançarinos são abertamente admirados pela habilidade, às vezes imitam animais e seus movimentos, às vezes fazem sátira.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup>
 
 <figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/G%C3%A8l%C3%A8d%C3%A9_masked_dancer,_K%C3%A9tou,_Benin.jpg?width=1000" alt="Dançarino Gelede em movimento, com máscara esculpida sobre a cabeça e roupas de tecidos coloridos esvoaçando" loading="lazy"><figcaption>Dançarino Gelede em Kétou, Benim. Fotografia de Jonathan B. Wilson, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
 
@@ -58,11 +58,11 @@ A máscara tem quatro faces ovais e alongadas, duas maiores e duas menores. As a
 
 <figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ngontang_helmet_mask_with_four_faces_-_Fang_people,_Gazbon_-_Royal_Museum_for_Central_Africa_-_DSC06615.JPG?width=1000" alt="Máscara-elmo de madeira branca com quatro faces ovais alongadas voltadas para direções diferentes" loading="lazy"><figcaption>Máscara-elmo <em>ngontang</em> com quatro faces, fang, Gabão. Museu Real da África Central, Tervuren. Fotografia de Daderot, domínio público, via Wikimedia Commons.</figcaption></figure>
 
-Parte da severidade que hoje vemos nessa máscara, observa Summers, se deve aos comerciantes, colecionadores e artistas do século XX, que admiravam nessas peças qualidades abstratas. Outros materiais estavam presos ao queixo, e a máscara era dançada com um aparato muito mais elaborado.<sup class="nota-ref"><a href="#nota-9">9</a></sup> A peça que tanto impressionou os modernos europeus chegou a eles já sem uma parte de si.
+Parte da severidade que hoje vemos nessa máscara, observa Summers, se deve aos comerciantes, colecionadores e artistas do século XX, que admiravam nessas máscaras qualidades abstratas. Outros materiais estavam presos ao queixo, e a máscara era dançada com um aparato muito mais elaborado.<sup class="nota-ref"><a href="#nota-9">9</a></sup> A máscara que tanto impressionou os modernos europeus chegou a eles já sem uma parte de si.
 
 ## A forma de um ideal
 
-As mesmas tradições produziram figuras que não se vestem, mas se carregam. Entre os asante, de Gana, a *akua'ba* é uma pequena figura de madeira ligada ao desejo de ter uma filha bela e saudável. A cabeça ocupa cerca de dois quintos da altura, o que, para Summers, indica a importância do rosto. Cada qualidade da criança desejada é refinada pelo escultor até se aproximar mais de uma ideia do que de uma descrição. A cabeça bem formada se torna um círculo ou um oval, a pele lisa e luminosa se torna o polimento de toda a superfície, e os anéis de gordura no pescoço, sinal de saúde, se tornam um padrão rítmico.<sup class="nota-ref"><a href="#nota-10" id="ref-10">10</a></sup>
+As mesmas tradições produziram figuras que não são vestidas, mas carregadas. Entre os asante, de Gana, a *akua'ba* é uma pequena figura de madeira ligada ao desejo de ter uma filha bela e saudável. A cabeça ocupa cerca de dois quintos da altura, o que, para Summers, indica a importância do rosto. Cada qualidade da criança desejada é refinada pelo escultor até se aproximar mais de uma ideia do que de uma descrição. A cabeça bem proporcionada se torna um círculo ou um oval, a pele lisa e luminosa se torna o polimento de toda a superfície, e os anéis de gordura no pescoço, sinal de saúde, se tornam um padrão rítmico.<sup class="nota-ref"><a href="#nota-10" id="ref-10">10</a></sup>
 
 <figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brooklyn_Museum_1997.101.1_Doll_Akuaba_(2).jpg?width=1000" alt="Pequena figura de madeira escura com cabeça em forma de disco, pescoço com anéis e corpo reduzido a um cabo com braços curtos" loading="lazy"><figcaption><em>Akua'ba</em>, asante, Gana. Brooklyn Museum, Nova York. CC BY 3.0, via Wikimedia Commons.</figcaption></figure>
 
@@ -76,7 +76,7 @@ Por muito tempo se repetiu que esses povos não teriam Arte no mesmo sentido que
 
 <figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Female_Spirit_Spouse_Figure_(blolo_bla),_Cote_d'Ivoire,_Baule_people,_late_19th_to_early_20th_century,_wood,_coral_-_Chazen_Museum_of_Art_-_DSC01769.JPG?width=1000" alt="Figura feminina baulê de madeira escura polida, em pé, com penteado esculpido e um cordão de coral na cintura" loading="lazy"><figcaption>Figura feminina <em>blolo bla</em>, baulê, Costa do Marfim, fim do século XIX ao início do XX. Chazen Museum of Art, Madison. Fotografia de Daderot, domínio público, via Wikimedia Commons.</figcaption></figure>
 
-Esses objetos foram feitos para ser julgados, e por quem sabia julgá-los. Escultores e donos partilhavam critérios, e a comunidade tinha palavras para distinguir uma escultura bela de uma escultura apenas correta.
+Essas esculturas foram feitas para ser julgadas, e por quem sabia julgá-los. Escultores e donos partilhavam critérios, e a comunidade tinha palavras para distinguir uma escultura bela de uma escultura apenas correta.
 
 ## De volta à vitrine
 
