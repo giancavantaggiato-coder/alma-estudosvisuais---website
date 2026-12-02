@@ -36,6 +36,9 @@ Daí vem a ideia de escultura social. Se pensar já é dar forma, qualquer ativi
 
 Beuys teve um antecessor nesse uso da lousa. Rudolf Steiner, criador da Antroposofia<sup class="nota-ref"><a href="#nota-6" id="ref-6">6</a></sup> e autor decisivo na formação do pensamento de Beuys, fez mais de seis mil palestras sem texto preparado e costumava acompanhá-las com desenhos a giz colorido, que cresciam ao longo da fala até formar um conjunto. Por volta de 1916, uma ouvinte, Emma Stolle, sugeriu que as lousas fossem cobertas com papel preto. A partir de então, ao fim de cada palestra, o desenho era fixado, datado e guardado, e cerca de 1.100 deles chegaram até hoje.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
 
+<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steiner_blackboard_sketch.jpg?width=1280" alt="Desenho a giz colorido sobre papel preto, com uma figura vertical e um sol radiante" loading="lazy"><figcaption>Rudolf Steiner, desenho de palestra, 22 de setembro de 1924. Giz sobre papel preto. Domínio público, via Wikimedia Commons.</figcaption></figure>
+
+
 Esses desenhos ficaram praticamente fora de circulação até os anos 1990, e não se sabe se Beuys chegou a vê-los. A proximidade com as lousas dele, porém, é evidente, e em 2007 a National Gallery of Victoria, em Melbourne, expôs 42 desenhos de Steiner ao lado das cem lousas de *Richtkräfte*.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup> A diferença está no uso da cor e da figura. Steiner desenhava formas que se aproximam da pintura, com áreas de cor e figuras reconhecíveis. As de Beuys trabalham sobretudo com palavras e diagramas.
 
 ### Da ação à palestra
