@@ -1,8 +1,8 @@
-Em novembro de 1969, a revista *Artforum* publicou uma entrevista de Willoughby Sharp com Joseph Beuys, que havia oito anos ensinava escultura na Academia de Arte de Düsseldorf. Perguntado sobre o peso do ensino na sua vida, Beuys respondeu assim.
+Em novembro de 1969, a revista *Artforum* publicou uma entrevista de Willoughby Sharp com Joseph Beuys, que havia oito anos ensinava escultura na Academia de Arte de Düsseldorf. Perguntado se o ensino tinha sido importante para ele, Beuys respondeu que era a sua função mais importante e completou:
 
 <div class="citacao">
 
-“É a minha função mais importante. Ser professor é a minha maior obra de Arte. O restante é resíduo, uma demonstração.”
+“Ser professor é a minha maior obra de Arte. O restante é resíduo, uma demonstração.”
 
 <p class="fonte">Joseph Beuys, entrevista a Willoughby Sharp, <em>Artforum</em>, 1969. Tradução livre</p>
 </div>
@@ -13,7 +13,7 @@ Logo adiante, acrescentou que os objetos já não lhe importavam muito e que, co
 
 Beuys não preparava suas lousas no atelier. Todas foram feitas durante palestras, debates e ações, diante de pessoas que perguntavam, discordavam e interrompiam. Eram lousas escolares comuns, de madeira pintada de preto, algumas com moldura, entre cerca de um metro e quase dois metros e meio de largura. Ele escrevia com giz branco e, às vezes, colorido, e muitas trazem no verso a assinatura, o lugar e a data do encontro. Uma lousa do Des Moines Art Center, nos Estados Unidos, traz atrás a inscrição “Joseph Beuys Minneapolis 17.1.74”.<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup>
 
-Beuys insistia no caráter coletivo desse trabalho.
+Beuys insistia no caráter coletivo desse trabalho:
 
 <div class="citacao">
 
@@ -110,7 +110,7 @@ Nessa obra, as lousas deixam de ser o registro de um encontro específico. Junto
 
 ### Londres, Kassel e Veneza
 
-As lousas de Beuys tiveram três destinos. Em Londres, um mês de conversas virou cem lousas que podem ser montadas em qualquer museu. Em Kassel, ele conservou apenas os objetos usados para apagar, e o conteúdo dos encontros ficou com quem participou deles. Em Veneza, as lousas foram incorporadas a um ambiente e passaram a funcionar como arquivo. Os três casos correspondem ao que ele dissera à *Artforum* em 1969, quando chamou os objetos de documento histórico e situou o essencial no pensamento, na fala e na comunicação entre pessoas livres.<sup class="nota-ref"><a href="#nota-1">1</a></sup>
+As lousas de Beuys tiveram três destinos. Em Londres, um mês de conversas virou cem lousas que podem ser montadas em qualquer museu. Em Kassel, ele conservou apenas os objetos usados para apagar, e o conteúdo dos encontros ficou com quem participou deles. Em Veneza, as lousas foram incorporadas a um ambiente e passaram a funcionar como arquivo. Os três casos retomam a entrevista de 1969, em que Beuys tratava os objetos como documento histórico e localizava o essencial no pensamento, na fala e na comunicação entre pessoas livres.
 
 ## Referências
 

@@ -229,7 +229,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 TEXTOS = [
   {"slug": "as-lousas-de-beuys", "img": "https://content.ngv.vic.gov.au/col-images/api/EXHI004608/1280", "tag": "História da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",
-   "titulo": "As lousas de Joseph Beuys", "subtitulo": "Giz, diálogo e escultura social",
+   "titulo": "As lousas de Joseph Beuys", "subtitulo": "O ensino como obra de Arte",
    "resumo": "Das lousas da Tate em 1972 às cem lousas de Richtkräfte, das lavadas em Kassel às de Das Kapital Raum, como Beuys transformou o giz diante do público em escultura e o ensino em obra."},
   {"slug": "da-casa-de-pedra-ao-templo-de-kosovo", "img": "capa-templo-kosovo-desenho.jpg", "tag": "História da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",
