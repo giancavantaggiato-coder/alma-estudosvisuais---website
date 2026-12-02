@@ -42,7 +42,7 @@ Se a capacidade de ver e de se expressar é biológica, ela pertence a todos, e 
 
 <div class="citacao">
 
-“O artista é alguém que faz melhor aquilo que muitas outras pessoas também fazem, só que menos bem. [...] Conceber o artista como alguém de outra natureza é fatal para o desenvolvimento de qualquer forma artística adequada.”
+“O artista é alguém que faz com mais excelência algo que muitas outras pessoas também fazem. [...] Conceber o artista como alguém de outra natureza é fatal para o desenvolvimento de qualquer forma artística adequada.”
 
 <p class="fonte">Margaret Mead, citada em László Moholy-Nagy, <em>Vision in Motion</em>, 1947, p. 26. Tradução livre</p>
 </div>
