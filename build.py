@@ -227,9 +227,9 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "atrofia-dos-sentidos", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/L%C3%A1szl%C3%B3_Moholy-Nagy,_A_19,_1927_(Hattula_Moholy-Nagy,_MI).jpg?width=1600", "tag": "Teoria da Arte",
+  {"slug": "ser-humano-integral", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/L%C3%A1szl%C3%B3_Moholy-Nagy,_A_19,_1927_(Hattula_Moholy-Nagy,_MI).jpg?width=1600", "tag": "Teoria da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",
-   "titulo": "Atrofia dos sentidos", "subtitulo": "Moholy-Nagy e a formação do ser humano inteiro",
+   "titulo": "O ser humano integral", "subtitulo": "Moholy-Nagy e a Arte como educação dos sentidos",
    "resumo": "Em Vision in Motion, Moholy-Nagy descreve uma civilização que deixou os sentidos sem uso e propõe a Arte como educação do ver, do sentir e do pensar, ao alcance de todos."},
   {"slug": "mascaras-africanas", "img": "capa-mascaras-ngontang.jpg", "tag": "História da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",

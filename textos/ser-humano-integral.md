@@ -13,7 +13,7 @@ Moholy-Nagy não teve formação artística. Abandonou o curso de Direito e cheg
 
 O que veio depois foi uma educação do olhar feita pelo desenho. Primeiro vieram os desenhos de Rembrandt, depois os de Van Gogh, cujos trabalhos a pena e nanquim lhe ensinaram que o volume pode ser construído apenas com a linha, e que a qualidade de uma obra depende menos da imitação da natureza do que do uso fiel do meio em novas relações visuais.<sup class="nota-ref"><a href="#nota-2" id="ref-2">2</a></sup> Os primeiros desenhos que ele reproduz nesse texto são de 1916 e 1917, anos de guerra. Moholy-Nagy aprendeu a ver depois de adulto, e tudo o que escreveu mais tarde sobre educação parte dessa experiência.
 
-### Ter olhos e não ver
+### Atrofia dos sentidos
 
 Para Moholy-Nagy, a espécie humana se desenvolveu pelo uso de todos os sentidos, das mãos e do cérebro, da intuição, do pensamento e de uma vida emocional articulada. A civilização industrial teria deixado essas capacidades sem uso, sufocadas pelo conforto dos aparelhos e pela divisão do trabalho, até que o ser humano, capaz por natureza de se expressar em muitos meios, aceitou que elas fossem amputadas.
 
