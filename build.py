@@ -227,7 +227,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "da-casa-de-pedra-ao-templo-de-kosovo", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Cathedral_of_St._James,_%C5%A0ibenik_09.jpg?width=1600", "tag": "História da Arte",
+  {"slug": "da-casa-de-pedra-ao-templo-de-kosovo", "img": "capa-templo-kosovo-desenho.jpg", "tag": "História da Arte",
    "data": "2026-12-02", "data_txt": "2 dez 2026",
    "titulo": "Da casa de pedra ao Templo de Kosovo", "subtitulo": "Ivan Meštrović e a escultura como memória de um povo",
    "resumo": "Do pai que lhe ensinou as letras gravando-as na pedra ao templo que nunca foi construído, como Meštrović fez da escultura um lugar para guardar a memória de um povo e pôs no centro dela o cantor cego da gusla."},
