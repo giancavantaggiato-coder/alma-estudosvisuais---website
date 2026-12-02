@@ -610,3 +610,7 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
   .manifesto-texto{margin-left:auto;margin-right:auto}
   .manifesto-abrir{margin-left:auto;margin-right:auto;display:flex}
 }
+
+/* Texto corrido dos artigos: quebra normal. O text-wrap:pretty do Safari encurtava linhas no meio do parágrafo;
+   as viúvas continuam evitadas pelo &nbsp; que o build.py coloca antes da última palavra */
+.artigo-corpo p,.artigo-corpo .notas p,.artigo-corpo figcaption{text-wrap:wrap}
