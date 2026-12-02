@@ -56,7 +56,7 @@ Em 24 de junho de 1915, com a Sérvia invadida durante a Primeira Guerra, o Vict
 
 O Templo de Kosovo nunca foi construído. Depois da guerra, Meštrović levou a ideia para escalas menores. A capela funerária da família Račić, em Cavtat, perto de Dubrovnik, tem planta octogonal, cúpula de pedra e anjos que servem de cariátides na entrada. Schmeckebier vê nessas capelas e igrejas uma forma de realizar, em escala mais modesta, a ideia de um santuário nacional nascida com Kosovo.<sup class="nota-ref"><a href="#nota-9" id="ref-9">9</a></sup>
 
-Das letras que o pai gravava na pedra de Otavice ao modelo do templo, Meštrović manteve a mesma compreensão da escultura. A pedra guarda o que uma comunidade precisa conservar, um nome, um rosto, uma história cantada. Ele aprendeu isso antes de entrar em qualquer academia, e por isso pôs no centro do seu edifício, no lugar do herói, o homem que lembra.
+Meštrović começou a esculpir com pedras retiradas de um mosteiro em ruínas e dedicou boa parte da juventude a projetar um templo que restituísse ao seu povo aquilo que havia tirado. O templo permaneceu inacabado, mas as esculturas feitas para ele cumprem a mesma função dos cantos dos guslari, conservar a memória de Kosovo e dos que ali morreram.
 
 ## Referências
 
