@@ -63,7 +63,7 @@ Em Chicago, esse pensamento encontrou outros interlocutores. O vocabulário biol
 
 Moholy-Nagy definia o design como uma atitude, e não como uma profissão, e a definição vale para o modo como entendia a Arte e o papel do artista.<sup class="nota-ref"><a href="#nota-1">1</a></sup> No Institute of Design, o aluno passava pelo curso básico antes de escolher uma oficina e, mesmo especializado, devia trabalhar com outros materiais e acompanhar os problemas das outras áreas. A meta, nas palavras do livro, era formar um integrador, capaz de reavaliar as necessidades humanas deformadas pela civilização da máquina, por meio de uma educação indivisível entre Arte, ciência e técnica.<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup>
 
-Quando disse a Wolff que tinha orgulho de sua vida, Moholy-Nagy falava como alguém para quem a formação de um ser humano integrado também é uma obra.
+Ao dizer a Wolff, no fim da vida, que tinha mais certeza da própria vida do que de suas pinturas, Moholy-Nagy aplicava a si mesmo o critério que defendeu em todo o livro, para o qual a formação do ser humano é a obra mais importante.
 
 ## Referências
 
