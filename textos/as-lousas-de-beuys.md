@@ -91,7 +91,7 @@ O terceiro, e o mais importante, é o vetor. Setas, linhas de ligação e curvas
 
 A linha de giz varia conforme a inflexão da mão. Com maior inflexão, ela se torna espessa e densa, e com menor, afina e se interrompe. As letras e os esquemas têm a escala do gesto do braço, para que possam ser lidos a distância. O apagamento nunca é completo, e cada explicação deixa sobre a lousa um resíduo acinzentado que permanece sob as linhas seguintes. As linhas mais recentes têm contraste maior com o fundo, e as anteriores, menor. O giz vermelho e o terroso, de menor luminosidade, também contrastam menos com o preto. Em *Richtkräfte*, as lousas deitadas e sobrepostas são vistas de cima, e não de frente, como numa sala de aula.
 
-Durante a exposição de Londres, Beuys entregou ao artista romeno Paul Neagu uma lousa limpa e um pedaço de giz. Neagu escreveu enquanto falava e, ao terminar, apagou tudo, dizendo que aquilo não era uma obra de Arte, apenas uma amostra da sua verborragia.<sup class="nota-ref"><a href="#nota-18">18</a></sup> Para Neagu, o que se escreve durante uma fala termina com ela. Beuys, que considerava a fala uma forma de escultura, guardou as suas lousas.
+Durante a exposição de Londres, Beuys entregou ao artista romeno Paul Neagu uma lousa limpa e um pedaço de giz. Neagu escreveu enquanto falava e, ao terminar, apagou tudo, dizendo que aquilo não era uma obra de Arte, apenas uma amostra da sua verborragia.<sup class="nota-ref"><a href="#nota-18">18</a></sup> A diferença entre os dois está no estatuto do que fica na lousa. Para Neagu, era um apoio provisório da fala. Para Beuys, que entendia o pensamento e a fala como escultura, era parte da obra, e por isso as lousas de Londres foram fixadas e conservadas.
 
 ### Apagar
 
