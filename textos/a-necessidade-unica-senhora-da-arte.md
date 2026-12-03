@@ -67,7 +67,7 @@ Em 1898 e 1899, Wagner construiu na avenida Linke Wienzeile dois prédios de apa
 
 O vizinho, no número 38, tem medalhões dourados na fachada, e os dois prédios receberam também esculturas e trabalhos em ferro.<sup class="nota-ref"><a href="#nota-19">19</a></sup>
 
-<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Linke_Wienzeile_38_Innenansicht_3.jpg?width=1600" alt="Escada em espiral com guarda-corpo de metal dourado recortado em motivos vegetais, em torno da caixa do elevador" loading="lazy"><figcaption>Otto Wagner, escada e elevador do prédio da Linke Wienzeile 38, Viena, 1898–1899. Foto via Wikimedia Commons.</figcaption></figure>
+<figure class="figura"><img src="img/wagner-elevador-wienzeile38.jpg" alt="Escada em espiral com guarda-corpo de metal dourado recortado em motivos vegetais, em torno da caixa do elevador" loading="lazy"><figcaption>Otto Wagner, escada e elevador do prédio da Linke Wienzeile 38, Viena, 1898–1899.</figcaption></figure>
 
 Em 1899, Wagner aderiu à Secessão de Viena,<sup class="nota-ref"><a href="#nota-20" id="ref-20">20</a></sup> o grupo de Gustav Klimt e Koloman Moser, do qual seus alunos Olbrich e Hoffmann já faziam parte.<sup class="nota-ref"><a href="#nota-21" id="ref-21">21</a></sup>
 
