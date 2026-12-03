@@ -40,7 +40,7 @@ Para Wagner, os novos princípios de construção e os novos materiais não são
 
 A mesma ideia aparece na divisa latina que ele adotou, *Artis sola domina necessitas*, segundo a qual a necessidade é a única senhora da Arte. A beleza continuava sendo um objetivo, mas deveria vir do modo como o edifício responde ao seu uso, ao seu sistema construtivo e aos seus materiais, e não de ornamentos tomados de outras épocas. O livro define também o objetivo do ensino, que deveria formar o arquiteto como artista, e não como um simples especialista.<sup class="nota-ref"><a href="#nota-13" id="ref-13">13</a></sup>
 
-O tom do livro combinava sarcasmo e confiança no futuro. Wagner dizia não esperar mais nenhuma ajuda do Estado para renovar a arquitetura, considerava desastroso o julgamento do leigo e seguia o princípio de Goethe segundo o qual o artista deve criar aquilo de que o público deveria gostar, e não aquilo de que ele já gosta.<sup class="nota-ref"><a href="#nota-9">9</a></sup>
+O tom do livro combinava sarcasmo e confiança no futuro. Wagner dizia não esperar mais nenhuma ajuda do Estado para renovar a arquitetura e afirmava que o julgamento do leigo sempre teve uma influência desastrosa. Recorria a uma máxima de Goethe para dizer que o artista não deve se guiar pelo gosto do público, e sim formá-lo.<sup class="nota-ref"><a href="#nota-9">9</a></sup>
 
 ### Sozinho em Viena
 
