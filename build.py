@@ -227,7 +227,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-academia.png", "tag": "História da Arte",
+  {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.png", "tag": "História da Arte",
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "A necessidade, única senhora da Arte", "subtitulo": "Otto Wagner e a invenção da arquitetura moderna em Viena",
    "resumo": "Do historicismo da Ringstrasse à Caixa Econômica Postal e à igreja de Steinhof, como Otto Wagner defendeu que a forma nasce da função, construiu uma cidade inteira e formou, isolado em Viena, uma geração de arquitetos modernos."},
