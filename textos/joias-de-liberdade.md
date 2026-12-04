@@ -20,15 +20,13 @@ A Coroa tentou conter esse uso. Uma ordem do rei de Portugal, de 1636, proibia �
 
 As irmandades negras organizavam parte dessa economia. A Irmandade da Boa Morte, criada por mulheres negras na igreja da Barroquinha, em Salvador, por volta de 1820, e depois transferida para Cachoeira, no Recôncavo, mantinha um sistema de crédito formado com doações de joias, que ajudava a pagar dotes e alforrias.<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup>
 
-<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_Qp6nAbauXlncfwXqU_SaA3oVVEh691Msc29KhYHPG06YxCRHNauHQW1zXhIMbJKnQjQ2-sJXdV=w1600" alt="Bracelete alto de ouro em forma de copo, com medalhão central com perfil em relevo, cercado de folhas e flores em filigrana" loading="lazy"><figcaption>Bracelete de copo, ourivesaria baiana, século XIX. Ouro. Museu Imperial, Petrópolis. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
-
 ### As peças
 
 O repertório é amplo. Há colares de contas, correntes longas, cruzes e rosetas usadas como pingentes, brincos, pulseiras, braceletes largos, anéis, pentes e as pencas de balangandãs, molhos de pequenos objetos de prata usados na cintura. O material é o ouro ou a prata, às vezes combinados com coral, marfim ou madeira.<sup class="nota-ref"><a href="#nota-12" id="ref-12">12</a></sup>
 
 Os braceletes mais largos, chamados de copo, são formados por duas ou quatro placas de ouro unidas por dobradiças, com desenhos estampados ou em filigrana e, às vezes, com retratos em relevo de imperadores e imperatrizes. Os ornamentos vêm do barroco europeu, mas o formato da peça, segundo a historiadora Amanda Teixeira, tem origem africana. Nas pulseiras de placas, pequenas chapas de ouro decoradas com folhas e flores, ou com os retratos de D. João VI, D. Pedro I e D. Pedro II, alternam com pequenos cilindros de metal, de vidro ou de coral. Os correntões, correntes grossas de ouro, podiam passar de um metro e meio e levavam pendurados figas, corações, rosetas e crucifixos. Os brincos chamados de pitanga têm coral talhado na forma da fruta.<sup class="nota-ref"><a href="#nota-13" id="ref-13">13</a></sup>
 
-<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_SR5xCeDReQ_-nSEUbl1TBDx-hSyuZv3ox-SZ0W-UOiUZAX4UECN9Ej-nZ1AQUhvQayaAuvSw=w1600" alt="Pulseira de placas retangulares vazadas com efígie de D. Pedro II, unidas por cilindros de ouro" loading="lazy"><figcaption>Pulseira de placas com efígie de D. Pedro II, c. 1885. Ouro. Museu Histórico Nacional, Rio de Janeiro. Foto: Jaime Acioli. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
+<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_Qp6nAbauXlncfwXqU_SaA3oVVEh691Msc29KhYHPG06YxCRHNauHQW1zXhIMbJKnQjQ2-sJXdV=w1600" alt="Bracelete alto de ouro em forma de copo, com medalhão central com perfil em relevo, cercado de folhas e flores em filigrana" loading="lazy"><figcaption>Bracelete de copo, ourivesaria baiana, século XIX. Ouro. Museu Imperial, Petrópolis. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
 
 ### Ouro, prata e luz
 
@@ -36,9 +34,7 @@ Os dois metais tinham papéis distintos: o ouro predomina nos braceletes, pulsei
 
 Para fazer o metal brilhar mais, os ourives usavam três técnicas. Na filigrana, fios finíssimos de metal são torcidos e soldados em desenhos vazados, como uma renda. Na granulação, minúsculas bolinhas de metal são aplicadas sobre a superfície. No cinzelado, pequenos cinzéis abrem relevos no metal. As três multiplicam os pontos onde a luz se reflete.<sup class="nota-ref"><a href="#nota-16" id="ref-16">16</a></sup>
 
-<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_SIpFvdPCF16gcsiLJn5dfuDqVHtGrS4-KuwBd24ey_lWPKWTzzDWgqMQPVuv64QN-A2EJ7Nuc=w1600" alt="Bracelete largo de placas articuladas em ouro, com filigrana vazada em volutas e pequenos detalhes em prata" loading="lazy"><figcaption>Bracelete, “joia de crioula”, c. 1800. Ouro e prata. Museu Afro Brasil Emanoel Araujo, São Paulo. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
-
-Nas contas do colar do Museu Afro Brasil, círculos de fio granulado se repetem em torno de cada esfera, e a superfície alterna áreas lisas, que refletem a luz em planos amplos, e relevos, que a fragmentam em pontos. No bracelete do mesmo museu, a filigrana em volutas deixa ver o Negativo entre os fios, e a peça, larga e rígida, se lê ao mesmo tempo como volume e como renda de metal.
+Nas contas do colar do Museu Afro Brasil, círculos de fio granulado se repetem em torno de cada esfera, e a superfície alterna áreas lisas, que refletem a luz em planos amplos, e relevos, que a fragmentam em pontos. No bracelete de copo do Museu Imperial, a filigrana entre as folhas e flores deixa ver o Negativo entre os fios, e a peça, alta e rígida, se lê ao mesmo tempo como volume e como renda de metal.
 
 <figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_TJn1uj0yWuXHv7ff2iGRYAJwLSKFIEV_HWPBiR8Xo645rGdyeJvYKgPEgPuULspadayPBVB4E=w1600" alt="Detalhe de colar de grandes contas esféricas de ouro, ocas, com círculos de fio granulado aplicados" loading="lazy"><figcaption>Colar, “joia de crioula”, detalhe. Ouro. Museu Afro Brasil Emanoel Araujo, São Paulo. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
 
@@ -69,8 +65,6 @@ Mourão contesta ainda a leitura que via na penca pendurada à cintura um apelo 
 ### Origens visuais
 
 Nas formas dessas joias convivem várias tradições. As linhas curvas, as folhagens, as cabeças de anjo e as pombas que decoram muitas naves vêm do barroco.<sup class="nota-ref"><a href="#nota-27" id="ref-27">27</a></sup> Laura Cunha aponta como principal modelo da penca a chatelaine, corrente europeia presa à cintura, da qual pendiam chaves, tesouras e outros utensílios, e Tadeu Mourão aceita a semelhança de forma, mas não a de função.<sup class="nota-ref"><a href="#nota-28" id="ref-28">28</a></sup> Roberto Conduru aponta semelhanças entre essas joias e peças do noroeste de Portugal e da Martinica, e também com o ouro dos povos akan, da região da atual Gana. Para ele, essa ourivesaria une a técnica portuguesa a referências africanas.<sup class="nota-ref"><a href="#nota-29" id="ref-29">29</a></sup>
-
-<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_TobaAUwElbES8LPUdYPCGnMOlnIrmAmcrMV3g91LAHORTZqBq2EEWrgbNsA42LHstnV2POwaI=w1600" alt="Bracelete largo de ouro com medalhão de perfil feminino em relevo, cercado de folhas, flores e filigrana" loading="lazy"><figcaption>Bracelete, ourivesaria baiana, século XIX. Ouro. Museu Imperial, Petrópolis. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
 
 Há também fontes africanas e afro-brasileiras. No candomblé, os ferros dos orixás, ferramentas rituais de metal, têm a forma de pequenas árvores com pássaros no alto, e Mourão aproxima esse arranjo da penca, em que os objetos pendem de uma peça com pássaros.<sup class="nota-ref"><a href="#nota-30" id="ref-30">30</a></sup> Raul Lody relaciona a penca aos molhos de ferramentas em miniatura ligados a Ogum, orixá dos metais.<sup class="nota-ref"><a href="#nota-31" id="ref-31">31</a></sup>
 
