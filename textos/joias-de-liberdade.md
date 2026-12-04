@@ -86,7 +86,7 @@ Em 2024, a exposição *Dona Fulô e Outras Joias Negras*, no Museu de Arte Cont
 
 Cada uma dessas peças reúne o trabalho de quem a fez, o ganho de quem a comprou e, muitas vezes, a liberdade de alguém que ela ajudou a pagar.
 
-### Pequeno glossário
+### Glossário
 
 **Alforria.** A liberdade concedida ou comprada por uma pessoa escravizada, registrada em carta, testamento ou batismo.
 
