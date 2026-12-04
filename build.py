@@ -227,6 +227,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "joias-de-liberdade", "img": "https://lh3.googleusercontent.com/ci/AL18g_SIpFvdPCF16gcsiLJn5dfuDqVHtGrS4-KuwBd24ey_lWPKWTzzDWgqMQPVuv64QN-A2EJ7Nuc=w1600", "tag": "História da Arte",
+   "data": "2026-12-03", "data_txt": "3 dez 2026",
+   "titulo": "Joias de liberdade", "subtitulo": "O ouro e a prata das mulheres negras da Bahia",
+   "resumo": "As joias de crioula, usadas por mulheres negras na Bahia dos séculos XVIII e XIX, entre o ganho nas ruas, a compra da alforria, a ourivesaria negra e as tradições africanas que sobrevivem na penca de balangandãs."},
   {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.png", "tag": "História da Arte",
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "A necessidade, única senhora da Arte", "subtitulo": "Otto Wagner e a invenção da arquitetura moderna em Viena",
