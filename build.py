@@ -70,9 +70,9 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
           <label><span class="sr">E-mail</span><input class="acomp__input" name="email" type="email" autocomplete="email" placeholder="E-mail" required></label>
         </div>
         <fieldset class="acomp__interesses"><legend class="sr">Interesses</legend>
-          <label><input type="checkbox" name="interesse" value="Workshops (Extensão)"><span>Workshops</span></label>
+          <label><input type="checkbox" name="interesse" value="Workshops"><span>Workshops</span></label>
           <label><input type="checkbox" name="interesse" value="Jovens Artistas"><span>Jovens Artistas</span></label>
-          <label><input type="checkbox" name="interesse" value="Textos do blog"><span>Textos do blog</span></label>
+          <label><input type="checkbox" name="interesse" value="Blog"><span>Blog</span></label>
         </fieldset>
         <div class="acomp__fim">
           <button class="acomp__enviar" type="submit">Inscrever</button>
@@ -119,7 +119,18 @@ RODAPE = f'''{ACOMPANHE}
   </div>
 </footer>'''
 
-def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None, enxuto=False):
+SITE = "https://almaestudosvisuais.com.br"
+NEGOCIO = json.dumps({"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Alma Centro de Estudos Visuais",
+  "url": SITE, "logo": SITE + "/img/apple-touch-icon.png", "image": SITE + "/img/hero-inicio.jpg",
+  "description": "Atelier-escola de desenho, pintura e escultura em São Caetano do Sul.", "telephone": "+55 11 99319-6228",
+  "email": "contato@almaestudosvisuais.com.br", "address": {"@type": "PostalAddress", "streetAddress": "Rua São Paulo, 864",
+  "addressLocality": "São Caetano do Sul", "addressRegion": "SP", "postalCode": "09530-211", "addressCountry": "BR"},
+  "sameAs": ["https://www.instagram.com/alma.estudosvisuais/", LOJA]}, ensure_ascii=False)
+
+def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None, enxuto=False, imagem=None):
+    og = imagem or "img/hero-inicio.jpg"
+    if not og.startswith("http"): og = SITE + "/" + og
+    url = SITE + "/" + ("" if arquivo == "index.html" else arquivo[:-5])
     doc = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -129,7 +140,12 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 <meta name="description" content="{html.escape(descricao)}">
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descricao)}">
-<meta property="og:image" content="img/hero-inicio.jpg">
+<meta property="og:image" content="{og}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">{'<script type="application/ld+json">' + NEGOCIO + '</script>' if arquivo == "index.html" else ''}
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -164,15 +180,15 @@ FRENTES_TXT = {
   "inicio": [
     ("frente-atelier.jpg", "Nosso atelier", "Formação contínua para adultos. O aluno começa pelo currículo básico e, aos poucos, desenvolve o olhar e o trabalho nos meios que escolher."),
     ("frente-jovens.jpg", "Jovens Artistas", "Aulas para crianças e adolescentes, com a base do atelier adaptada a cada idade. O foco está em aprender a observar e em formar, desde cedo, um repertório próprio."),
-    ("frente-extensao.jpg", "Extensão", "Workshops e atividades abertas, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
+    ("frente-extensao.jpg", "Workshops", "Encontros abertos, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
   ],
   "aulas": [
     ("frente-atelier.jpg", "Nosso atelier", "Formação contínua para adultos. O aluno começa pelo currículo básico e, aos poucos, desenvolve o olhar e o trabalho nos meios que escolher."),
     ("frente-jovens.jpg", "Jovens Artistas", "Aulas para crianças e adolescentes, com a base do atelier adaptada a cada idade. O foco está em aprender a observar e em formar, desde cedo, um repertório próprio."),
-    ("frente-extensao.jpg", "Extensão", "Workshops e atividades abertas, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
+    ("frente-extensao.jpg", "Workshops", "Encontros abertos, em diferentes épocas do ano, para quem quer experimentar a prática artística fora do curso regular."),
   ],
 }
-FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": "nossas-aulas.html#frentes", "Extensão": "nossas-aulas.html#frentes"}
+FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": "nossas-aulas.html#frentes", "Workshops": "nossas-aulas.html#frentes"}
 
 def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in itens)
 
@@ -204,14 +220,14 @@ def frentes(qual, so_breve=False):
 <div class="acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div>'''
         return f'''<div class="frente frente--breve rev"><div class="foto"><img src="img/{img}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>
 <div class="txt"><h3 class="t3">{t}</h3><p class="corpo">{d}</p></div>
-<div class="acao"><a class="btn btn-preto" href="#novidades" data-interesse="{"Workshops (Extensão)" if chave == "extensao" else t}">Avise-me quando abrir</a></div></div>'''
+<div class="acao"><a class="btn btn-preto" href="#novidades" data-interesse="{t}">Avise-me quando abrir</a></div></div>'''
     lista = [c for c in FRENTES_TXT[qual] if not (so_breve and c[1] == "Nosso atelier")]
     if so_breve:
         return "".join(cartao(*c) for c in lista)
     return '<div class="tres">' + "".join(cartao(*c) for c in lista) + '</div>'
 
 EDUCACAO = f'''<section class="secao wrap" id="educacao">
-  {intro("Educação", "<p>A formação no Alma acontece em três segmentos: nosso Atelier, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Extensão, que leva a prática visual para além do espaço interno do Atelier.</p>")}
+  {intro("Educação", "<p>A formação no Alma acontece em três segmentos: nosso Atelier, espaço de trabalho e formação do pensamento artístico; Jovens Artistas, segmento de iniciação da percepção visual para crianças e adolescentes; e Workshops, que levam a prática visual para além do espaço interno do Atelier.</p>")}
   <div class="apos-cab">{frentes("inicio")}</div>
   <hr class="filete">
 </section>'''
@@ -423,7 +439,7 @@ def build():
 
     # ---------------- Início ----------------
     pagina("index.html", "Alma Centro de Estudos Visuais",
-      "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura, Jovens Artistas e Extensão.",
+      "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura, Jovens Artistas e Workshops.",
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
@@ -434,7 +450,7 @@ def build():
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
-      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier ao público, com workshops e atividades ao longo do ano.</p></div>
+      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. Os Workshops abrem o atelier ao público, em encontros ao longo do ano.</p></div>
     <div class="botoes rev"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
 </section>
@@ -529,7 +545,7 @@ def build():
               ("Processo Formativo", "A formação é um movimento contínuo. Ao formar uma obra, o artista também é formado por ela, e a cada trabalho amplia o repertório com que começa o seguinte. Por isso o aluno passa por diferentes processos antes de se aprofundar naquele que dará direção ao seu trabalho."),
               ("Composição", "Compor é distribuir os elementos de uma obra no plano ou no espaço. Cada elemento tem um peso visual, que varia com sua posição e dimensão, e uma direção, que gera tensão com os demais. A composição ordena essas forças até que a obra alcance unidade, mantendo seu grau de complexidade.")]
     FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier é um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
-    PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.")]
+    PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Workshops", "Atividades abertas e sazonais, para além do espaço do atelier.")]
     def _aviso(k, t):
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
@@ -541,7 +557,7 @@ def build():
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420/uma aula por semana")]) + '</dl></section>'
-    pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
+    pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Workshops: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os meios e os temas que quer aprofundar.</p></section>
 <section class="aulas-foto">
@@ -578,7 +594,17 @@ def build():
   </div>
   <div class="tags" role="group" aria-label="Filtrar por tema">{"".join(f'<button type="button" aria-pressed="false" data-tag="{t}">{t}</button>' for t in TAGS)}</div>
 </section>
-<section class="secao wrap">
+<section class="secao wrap destaque-sec">
+  <a class="destaque rev" href="{TEXTOS[0]["slug"]}.html">
+    <div class="destaque__foto{cls_capa(TEXTOS[0])}"><img src="{src_img(TEXTOS[0])}" alt="" fetchpriority="high"></div>
+    <div class="duas destaque__txt">
+      <div><p class="destaque__meta"><span class="pill">{TEXTOS[0]["tag"]}</span><span>Mais recente</span></p><h2 class="t2">{TEXTOS[0]["titulo"]}</h2></div>
+      <div><p class="corpo">{TEXTOS[0]["resumo"]}</p><span class="destaque__ler">Ler texto <span class="seta">→</span></span></div>
+    </div>
+  </a>
+  <hr class="filete destaque__filete">
+</section>
+<section class="secao wrap todos-sec">
   <h2 class="t3 contagem" data-total="{N}" aria-live="polite">{CONT}</h2>
   <div class="posts">''' + "".join(
         card_post(x, " post--destaque" if i == 0 else "") for i, x in enumerate(TEXTOS)) + f'''</div>
@@ -614,7 +640,7 @@ def build():
 <section class="secao wrap leia-tambem" aria-labelledby="leia-t">
   <h2 class="t3" id="leia-t">Leia também</h2>
   <div class="posts apos-cab">{leia}</div>
-</section>''', atual="blog.html", solida=True, comecar=False, enxuto=True)
+</section>''', atual="blog.html", solida=True, comecar=False, enxuto=True, imagem=src_img(x))
 
     # ---------------- Faça Parte ----------------
     def _escolhas(nome, titulo, opcoes, tipo="radio"):

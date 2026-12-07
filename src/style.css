@@ -666,15 +666,24 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .mapa-abrir a{text-underline-offset:4px}
 @media (max-width:749px){ .mapa-bloco{min-height:320px} }
 
-/* Blog: texto mais recente em destaque e "carregar mais" */
-@media (min-width:750px){
-  .posts:not(.filtrando) .post--destaque{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
-  .posts:not(.filtrando) .post--destaque .foto{grid-column:1 / span 8;aspect-ratio:16/9;margin-bottom:0}
-  .posts:not(.filtrando) .post--destaque .post__txt{grid-column:9 / -1}
-  .posts:not(.filtrando) .post--destaque .t3{font-size:1.5rem;line-height:1.2}
-  .posts:not(.filtrando) .post--destaque .uma-linha{white-space:normal}
-  .posts:not(.filtrando) .post--destaque .corpo{font-size:1rem}
-}
+/* Blog: texto mais recente em destaque (foto larga, e abaixo o título à esquerda e o resumo à direita,
+   na mesma grade das seções do site) e "carregar mais" */
+.destaque{display:block;text-decoration:none}
+.destaque__foto{aspect-ratio:4/3;overflow:hidden;background:var(--claro2)}
+.destaque__foto img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.destaque:hover .destaque__foto img{opacity:.9}
+.destaque__txt{margin-top:24px;row-gap:16px}
+.destaque__meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.destaque__meta .pill{font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro2);border-radius:2px;color:var(--preto)}
+.destaque .t2{text-wrap:balance}
+.destaque .corpo{max-width:60ch}
+.destaque__ler{display:inline-block;margin-top:16px;font-size:.875rem;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.destaque__filete{margin-top:var(--r)}
+.destaque-sec{padding-bottom:0}
+.todos-sec{padding-top:var(--r)}
+.post--destaque[hidden]{display:none}
+@media (min-width:750px){ .destaque__foto{aspect-ratio:21/9} }
+@media (max-width:749px){ .destaque__txt > *{grid-column:1 / -1 !important} }
 .mais-posts{display:flex;justify-content:center;margin-top:48px}
 .mais-posts button[hidden]{display:none}
 

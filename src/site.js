@@ -112,8 +112,10 @@
     function filtrar() {
       var termo = sem(q ? q.value.trim() : ''), n = 0, filtrando = tag || termo, vis = 0;
       grade && grade.classList.toggle('filtrando', !!filtrando);
+      var dq = document.querySelector('.destaque-sec'); if (dq) dq.hidden = !!filtrando;
       posts.forEach(function (p) {
         var ok = (!tag || p.dataset.tag === tag) && (!termo || sem(p.textContent).indexOf(termo) >= 0);
+        if (!filtrando && p.classList.contains('post--destaque')) { p.hidden = true; return; }
         if (ok) n++;
         var mostra = ok && (filtrando || vis < lim);
         if (mostra) vis++;
