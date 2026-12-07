@@ -9,7 +9,7 @@
   --linha-escura:rgb(254 252 230 / .2);
   --texto:rgb(0 0 0 / .74);          /* corpo de texto da loja (opacidade .74) */
   --texto-claro:rgb(254 252 230 / .74);
-  --texto-card:rgb(0 0 0 / .62);     /* texto de card (opacidade .62) */
+  --texto-card:rgb(0 0 0 / .72);     /* texto de card (opacidade .72: mais contraste para leitura) */
   --px:16px;                          /* margem lateral (Horizon: 16 px; 40 px a partir de 750 px) */
   --gap:16px;                         /* calha da grade (16 px; 20 px a partir de 990 px) */
   --r:48px;                           /* respiro entre seções (48 px; 64 px a partir de 990 px) */
@@ -120,7 +120,7 @@ button,input,textarea{font:inherit;color:inherit}
 .frente:hover .foto img{opacity:.88}
 .frente .txt{display:flex;flex-direction:column;gap:4px}
 .frente .t3,.cartao .t3,.post .t3{font-size:1rem;line-height:1.3}
-.frente .corpo{font-size:.75rem;line-height:1.5;color:var(--texto-card)}
+.frente .corpo{font-size:.875rem;line-height:1.5;color:var(--texto-card)}
 
 /* ---------- Imagem larga ---------- */
 .larga{aspect-ratio:16/7;overflow:hidden;background:var(--claro3)}
@@ -256,7 +256,7 @@ button,input,textarea{font:inherit;color:inherit}
 .post .foto img{width:100%;height:100%;object-fit:cover}
 .post .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .post .pill{flex:none;font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro2);border-radius:2px}
-.post .corpo{text-wrap:wrap;margin-top:10px;font-size:.75rem;line-height:1.5;color:var(--texto-card)}
+.post .corpo{text-wrap:wrap;margin-top:10px;font-size:.875rem;line-height:1.5;color:var(--texto-card)}
 .post .ler{margin-top:10px;font-size:.75rem;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;opacity:.82}
 .post[hidden]{display:none}
 .vazio{text-align:center;color:var(--texto-card);margin-top:40px}
@@ -623,3 +623,63 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 /* Texto corrido dos artigos: quebra normal. O text-wrap:pretty do Safari encurtava linhas no meio do parágrafo;
    as viúvas continuam evitadas pelo &nbsp; que o build.py coloca antes da última palavra */
 .artigo-corpo p,.artigo-corpo .notas p,.artigo-corpo figcaption{text-wrap:wrap}
+
+
+/* ---------- Revisão de UX (dez/2026) ---------- */
+/* Legibilidade: texto corrido maior no desktop; textos de cartão a 14 px */
+@media (min-width:990px){ .corpo{font-size:1rem} .cartao .corpo,.frente .corpo,.post .corpo{font-size:.875rem} }
+.cartao .corpo{font-size:.875rem;color:var(--texto-card)}
+
+/* Abertura do Início: o botão principal (aula experimental) em claro */
+.hero .botoes .btn.btn-claro{background:var(--claro);border-color:var(--claro);color:var(--preto)}
+
+/* Celular: páginas internas terminam enxutas (só a faixa de ação e o rodapé) */
+@media (max-width:749px){ .enxuto .acomp,.enxuto .continuar{display:none} }
+
+/* Aula experimental: escolhas rápidas, telefone, WhatsApp ao lado do envio */
+.escolhas{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.escolhas legend{padding:0;margin-bottom:10px;font-size:.875rem;line-height:1.4;font-weight:500}
+.escolhas__op{display:flex;flex-wrap:wrap;gap:8px}
+.formulario .escolhas__op label{display:block;font-weight:400;cursor:pointer}
+.escolhas__op input{position:absolute;opacity:0;width:1px;height:1px}
+.escolhas__op span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid #8C8B7A;font-size:.875rem;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.escolhas__op input:checked + span{background:var(--preto);border-color:var(--preto);color:var(--claro)}
+.escolhas__op input:focus-visible + span{outline:1px solid var(--preto);outline-offset:2px}
+.formulario textarea[rows]{height:auto;min-height:110px}
+.formulario .opcional{font-weight:400;color:var(--texto-card)}
+.formulario .enviar{align-items:center;flex-wrap:wrap;gap:16px 24px}
+.direto{font-size:.875rem;color:var(--texto-card)}
+.direto a{color:var(--preto);text-underline-offset:4px}
+
+/* Newsletter: interesses marcáveis (uma única lista) */
+.acomp__interesses{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.acomp__interesses label{cursor:pointer}
+.acomp__interesses input{position:absolute;opacity:0;width:1px;height:1px}
+.acomp__interesses span{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid rgb(254 252 230 / .45);font-size:.8125rem;transition:background .15s ease,color .15s ease}
+.acomp__interesses input:checked + span{background:var(--claro);color:var(--preto);border-color:var(--claro)}
+.acomp__interesses input:focus-visible + span{outline:1px solid var(--claro);outline-offset:2px}
+
+/* Contato: mapa com link para abrir no Google Maps */
+.mapa-bloco{display:flex;flex-direction:column;gap:12px;min-height:420px}
+.mapa-bloco .mapa{flex:1}
+.mapa-abrir{font-size:.875rem}
+.mapa-abrir a{text-underline-offset:4px}
+@media (max-width:749px){ .mapa-bloco{min-height:320px} }
+
+/* Blog: texto mais recente em destaque e "carregar mais" */
+@media (min-width:750px){
+  .posts:not(.filtrando) .post--destaque{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+  .posts:not(.filtrando) .post--destaque .foto{grid-column:1 / span 8;aspect-ratio:16/9;margin-bottom:0}
+  .posts:not(.filtrando) .post--destaque .post__txt{grid-column:9 / -1}
+  .posts:not(.filtrando) .post--destaque .t3{font-size:1.5rem;line-height:1.2}
+  .posts:not(.filtrando) .post--destaque .uma-linha{white-space:normal}
+  .posts:not(.filtrando) .post--destaque .corpo{font-size:1rem}
+}
+.mais-posts{display:flex;justify-content:center;margin-top:48px}
+.mais-posts button[hidden]{display:none}
+
+/* Post: chamada discreta para a aula experimental e "Leia também" */
+.artigo-chamada{margin-top:56px;padding:24px 0;border-top:1px solid var(--preto);border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:12px}
+.artigo-chamada p{font-size:1rem;line-height:1.5;color:var(--texto)}
+.artigo-chamada a{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.leia-tambem .posts{margin-top:24px}

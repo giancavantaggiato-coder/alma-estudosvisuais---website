@@ -14,7 +14,7 @@ def e(t): return html.escape(t, quote=False)
 
 def _v(f): return hashlib.md5(open(os.path.join(RAIZ, "src", f), "rb").read()).hexdigest()[:8]
 
-MENU = [("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
+MENU = [("nossas-aulas.html", "Nossas aulas"), ("sobre.html", "Sobre"), ("blog.html", "Blog"),
         ("contato.html", "Contato")]
 
 def nav(atual, solida=False):
@@ -26,7 +26,7 @@ def nav(atual, solida=False):
     <a class="marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
     <nav class="menu" aria-label="Principal">{itens}</nav>
   </div>
-  <a class="btn loja" href="faca-parte.html">Faça Parte</a>
+  <a class="btn loja" href="faca-parte.html">Aula experimental</a>
   <button class="abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </header>
 <div class="veu" data-fechar></div>
@@ -34,11 +34,11 @@ def nav(atual, solida=False):
   <div class="topo"><a href="index.html" aria-label="Alma, página inicial">{LOGO.replace('class="logo"','class="logo"')}</a>
     <button class="fechar" data-fechar aria-label="Fechar menu"><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path fill-rule="evenodd" d="M14.85 6.525 10.16 11.21l.75.75L16.87 6 10.91.04l-.75.75 4.69 4.69H0v1.05h14.85z"/></svg></button></div>
   <nav>{gav}</nav>
-  <a class="btn btn-claro loja-m" href="faca-parte.html">Faça Parte</a>
+  <a class="btn btn-claro loja-m" href="faca-parte.html">Aula experimental</a>
 </aside>'''
 
 def comecar_html(extra="", botao=True):
-    btn = '<a class="btn btn-preto" href="faca-parte.html">Faça Parte</a>' if botao else ''
+    btn = '<a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
 </section>'''
@@ -48,7 +48,7 @@ SETA_EXT = '<svg class="seta-ext" viewBox="0 0 24 24" aria-hidden="true"><path d
 
 # Acompanhe + rodapé: mesma estrutura da loja Alma Materiais Artísticos (seções alma-acompanhe e alma-rodape do tema),
 # com as informações do Centro de Estudos Visuais.
-ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
+ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe o Alma">
   <div class="acomp__grade">
     <div class="acomp__painel acomp__painel--redes">
       <p class="acomp__rot">Acompanhe</p>
@@ -62,13 +62,18 @@ ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
       <div class="acomp__topo">
         <p class="acomp__rot">Newsletter</p>
         <h2 class="acomp__titulo">Acompanhe as novidades</h2>
-        <p class="acomp__chamada">Workshops, novos textos e a agenda do atelier, por e-mail.</p>
+        <p class="acomp__chamada">Workshops, novos textos e a agenda do atelier, por e-mail. Marque o que mais interessa.</p>
       </div>
       <form class="acomp__form" data-form="novidades" novalidate>
         <div class="acomp__campos">
           <label><span class="sr">Nome</span><input class="acomp__input" name="nome" autocomplete="given-name" placeholder="Nome"></label>
           <label><span class="sr">E-mail</span><input class="acomp__input" name="email" type="email" autocomplete="email" placeholder="E-mail" required></label>
         </div>
+        <fieldset class="acomp__interesses"><legend class="sr">Interesses</legend>
+          <label><input type="checkbox" name="interesse" value="Workshops (Extensão)"><span>Workshops</span></label>
+          <label><input type="checkbox" name="interesse" value="Jovens Artistas"><span>Jovens Artistas</span></label>
+          <label><input type="checkbox" name="interesse" value="Textos do blog"><span>Textos do blog</span></label>
+        </fieldset>
         <div class="acomp__fim">
           <button class="acomp__enviar" type="submit">Inscrever</button>
           <p class="acomp__termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso{SETA_EXT}</a>.</p>
@@ -80,7 +85,7 @@ ACOMPANHE = f'''<section class="acomp wrap" aria-label="Acompanhe o Alma">
 </section>'''
 
 INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
-        ("faca-parte.html", "Faça Parte"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições")]
+        ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições")]
 def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
 RODAPE = f'''{ACOMPANHE}
@@ -114,7 +119,7 @@ RODAPE = f'''{ACOMPANHE}
   </div>
 </footer>'''
 
-def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None):
+def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None, enxuto=False):
     doc = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -132,7 +137,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={_v("style.css")}">
 </head>
-<body>
+<body{' class="enxuto"' if enxuto else ''}>
 {nav(atual or arquivo, solida)}
 <main>
 {corpo}
@@ -196,13 +201,10 @@ def frentes(qual, so_breve=False):
             lk = "#percurso" if qual == "aulas" else FRENTE_LINK[t]
             return f'''<div class="frente rev"><a class="foto" href="{lk}" aria-label="{t}"><img src="img/{img}" alt="" loading="lazy"></a>
 <div class="txt"><h3 class="t3"><a href="{lk}">{t}</a></h3><p class="corpo">{d}</p></div>
-<div class="acao"><a class="btn btn-preto" href="faca-parte.html">Tenho interesse</a></div></div>'''
+<div class="acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a></div></div>'''
         return f'''<div class="frente frente--breve rev"><div class="foto"><img src="img/{img}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>
 <div class="txt"><h3 class="t3">{t}</h3><p class="corpo">{d}</p></div>
-<div class="acao"><form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}">
-<label class="sr" for="avise-{qual}-{chave}">Seu e-mail para saber quando {t} abrir</label>
-<input class="campo" id="avise-{qual}-{chave}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
-<button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p></div></div>'''
+<div class="acao"><a class="btn btn-preto" href="#novidades" data-interesse="{"Workshops (Extensão)" if chave == "extensao" else t}">Avise-me quando abrir</a></div></div>'''
     lista = [c for c in FRENTES_TXT[qual] if not (so_breve and c[1] == "Nosso atelier")]
     if so_breve:
         return "".join(cartao(*c) for c in lista)
@@ -396,6 +398,21 @@ def continuar(excluir=("sobre",), titulo="Continue no Alma"):
   <div class="tres apos-cab">{cards}</div>
 </section>'''
 
+def card_post(x, extra=""):
+    return (f'<a class="post rev{extra}" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>'
+            f'<div class="post__txt"><div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3><span class="pill">{x["tag"]}</span></div>'
+            f'<p class="corpo">{x["resumo"]}</p></div></a>')
+
+def tempo_leitura(md):
+    txt = re.sub(r"<[^>]+>", " ", md)
+    txt = txt.split("## Referências")[0]
+    return max(1, round(len(re.findall(r"\w+", txt)) / 200))
+
+def relacionados(x, n=3):
+    mesmos = [y for y in TEXTOS if y is not x and y["tag"] == x["tag"]]
+    outros = [y for y in TEXTOS if y is not x and y["tag"] != x["tag"]]
+    return (mesmos + outros)[:n]
+
 def build():
     if os.path.exists(SAIDA): shutil.rmtree(SAIDA)
     os.makedirs(SAIDA)
@@ -410,15 +427,15 @@ def build():
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
-    <h1 class="t1">Da Ideia à Forma.<br>No seu ritmo.</h1>
-    <div class="botoes"><a class="btn" href="nossas-aulas.html">Nossas aulas</a><a class="btn" href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a></div>
+    <h1 class="t1">Da ideia à Forma.<br>No seu ritmo.</h1>
+    <div class="botoes"><a class="btn btn-claro" href="faca-parte.html">Aula experimental</a><a class="btn" href="nossas-aulas.html">Nossas aulas</a></div>
   </div>
 </section>
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
       <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier ao público, com workshops e atividades ao longo do ano.</p></div>
-    <div class="botoes rev"><a class="btn btn-claro" href="sobre.html">Saiba mais</a><a class="btn btn-linha" href="faca-parte.html">Quero começar</a></div>
+    <div class="botoes rev"><a class="btn btn-claro" href="faca-parte.html">Agendar aula experimental</a><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
 </section>
 {continuar(titulo="Conheça mais")}''', atual="index.html")
@@ -481,7 +498,7 @@ def build():
 <section class="secao wrap" id="direcao">
   {intro("Direção pedagógica", DIRECAO)}
 </section>
-{continuar()}''')
+{continuar()}''', enxuto=True)
 
     # ---------------- Nossas aulas ----------------
     FORMACAO = [("Formação Básica e Contínua", "Todo aluno começa pelo mesmo lugar. No Desenho e na Plástica se aprende a observar proporções, espaço e a luz que constrói a forma."),
@@ -517,7 +534,7 @@ def build():
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Conheça o atelier</a></div></div></div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a></div></div></div>
 </section>'''
     # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
@@ -540,7 +557,7 @@ def build():
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
 <section class="secao wrap" id="frentes">
-  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>")}
+  {intro("Em breve", "<p>Dois programas em preparação. Marque o seu interesse na newsletter e avisamos quando abrirem as inscrições.</p>")}
   <div class="breve-cartoes apos-cab">{frentes("aulas", so_breve=True)}</div>
 </section>
 <section class="secao wrap" id="faq">
@@ -564,21 +581,24 @@ def build():
 <section class="secao wrap">
   <h2 class="t3 contagem" data-total="{N}" aria-live="polite">{CONT}</h2>
   <div class="posts">''' + "".join(
-        f'''<a class="post rev" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
-<div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3><span class="pill">{x["tag"]}</span></div><p class="corpo">{x["resumo"]}</p><span class="ler">Ler texto</span></a>''' for x in TEXTOS) + f'''</div>
+        card_post(x, " post--destaque" if i == 0 else "") for i, x in enumerate(TEXTOS)) + f'''</div>
   <p class="vazio" hidden>Nenhum texto encontrado com esses termos.</p>
+  <div class="mais-posts"><button class="btn btn-preto" type="button" hidden>Carregar mais textos</button></div>
 </section>
 {continuar(excluir=("blog",))}''')
 
     # ---------------- Textos do blog (uma página por texto) ----------------
     for x in TEXTOS:
-        corpo_md = markdown(open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read())
+        bruto = open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read()
+        corpo_md = markdown(bruto)
+        minutos = tempo_leitura(bruto)
+        leia = "".join(card_post(y) for y in relacionados(x))
         nota = f'<p class="artigo-serie">{SERIE_TXT[x["serie"]]}</p>' if x.get("serie") in SERIE_TXT else ""
         pagina(x["slug"] + ".html", f'{x["titulo"]} | Blog do Alma', x["resumo"],
           f'''<article>
 <div class="wrap artigo-capa"><div class="larga{cls_capa(x)}"><img src="{src_img(x)}" alt="" fetchpriority="high"></div></div>
 <header class="wrap artigo-cab">
-  <div class="artigo-linha"><span class="pill">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div>
+  <div class="artigo-linha"><span class="pill">{x["tag"]}</span><span><time datetime="{x["data"]}">{x["data_txt"]}</time>, {minutos} min de leitura</span></div>
   <h1 class="t1">{x["titulo"]}</h1>
   <p class="artigo-sub">{x["subtitulo"]}</p>
 </header>
@@ -586,14 +606,23 @@ def build():
   <div class="artigo-corpo">
     {nota}
     {corpo_md}
+    <aside class="artigo-chamada"><p>As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental.</p><a href="faca-parte.html">Agendar aula experimental <span class="seta">→</span></a></aside>
     <p class="artigo-volta"><a class="btn btn-preto" href="blog.html">Ver todos os textos</a></p>
   </div>
 </div>
-</article>''', atual="blog.html", solida=True)
+</article>
+<section class="secao wrap leia-tambem" aria-labelledby="leia-t">
+  <h2 class="t3" id="leia-t">Leia também</h2>
+  <div class="posts apos-cab">{leia}</div>
+</section>''', atual="blog.html", solida=True, comecar=False, enxuto=True)
 
     # ---------------- Faça Parte ----------------
-    pagina("faca-parte.html", "Faça Parte | Alma", "Candidate-se para estudar no Alma: conte quem você é e o que procura.",
-      '''<section class="abertura escura wrap"><h1 class="t1">Faça Parte</h1>
+    def _escolhas(nome, titulo, opcoes, tipo="radio"):
+        return (f'<fieldset class="escolhas"><legend>{titulo}</legend><div class="escolhas__op">' +
+                "".join(f'<label><input type="{tipo}" name="{nome}" value="{o}"><span>{o}</span></label>' for o in opcoes) +
+                '</div></fieldset>')
+    pagina("faca-parte.html", "Aula experimental | Alma", "Agende uma aula experimental no Alma: conheça o atelier, o grupo e o modo de trabalho.",
+      '''<section class="abertura escura wrap"><h1 class="t1">Aula experimental</h1>
   <p>O ingresso no Alma começa por uma aula experimental, um primeiro contato com o atelier, o grupo e o modo de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
 <section class="secao wrap" id="ingresso">
   ''' + intro("Como ingressar", "", itens(INGRESSO, numerar=True)) + '''
@@ -604,16 +633,20 @@ def build():
       <div class="col">
         <label>Nome<input name="nome" autocomplete="name" required></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel-national" data-tel value="011 " placeholder="011 9.0000.0000" maxlength="15" required></label>
       </div>
       <div class="col">
-        <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></label>
-        <label>Conte um pouco sobre você<textarea name="mensagem" required placeholder="Sua experiência com Arte, o que procura, período de preferência"></textarea></label>
+        ''' + _escolhas("experiencia", "Experiência com Arte", ["Nenhuma", "Alguma", "Pratico com frequência"]) + '''
+        ''' + _escolhas("interesse", "O que quer estudar", ["Desenho", "Pintura", "Escultura", "Ainda não sei"], "checkbox") + '''
+        ''' + _escolhas("periodo", "Período de preferência", ["Manhã", "Tarde", "Sem preferência"]) + '''
+        <label><span>Quer contar mais alguma coisa? <span class="opcional">(opcional)</span></span><textarea name="mensagem" rows="3" placeholder="O que procura, dias de preferência, alguma dúvida"></textarea></label>
       </div>
     </div>
-    <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button></div>
+    <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button>
+      <p class="direto">Prefere falar direto? <a href="https://wa.me/5511993196228" target="_blank" rel="noopener">Chame no WhatsApp <span class="seta">↗︎</span></a></p></div>
     <p class="aviso" role="status"></p>
   </form>
-</section>''', comecar=False)
+</section>''', comecar=False, enxuto=True)
 
     # ---------------- Contato ----------------
     pagina("contato.html", "Contato | Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
@@ -622,19 +655,20 @@ def build():
 <section class="contatos-sec wrap">
   <div class="duas">
     <div class="lista rev">
-      <div><h2 class="t3">Endereço</h2><p class="corpo">Rua São Paulo, 864 — São Caetano do Sul, São Paulo. A entrada é pelo portão lateral. Como não há campainha, basta bater na porta de vidro.</p></div>
+      <div><h2 class="t3">Endereço</h2><p class="corpo">Rua São Paulo, 864 — São Caetano do Sul, São Paulo. Como não há campainha, basta bater na porta de vidro.</p></div>
       <div><h2 class="t3">WhatsApp</h2><p class="corpo"><a href="https://wa.me/5511993196228" target="_blank" rel="noopener">(11) 99319-6228 <span class="seta">↗︎</span></a>. Para agendar a aula experimental, tirar dúvidas sobre as aulas e pedir informações sobre materiais.</p></div>
       <div><h2 class="t3">E-mail</h2><p class="corpo"><a href="mailto:contato@almaestudosvisuais.com.br">contato@almaestudosvisuais.com.br</a> para o atelier. <a href="mailto:loja@almaestudosvisuais.com.br">loja@almaestudosvisuais.com.br</a> para pedidos e materiais.</p></div>
     </div>
-    <iframe class="mapa rev" title="Mapa: Rua São Paulo, 864, São Caetano do Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    <div class="mapa-bloco rev"><iframe class="mapa" title="Mapa: Rua São Paulo, 864, São Caetano do Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=Rua%20S%C3%A3o%20Paulo%2C%20864%2C%20S%C3%A3o%20Caetano%20do%20Sul%20-%20SP&output=embed"></iframe>
+    <p class="mapa-abrir"><a href="https://www.google.com/maps/search/?api=1&query=Rua%20S%C3%A3o%20Paulo%2C%20864%2C%20S%C3%A3o%20Caetano%20do%20Sul%20-%20SP" target="_blank" rel="noopener">Abrir no Google Maps <span class="seta">↗︎</span></a></p></div>
   </div>
   <hr class="filete">
 </section>
 <section class="secao wrap">
   ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser enviadas por e-mail ou WhatsApp.</p>",
       '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>WhatsApp <span class="seta">↗︎</span></a></div>') + '''
-</section>''')
+</section>''', enxuto=True)
 
     # Endereços antigos que mudaram: redireciona para o novo
     for velho, novo in {"a-cor-das-estatuas": "a-cor-das-esculturas"}.items():

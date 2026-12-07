@@ -38,26 +38,67 @@
       body: JSON.stringify(dados)
     }).then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
+  // Cópia por e-mail para a direção (FormSubmit: o primeiro envio pede uma confirmação no e-mail de destino)
+  var EMAIL_AVISO = 'giancarlo@almaestudosvisuais.com.br';
+  function copiarPorEmail(d) {
+    var corpo = { _subject: 'Aula experimental: ' + (d.nome || 'novo pedido'), _template: 'table', _captcha: 'false',
+      Nome: d.nome, 'E-mail': d.email, WhatsApp: d.whatsapp, Detalhes: d.mensagem, Página: d.pagina };
+    return fetch('https://formsubmit.co/ajax/' + EMAIL_AVISO, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo)
+    }).catch(function () {});
+  }
   var OK = {
     whatsapp: 'Recebemos seu número. Vamos chamar você no WhatsApp para combinar a aula experimental.',
     novidades: 'Inscrição feita. Obrigado!',
-    candidatura: 'Recebemos sua candidatura. Responderemos em breve.',
+    candidatura: 'Recebemos seu pedido. Respondemos pelo WhatsApp em até 3 dias úteis para combinar a sua aula experimental.',
     aviso: 'Combinado. Avisamos você quando as inscrições abrirem.'
   };
+  var ROTULOS = { experiencia: 'Experiência', interesse: 'Interesse', periodo: 'Período' };
   document.querySelectorAll('form[data-form]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var tipo = f.dataset.form, aviso = f.querySelector('.aviso') || f.parentNode.querySelector('.aviso');
       var d = { tipo: tipo, pagina: location.pathname };
-      new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
-      if (d.whatsapp !== undefined && d.whatsapp.replace(/\D/g, '').length < 10) return dizer(aviso, 'Confira o número com DDD.');
+      new FormData(f).forEach(function (v, k) { v = String(v).trim(); if (!v) return; d[k] = d[k] ? d[k] + ', ' + v : v; });
+      if (tipo === 'candidatura' && !d.nome) return dizer(aviso, 'Preencha o seu nome.');
       if (d.email !== undefined && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return dizer(aviso, 'Confira o e-mail.');
-      if (tipo === 'candidatura' && (!d.nome || !d.mensagem)) return dizer(aviso, 'Preencha nome e conte um pouco sobre você.');
-      if (d.interesse !== undefined) { d.mensagem = 'Interesse: ' + d.interesse + (d.mensagem ? '\n' + d.mensagem : ''); delete d.interesse; }
+      if (tipo === 'candidatura' && (d.whatsapp || '').replace(/\D/g, '').length < 11) return dizer(aviso, 'Confira o WhatsApp com DDD, no formato 011 9.0000.0000.');
+      // Escolhas e interesses vão juntos no campo de mensagem
+      var linhas = [];
+      Object.keys(ROTULOS).forEach(function (k) { if (d[k]) { linhas.push(ROTULOS[k] + ': ' + d[k]); delete d[k]; } });
+      if (linhas.length) d.mensagem = linhas.join('\n') + (d.mensagem ? '\n' + d.mensagem : '');
       var b = f.querySelector('button[type=submit]'); b.disabled = true;
-      enviar(d).then(function () { f.reset(); dizer(aviso, OK[tipo]); })
-        .catch(function () { dizer(aviso, 'Não foi possível enviar agora. Escreva para contato@almaestudosvisuais.com.br.'); })
+      enviar(d).then(function () {
+        if (tipo === 'candidatura') copiarPorEmail(d);
+        f.reset(); prepararTel(); dizer(aviso, OK[tipo]);
+      })
+        .catch(function () { dizer(aviso, 'Não foi possível enviar agora. Chame no WhatsApp (11) 99319-6228 ou escreva para contato@almaestudosvisuais.com.br.'); })
         .finally(function () { b.disabled = false; });
+    });
+  });
+
+  // WhatsApp no formato 0XX 0.0000.0000, com o DDD 011 já preenchido e ajustável
+  function formatarTel(v) {
+    var n = v.replace(/\D/g, '');
+    if (n && n[0] !== '0') n = '0' + n;
+    n = n.slice(0, 12);
+    var o = n.slice(0, 3);
+    if (n.length > 3) o += ' ' + n.slice(3, 4);
+    if (n.length > 4) o += '.' + n.slice(4, 8);
+    if (n.length > 8) o += '.' + n.slice(8, 12);
+    return o;
+  }
+  function prepararTel() { document.querySelectorAll('input[data-tel]').forEach(function (i) { if (!i.value.replace(/\D/g, '')) i.value = '011 '; }); }
+  document.querySelectorAll('input[data-tel]').forEach(function (i) {
+    i.addEventListener('input', function () { var fim = i.selectionStart === i.value.length; i.value = formatarTel(i.value); if (fim) i.setSelectionRange(i.value.length, i.value.length); });
+  });
+
+  // "Avise-me quando abrir": leva à newsletter com o interesse já marcado
+  document.querySelectorAll('[data-interesse]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var c = document.querySelector('#novidades input[name="interesse"][value="' + a.dataset.interesse + '"]');
+      if (c) c.checked = true;
+      setTimeout(function () { var em = document.querySelector('#novidades input[name="email"]'); em && em.focus({ preventScroll: true }); }, 500);
     });
   });
   function dizer(el, t) { if (el) el.textContent = t; }
@@ -67,13 +108,18 @@
   if (posts.length) {
     var tag = null;
     function sem(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+    var LIM = 10, lim = LIM, mais = document.querySelector('.mais-posts button'), grade = document.querySelector('.posts');
     function filtrar() {
-      var termo = sem(q ? q.value.trim() : ''), n = 0;
+      var termo = sem(q ? q.value.trim() : ''), n = 0, filtrando = tag || termo, vis = 0;
+      grade && grade.classList.toggle('filtrando', !!filtrando);
       posts.forEach(function (p) {
         var ok = (!tag || p.dataset.tag === tag) && (!termo || sem(p.textContent).indexOf(termo) >= 0);
-        p.hidden = !ok; if (ok) { n++; p.classList.add('on'); }
+        if (ok) n++;
+        var mostra = ok && (filtrando || vis < lim);
+        if (mostra) vis++;
+        p.hidden = !mostra; if (mostra) p.classList.add('on');
       });
-      var filtrando = tag || termo;
+      if (mais) mais.hidden = !!filtrando || n <= lim;
       cont.textContent = filtrando ? n + (n === 1 ? ' texto encontrado' : ' textos encontrados') : cont.dataset.total + (cont.dataset.total === '1' ? ' texto publicado' : ' textos publicados');
       vazio.hidden = n > 0;
     }
@@ -85,6 +131,8 @@
       });
     });
     q && q.addEventListener('input', filtrar);
+    mais && mais.addEventListener('click', function () { lim += LIM; filtrar(); });
+    filtrar();
   }
 })();
 
