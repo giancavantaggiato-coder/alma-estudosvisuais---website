@@ -638,7 +638,7 @@ def build():
       <div class="col">
         ''' + _escolhas("experiencia", "Experiência com Arte", ["Nenhuma", "Alguma", "Pratico com frequência"]) + '''
         ''' + _escolhas("interesse", "O que quer estudar", ["Desenho", "Pintura", "Escultura", "Ainda não sei"], "checkbox") + '''
-        ''' + _escolhas("periodo", "Período de preferência", ["Manhã", "Tarde", "Sem preferência"]) + '''
+        ''' + _escolhas("periodo", "Período de preferência", ["Tarde", "Noite", "Sem preferência"]) + '''
         <label><span>Quer contar mais alguma coisa? <span class="opcional">(opcional)</span></span><textarea name="mensagem" rows="3" placeholder="O que procura, dias de preferência, alguma dúvida"></textarea></label>
       </div>
     </div>
