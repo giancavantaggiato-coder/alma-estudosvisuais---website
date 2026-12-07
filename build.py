@@ -540,7 +540,8 @@ def build():
   {acordeao(ENSINO_TODOS, abrir_primeiro=False)}
 </section>
 <section class="secao wrap" id="frentes">
-  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>", '<div class="breve-cartoes">' + frentes("aulas", so_breve=True) + '</div>')}
+  {intro("Em breve", "<p>Dois programas em preparação. Deixe seu e-mail e avisamos quando abrirem as inscrições.</p>")}
+  <div class="breve-cartoes apos-cab">{frentes("aulas", so_breve=True)}</div>
 </section>
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.</p>", acordeao(FAQ_AULAS, abrir_primeiro=False))}
