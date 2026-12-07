@@ -450,7 +450,7 @@ def build():
         VIDEO_MANIFESTO = ""
     # Manifesto em versos: cada linha de sentido é um bloco; os trechos entre " | " não se dividem
     def _verso(v):
-        return "".join('<span class="verso">' + " ".join(f'<span class="trecho">{t.strip()}</span>' for t in linha.split(" | ")) + "</span>"
+        return "".join('<span class="verso">' + " ".join(f'<span class="vtrecho">{t.strip()}</span>' for t in linha.split(" | ")) + "</span>"
                        for linha in v.split(" / "))
     estrofes = "".join('<p class="versos">' + "".join(_verso(x) for x in v) + "</p>" for v in
       [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver | ainda está por ser criada.", "E nossa natureza é criadora."]])

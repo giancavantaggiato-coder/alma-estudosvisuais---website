@@ -609,7 +609,7 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
    então o verso longo só quebra nos pontos marcados no build.py, no celular e no desktop */
 .versos{text-wrap:wrap}
 .versos .verso{display:block;max-width:90%;text-wrap:balance}  /* nenhum verso encosta na borda da coluna */
-.versos .trecho{white-space:nowrap}
+.versos .vtrecho{white-space:nowrap}
 /* Manifesto centralizado no celular, como as aberturas */
 @media (max-width:749px){
   .manifesto .duas h2,.manifesto .direita{text-align:center}
