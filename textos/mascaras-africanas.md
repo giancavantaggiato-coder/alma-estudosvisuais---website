@@ -8,7 +8,7 @@ Entre os iorubás, povo que vive no território da atual Nigéria e do Benim, a 
 
 Para os iorubás, os ancestrais continuam presentes e poderosos, e é preciso manter a comunicação com eles para que sigam participando da vida de todos.<sup class="nota-ref"><a href="#nota-3" id="ref-3">3</a></sup> O egungun não esconde ninguém. Ele torna visível o que não se vê, e Summers o considera, por isso, um exemplo perfeito do que uma máscara faz.<sup class="nota-ref"><a href="#nota-2">2</a></sup>
 
-## Esconder ou fazer presente
+## Disfarce e presença
 
 No Ocidente, observa Summers, a máscara é pensada antes de tudo como disfarce, uma forma de esconder quem se é ou de parecer o que não se é. A própria língua guarda essa ideia. A palavra pessoa vem de *persona*, a máscara do teatro latino, e hipócrita vem de *hypokrites*, o nome grego do ator. Nessa tradição, a máscara traz sempre a pergunta sobre a diferença entre o que parece e o que é.<sup class="nota-ref"><a href="#nota-4" id="ref-4">4</a></sup>
 
