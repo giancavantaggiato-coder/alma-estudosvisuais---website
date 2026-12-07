@@ -48,6 +48,8 @@ No corpo, as peças funcionavam em conjunto. As fotografias do século XIX mostr
 
 A penca de balangandãs é a peça mais singular do conjunto. É um molho de vinte a cinquenta pequenos objetos de prata, presos por argolas e correntes a uma peça maior em forma de meia-lua, e era usada na cintura. Ao andar, os objetos se chocavam e soavam como um chocalho.<sup class="nota-ref"><a href="#nota-19" id="ref-19">19</a></sup>
 
+<figure class="figura"><img src="img/pencas-costa-pinto.jpg" alt="Vitrine com cerca de trinta pencas de balangandãs de prata penduradas sobre fundo marrom, com correntes, figas, romãs e cachos de uva, em torno de um desenho de figura feminina com a penca à cintura" loading="lazy"><figcaption>Pencas de balangandãs em exposição. Prata. Museu Carlos e Margarida Costa Pinto, Salvador. Foto: Museu Carlos e Margarida Costa Pinto.</figcaption></figure>
+
 Os pesquisadores chamam a peça de cima de nave, ou galera, nomes que lembram um barco, como a sua parte inferior em semicírculo, e os objetos pendurados de berloques. A nave se abria com um parafuso ou com uma pequena fechadura e chave, e a dona podia acrescentar ou retirar objetos.<sup class="nota-ref"><a href="#nota-20" id="ref-20">20</a></sup> A penca, portanto, mudava ao longo da vida de quem a usava.
 
 Cada objeto tinha um sentido. A figa, o mais comum, protegia o corpo. A romã e o cacho de uva falavam de fertilidade e abundância, o peixe, de fertilidade, do batismo cristão e de Oxum e Iemanjá, e o tamborim era ligado a Ogum. Havia pequenos cilindros onde se guardavam ervas de proteção, como arruda e guiné, e, em alguns casos, trechos do Alcorão, e moedas, sinais de riqueza.<sup class="nota-ref"><a href="#nota-21" id="ref-21">21</a></sup> Esses sentidos foram reunidos por diferentes autores e nem sempre têm a mesma base, e Mourão adverte contra associações sem apoio nas tradições, como a da uva com Oxum.<sup class="nota-ref"><a href="#nota-22" id="ref-22">22</a></sup>
@@ -71,8 +73,6 @@ Há também fontes africanas e afro-brasileiras. No candomblé, os ferros dos or
 ### Quem fazia
 
 Os ourives que fizeram essas joias são, em sua maioria, anônimos.<sup class="nota-ref"><a href="#nota-32" id="ref-32">32</a></sup> Uma determinação de 1621 proibia negros, mulatos e indígenas de exercer o ofício de ourives, o que não os impediu de trabalhar nele.<sup class="nota-ref"><a href="#nota-33" id="ref-33">33</a></sup> Segundo Amanda Teixeira, apoiada no historiador Eduardo França Paiva, havia mestres com aprendizes escravizados ou libertos, ex-escravizados que se tornaram ourives, e muitos deles eram iniciados nos cultos afro-brasileiros.<sup class="nota-ref"><a href="#nota-34" id="ref-34">34</a></sup> O Museu da Língua Portuguesa, ao descrever um conjunto de seu acervo, atribui as peças, muito provavelmente, a ourives negros da Bahia dos séculos XVIII e XIX.<sup class="nota-ref"><a href="#nota-35" id="ref-35">35</a></sup>
-
-<figure class="figura"><img src="https://lh3.googleusercontent.com/ci/AL18g_QPUAdZemANg2ur2i7dCjYaXK4YGF1ILyGXj-fGDl08kXvtG_UVVC4iQRF4uDCbScl-JatKcw=w1600" alt="Par de brincos de metal dourado com pedras de vidro azul-esverdeado, sobre fundo preto" loading="lazy"><figcaption>Par de brincos, “joia de crioula”, Bahia. Metal dourado e vidro. Museu Afro Brasil Emanoel Araujo, São Paulo. Reprodução via Google Arts &amp; Culture.</figcaption></figure>
 
 ### Do corpo ao emblema
 
