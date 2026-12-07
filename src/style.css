@@ -589,7 +589,7 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* Em breve (Nossas aulas): os dois cartões lado a lado na largura toda, em formato horizontal (como os painéis do Acompanhe) */
 .breve-cartoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);width:100%}
-.breve-cartoes .frente .foto{aspect-ratio:5/2}  /* faixa fina: programas que ainda não abriram */
+.breve-cartoes .frente .foto{aspect-ratio:2.4495}  /* retângulo dinâmico raiz de 6 (no celular, raiz de 4 = 2:1) */
 .breve-cartoes .frente .foto img{object-position:50% 20%}
 @media (max-width:749px){ .breve-cartoes .frente .foto{aspect-ratio:2/1} }
 .breve-cartoes .frente .txt{max-width:36em}
