@@ -507,7 +507,10 @@ def build():
         cls = "itens itens--num" if numerar else "itens"
         return f'<ol class="{cls}" role="list">' + "".join(
             f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
-    ENSINO_TODOS = [("Percepção Visual", ENSINO[0][1]), ENSINO[1], ("Processo Formativo", FORMACAO[1][1]), ENSINO[3]]
+    ENSINO_TODOS = [("Percepção Visual", "O olhar organiza antes de nomear. Diante de qualquer coisa, ele agrupa, separa, compara direções e pesos. Entendemos essa atividade como uma forma de inteligência, e todo estudo no atelier começa por ela."),
+              ("Formação do Pensamento", "Quem aprende a ver aprende a relacionar a parte com o todo e a reconhecer o que está em tensão e o que está em equilíbrio. Esse modo de pensar se forma no Desenho e permanece com a pessoa fora do atelier."),
+              ("Processo Formativo", "Cada material tem resistências e possibilidades próprias, e o aluno passa por muitos deles. Depois da base, escolhe um para aprofundar e desenvolve seu trabalho a partir dele."),
+              ("Composição", "Compor é organizar a Configuração da obra, relacionando cada parte com o todo. Cada elemento tem peso e direção e age sobre os demais. Quando essas forças se equilibram, a obra alcança unidade sem perder complexidade.")]
     FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier é um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
     PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Extensão", "Atividades abertas e sazonais, para além do espaço do atelier.")]
     def _aviso(k, t):
