@@ -26,7 +26,7 @@ def nav(atual, solida=False):
     <a class="marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
     <nav class="menu" aria-label="Principal">{itens}</nav>
   </div>
-  <a class="btn loja" href="faca-parte.html">Aula experimental</a>
+  <a class="btn loja" href="faca-parte.html">Agendar aula</a>
   <button class="abrir" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </header>
 <div class="veu" data-fechar></div>
@@ -34,11 +34,11 @@ def nav(atual, solida=False):
   <div class="topo"><a href="index.html" aria-label="Alma, página inicial">{LOGO.replace('class="logo"','class="logo"')}</a>
     <button class="fechar" data-fechar aria-label="Fechar menu"><svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path fill-rule="evenodd" d="M14.85 6.525 10.16 11.21l.75.75L16.87 6 10.91.04l-.75.75 4.69 4.69H0v1.05h14.85z"/></svg></button></div>
   <nav>{gav}</nav>
-  <a class="btn btn-claro loja-m" href="faca-parte.html">Aula experimental</a>
+  <a class="btn btn-claro loja-m" href="faca-parte.html">Agendar aula</a>
 </aside>'''
 
 def comecar_html(extra="", botao=True):
-    btn = '<a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a>' if botao else ''
+    btn = '<a class="btn btn-preto" href="faca-parte.html">Agendar aula</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
 </section>'''
@@ -201,7 +201,7 @@ def frentes(qual, so_breve=False):
             lk = "#percurso" if qual == "aulas" else FRENTE_LINK[t]
             return f'''<div class="frente rev"><a class="foto" href="{lk}" aria-label="{t}"><img src="img/{img}" alt="" loading="lazy"></a>
 <div class="txt"><h3 class="t3"><a href="{lk}">{t}</a></h3><p class="corpo">{d}</p></div>
-<div class="acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a></div></div>'''
+<div class="acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div>'''
         return f'''<div class="frente frente--breve rev"><div class="foto"><img src="img/{img}" alt="" loading="lazy"><span class="selo-foto">Em breve</span></div>
 <div class="txt"><h3 class="t3">{t}</h3><p class="corpo">{d}</p></div>
 <div class="acao"><a class="btn btn-preto" href="#novidades" data-interesse="{"Workshops (Extensão)" if chave == "extensao" else t}">Avise-me quando abrir</a></div></div>'''
@@ -428,14 +428,14 @@ def build():
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
     <h1 class="t1">Da ideia à Forma.<br>No seu ritmo.</h1>
-    <div class="botoes"><a class="btn btn-claro" href="faca-parte.html">Aula experimental</a><a class="btn" href="nossas-aulas.html">Nossas aulas</a></div>
+    <div class="botoes"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn" href="nossas-aulas.html">Nossas aulas</a></div>
   </div>
 </section>
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
       <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. A Extensão abre o atelier ao público, com workshops e atividades ao longo do ano.</p></div>
-    <div class="botoes rev"><a class="btn btn-claro" href="faca-parte.html">Agendar aula experimental</a><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
+    <div class="botoes rev"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
 </section>
 {continuar(titulo="Conheça mais")}''', atual="index.html")
@@ -534,7 +534,7 @@ def build():
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula experimental</a></div></div></div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div></div>
 </section>'''
     # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
