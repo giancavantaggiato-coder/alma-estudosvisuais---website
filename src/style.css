@@ -601,13 +601,17 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .intro__tit{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .etiqueta{display:inline-block;font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro);color:var(--preto);border-radius:2px}
 .etiqueta{background:var(--preto);color:var(--claro)}
-/* Manifesto em versos */
+/* Manifesto em versos: cada linha de sentido é um bloco equilibrado; os trechos não se dividem,
+   então o verso longo só quebra nos pontos marcados no build.py, no celular e no desktop */
 .versos{text-wrap:wrap}
+.versos .verso{display:block;max-width:90%;text-wrap:balance}  /* nenhum verso encosta na borda da coluna */
+.versos .trecho{white-space:nowrap}
 /* Manifesto centralizado no celular, como as aberturas */
 @media (max-width:749px){
   .manifesto .duas h2,.manifesto .direita{text-align:center}
   .manifesto .direita{align-items:center}
   .manifesto-texto{margin-left:auto;margin-right:auto}
+  .versos .verso{margin-left:auto;margin-right:auto}
   .manifesto-abrir{margin-left:auto;margin-right:auto;display:flex}
 }
 

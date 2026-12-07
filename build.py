@@ -427,43 +427,33 @@ def build():
     # Manifesto: texto do Giancarlo (versão de 16/nov/2026). Quando o vídeo da Cactos existir, salve como img/manifesto.mp4
     # (capa opcional img/manifesto-capa.jpg) que ele entra acima do texto.
     MANIFESTO = [
-      ["Criamos e recriamos mundos, visões, valores.", "Superamos realidades e, a partir delas, fundamos outras.", "Cada criação se ergue sobre a anterior.", "E assim o mundo se configurou."],
-      ["Vivemos tempos de aceleração.", "A cada época entregamos às máquinas uma parte de nós.", "Primeiro, a força do corpo. Depois, o cálculo, a memória.", "Agora, o próprio pensamento.", "Produzimos mais, com menos.", "E tudo o que se constrói é passageiro."],
-      ["Mas olhamos ao redor, e pouco dessas grandes mudanças nos é devolvido.", "Num mundo utilitário, medido pelo rendimento e pela velocidade,", "a Arte parece não servir a fim algum.", "Como o amor. Como uma boa conversa.", "Mas aquilo que é um fim em si mesmo dá sentido a todo o resto."],
-      ["E quando olhamos para trás com saudosismo, os grandes nomes do passado parecem distantes de quem somos, como se criar fosse um dom extinto."],
-      ["E, no entanto, nunca o passado esteve tão presente.", "Nunca pudemos aprender tanto com ele."],
-      ["Ainda assim, perdemos a confiança na própria percepção.", "Justamente aquilo que nos torna tão humanos."],
-      ["Mas a força que configurou o mundo segue em nós. À espera de movimento.", "Pede que voltemos a confiar no que percebemos,", "nos sentidos ao nosso alcance."],
-      ["Criar se aprende.", "Com fundamento, com prática, com convívio."],
-      ["O Alma é um atelier dedicado ao pensamento visual.", "Um espaço que desperta algo que já é nosso."],
-      ["Recusamos a aceleração desenfreada, a repetição do mesmo, a padronização das coisas e do pensamento.", "Recusamos, com a mesma firmeza, a expressão gratuita, esvaziada de sentido."],
-      ["Criamos para atravessar as barreiras do tempo."],
-      ["E para isso buscamos pares.", "Pessoas de trajetórias e repertórios diferentes. Lado a lado.", "Em diálogo, por um propósito comum."],
-      ["O espírito do nosso tempo se constrói em comunhão.", "Por isso fazemos do atelier o lugar onde essa força ganha movimento."],
+      # Quebras pensadas: " / " quebra sempre (em todo tamanho de tela); " | " marca onde o verso pode quebrar se faltar espaço.
+      # Fora dessas marcas o trecho nunca se divide, e cada verso equilibra as linhas entre as quebras permitidas.
+      ["Criamos e recriamos mundos, | visões, valores.", "Superamos realidades | e fundamos outras no lugar.", "Cada criação se ergue | sobre a anterior.", "E assim o mundo | se configurou."],
+      ["Vivemos tempos | de aceleração.", "A cada época | entregamos às máquinas | uma parte de nós.", "Primeiro, a força do corpo. / Depois, o cálculo, a memória.", "Agora, | o próprio pensamento.", "Produzimos mais, com menos.", "E tudo o que se constrói | é passageiro."],
+      ["Mas olhamos ao redor, / e pouco dessas | grandes mudanças | nos é devolvido.", "Num mundo utilitário, / medido pelo rendimento | e pela velocidade,", "a Arte parece não servir | a fim algum.", "Como o amor. | Como uma boa conversa.", "Mas tudo aquilo | que é um fim em si mesmo / dá sentido a todo o resto."],
+      ["E quando olhamos para trás | com saudosismo, / os grandes nomes do passado / parecem distantes | de quem somos, / como se criar | fosse um dom extinto."],
+      ["E, no entanto, / nunca o passado | esteve tão presente.", "Nunca pudemos aprender | tanto com ele."],
+      ["Ainda assim, | perdemos a confiança | na própria percepção.", "Justamente aquilo | que nos torna tão humanos."],
+      ["Mas a força | que configurou o mundo | segue em nós. / À espera de movimento.", "Pede que voltemos | a confiar no que percebemos,", "nos sentidos | ao nosso alcance."],
+      ["Criar se aprende.", "Com fundamento, | com prática, com convívio."],
+      ["O Alma é um atelier dedicado | ao pensamento visual.", "Um espaço que desperta | algo que já é nosso."],
+      ["Recusamos | a aceleração desenfreada, | a repetição do mesmo, / a padronização das coisas | e do pensamento.", "Recusamos, | com a mesma firmeza, / a expressão gratuita, | esvaziada de sentido."],
+      ["Criamos para atravessar | as barreiras do tempo."],
+      ["E para isso | buscamos pares.", "Pessoas de trajetórias | e repertórios diferentes. / Lado a lado.", "Em diálogo, | por um propósito comum."],
+      ["O espírito do nosso tempo | se constrói em comunhão.", "Por isso fazemos | do atelier o lugar / onde essa força | ganha movimento."],
     ]
     if os.path.exists(os.path.join(RAIZ, "img", "manifesto.mp4")):
         capa = ' poster="img/manifesto-capa.jpg"' if os.path.exists(os.path.join(RAIZ, "img", "manifesto-capa.jpg")) else ""
         VIDEO_MANIFESTO = f'<div class="larga video manifesto-video rev"><video src="img/manifesto.mp4"{capa} controls playsinline preload="metadata"></video></div>'
     else:
         VIDEO_MANIFESTO = ""
-    # Manifesto em versos: cada verso numa linha, e a última palavra de cada verso presa à anterior (sem viúvas)
+    # Manifesto em versos: cada linha de sentido é um bloco; os trechos entre " | " não se dividem
     def _verso(v):
-        # o verso só quebra depois de vírgula; trechos curtos ficam inteiros, e a última palavra nunca fica sozinha
-        partes = re.split(r"(?<=,) ", v)
-        out = []
-        for t in partes:
-            if len(t) <= 30:
-                t = t.replace(" ", "&nbsp;")
-            else:
-                w = t.split(" ")
-                k = len(w) - 1
-                while k > 1 and len(" ".join(w[k:])) < 16:
-                    k -= 1
-                t = " ".join(w[:k]) + " " + "&nbsp;".join(w[k:])
-            out.append(t)
-        return " ".join(out)
-    estrofes = "".join('<p class="versos">' + "<br>".join(_verso(x) for x in v) + "</p>" for v in
-      [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver ainda está por ser criada.", "E nossa natureza é criadora."]])
+        return "".join('<span class="verso">' + " ".join(f'<span class="trecho">{t.strip()}</span>' for t in linha.split(" | ")) + "</span>"
+                       for linha in v.split(" / "))
+    estrofes = "".join('<p class="versos">' + "".join(_verso(x) for x in v) + "</p>" for v in
+      [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver | ainda está por ser criada.", "E nossa natureza é criadora."]])
     HISTORIA = ("<p>O Alma começou como o atelier de Giancarlo Avantaggiato, em São Caetano do Sul, onde ele desenvolvia o próprio trabalho de pintura e escultura. Pouco depois, uma colega passou a dividir o espaço para conduzir uma prática de desenho, e as primeiras aulas surgiram desse convívio. As turmas cresceram, e o atelier foi ganhando a forma de uma escola sem deixar de ser um lugar de produção.</p>"
       "<p>Nosso modo de ensinar se apoia no que o ensino de Arte construiu ao longo de sua história e o traz para o presente. A formação começa pelo desenvolvimento da percepção e acompanha o processo de cada aluno na construção de sua expressão, com cada material e suporte. Todos passam pela mesma base de Desenho e Plástica e, depois, seguem caminhos próprios, lado a lado com pessoas em diferentes momentos de seu percurso.</p>"
       "<p>Com o tempo, o atelier passou a ser também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia.</p>")
@@ -530,7 +520,7 @@ def build():
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
-        ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420, com uma aula por semana")]) + '</dl></section>'
+        ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420/uma aula por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Extensão: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os meios e os temas que quer aprofundar.</p></section>
