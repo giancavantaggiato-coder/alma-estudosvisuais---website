@@ -253,7 +253,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "desenhar-e-dom", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Studies_of_a_Seated_Female%2C_Child%27s_Head%2C_and_Three_Studies_of_a_Baby_-_1978.37_-_Cleveland_Museum_of_Art.tif?width=1280", "tag": "Mitos da Arte",
+  {"slug": "desenhar-e-dom", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Studies_of_a_Seated_Female%2C_Child%27s_Head%2C_and_Three_Studies_of_a_Baby_-_1978.37_-_Cleveland_Museum_of_Art.tif?width=1280", "capa": "capa-rafael", "tag": "Mitos da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Desenhar é dom ou se aprende?", "subtitulo": "O que os mestres, os tratados e as pesquisas dizem sobre talento e aprendizado",
    "resumo": "Da oficina de Cennini às cópias de Leonardo e Michelangelo e às pesquisas recentes sobre o aprendizado do desenho, por que a ideia de que quem não nasceu sabendo não aprende a desenhar não se sustenta."},
