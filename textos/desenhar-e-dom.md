@@ -46,7 +46,7 @@ Pareyson lembra que nem a originalidade escapa desse aprendizado. Ela nunca é u
 <p class="fonte">Luigi Pareyson, <em>Os problemas da estética</em><sup class="nota-ref"><a href="#nota-10">10</a></sup></p>
 </div>
 
-Van Gogh começou a se dedicar à Arte aos 27 anos, copiando as pranchas de um curso de desenho, e ainda fazia esses exercícios um mês antes de morrer, como contamos no texto [Van Gogh era louco?](van-gogh-era-louco.html).<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup> Cennini passou doze anos na oficina de um mesmo mestre, Leonardo e Michelangelo copiaram outros mestres antes de se tornarem referência, e os alunos de Nicolaides aprenderam a desenhar desenhando todos os dias. Algumas pessoas avançam mais depressa que outras. Mas o desenho não está reservado a quem nasceu com ele. É um modo de ver que se constrói com exercício, orientação e tempo.
+Van Gogh começou a se dedicar à Arte aos 27 anos, copiando as pranchas de um curso de desenho, e ainda fazia esses exercícios um mês antes de morrer, como contamos no texto <a href="van-gogh-era-louco.html">Van Gogh era louco?</a>.<sup class="nota-ref"><a href="#nota-11" id="ref-11">11</a></sup> Cennini passou doze anos na oficina de um mesmo mestre, Leonardo e Michelangelo copiaram outros mestres antes de se tornarem referência, e os alunos de Nicolaides aprenderam a desenhar desenhando todos os dias. Algumas pessoas se desenvolvem mais depressa que outras. Mas o desenho não está reservado a quem nasceu com ele. É um modo de ver que se constrói com exercício, orientação e tempo.
 
 
 ## Referências
