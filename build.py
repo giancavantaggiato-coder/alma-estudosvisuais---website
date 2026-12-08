@@ -454,6 +454,16 @@ def cls_capa(x): return (" " + x["capa"]) if x.get("capa") else ""
 
 def tit_completo(x): return x["titulo"] + (": " + x["subtitulo"] if x.get("subtitulo") else "")
 
+def tempo_leitura(md):
+    txt = re.sub(r"<[^>]+>", " ", separar_apendice(md)[0])
+    return max(1, round(len(re.findall(r"\w+", txt)) / 200))
+
+_MIN = {}
+def minutos(x):
+    if x["slug"] not in _MIN:
+        _MIN[x["slug"]] = tempo_leitura(open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read())
+    return _MIN[x["slug"]]
+
 def cartao_nota(x):
     return f'''<a class="cartao rev" href="{x["slug"]}.html"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
 <div class="meta"><span class="cat">{x["tag"]}</span><span>{minutos(x)} min de leitura</span></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
@@ -485,12 +495,6 @@ def continuar(excluir=("sobre",), titulo="Continue no Alma"):
   <div class="tres apos-cab">{cards}</div>
 </section>'''
 
-_MIN = {}
-def minutos(x):
-    if x["slug"] not in _MIN:
-        _MIN[x["slug"]] = tempo_leitura(open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read())
-    return _MIN[x["slug"]]
-
 def card_post(x, extra="", data=False):
     # Cartão de texto: tema, data e tempo de leitura numa linha só; título; resumo em até três linhas
     quando = f'<time datetime="{x["data"]}">{x["data_txt"]}</time>' if data else ""
@@ -503,10 +507,6 @@ def card_post(x, extra="", data=False):
 def card_lido(x):
     return (f'<li><a class="lido" href="{x["slug"]}.html"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>'
             f'<div class="lido__txt"><span class="cat">{x["tag"]}</span><h3 class="t3">{x["titulo"]}</h3></div></a></li>')
-
-def tempo_leitura(md):
-    txt = re.sub(r"<[^>]+>", " ", separar_apendice(md)[0])
-    return max(1, round(len(re.findall(r"\w+", txt)) / 200))
 
 def relacionados(x, n=3):
     mesmos = [y for y in TEXTOS if y is not x and y["tag"] == x["tag"]]
