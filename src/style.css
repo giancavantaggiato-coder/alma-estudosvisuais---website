@@ -724,8 +724,7 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .chamada-form__aviso{grid-column:1 / -1;font-size:.8125rem;line-height:1.4;color:var(--preto);margin:0}
 .chamada-form__aviso:empty{display:none}
 .chamada-form__termos{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
-.chamada-form__termos a,.artigo-chamada__aula a{color:inherit;text-underline-offset:3px}
-.artigo-chamada__aula{margin-top:12px;padding-top:16px;border-top:1px solid rgb(0 0 0 / .14);width:100%;font-size:.875rem;line-height:1.5;color:var(--texto-card)}
+.chamada-form__termos a{color:inherit;text-underline-offset:3px}
 @media (max-width:479px){ .chamada-form{grid-template-columns:1fr} }
 
 /* Apêndice: filete preto de abertura; cada seção com título pequeno à esquerda e conteúdo à direita no desktop */

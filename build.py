@@ -716,8 +716,8 @@ def build():
     {corpo_md}
     <aside class="artigo-chamada" id="newsletter-texto" aria-labelledby="news-t">
       <p class="artigo-chamada__rot">Newsletter</p>
-      <h2 class="artigo-chamada__tit" id="news-t">Receba os próximos textos</h2>
-      <p class="artigo-chamada__txt">Cada texto do blog parte de uma questão trabalhada no atelier. Inscreva-se para receber os novos por e-mail assim que forem publicados, junto com os workshops e os estudos que o Alma preparar para quem acompanha de longe.*</p>
+      <h2 class="artigo-chamada__tit" id="news-t">Receba o próximo texto</h2>
+      <p class="artigo-chamada__txt">Percepção, técnica e História da Arte, a partir do que estudamos no atelier. Cada texto novo chega ao seu e-mail no dia em que é publicado, junto com os avisos de workshops.*</p>
       <form class="chamada-form" data-form="novidades" novalidate>
         <input type="hidden" name="interesse" value="Blog">
         <label class="sr" for="news-email">E-mail</label>
@@ -726,7 +726,6 @@ def build():
         <p class="aviso chamada-form__aviso" role="status"></p>
       </form>
       <p class="chamada-form__termos">Ao se inscrever você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
-      <p class="artigo-chamada__aula">Está em São Paulo ou no ABC? <a href="faca-parte.html">Agende uma aula experimental</a> e conheça o atelier.*</p>
     </aside>
     {apendice}
     <p class="artigo-volta"><a class="btn btn-preto" href="blog.html">Ver todos os textos</a></p>
