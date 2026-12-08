@@ -4,8 +4,8 @@ window.ALMA_CONFIG = {
   whatsapp: "5511993196228", // número do atelier com DDI, só dígitos (ex.: 5511900000000). Vazio = botão some.
 
   // Medição (deixe vazio para desligar). GA4: ID "G-XXXXXXX". Meta: ID numérico do Pixel.
-  ga4: "",
-  metaPixel: "",
+  ga4: "G-C681PHSC1V",
+  metaPixel: "822189535694863",
 
   url: "https://iyfrfckynkcqkiorxhny.supabase.co",
   key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5ZnJmY2t5bmtjcWtpb3J4aG55Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0MjY1NjAsImV4cCI6MjEwODAwMjU2MH0.TVLmjOempcZDq46BG82PeadNGP3w8QhFmup6wrNy_uw"
