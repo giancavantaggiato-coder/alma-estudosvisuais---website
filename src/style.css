@@ -687,8 +687,53 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .mais-posts{display:flex;justify-content:center;margin-top:48px}
 .mais-posts button[hidden]{display:none}
 
-/* Post: chamada discreta para a aula experimental e "Leia também" */
-.artigo-chamada{margin-top:56px;padding:24px 0;border-top:1px solid var(--preto);border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:12px}
-.artigo-chamada p{font-size:1rem;line-height:1.5;color:var(--texto)}
-.artigo-chamada a{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* ---------- Post: chamada para a aula e apêndice (padrão único do blog) ---------- */
+/* Chamada: painel claro dentro da coluna do texto, com o mesmo botão do restante do site */
+.artigo-chamada{margin-top:56px;padding:28px;background:var(--claro2);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.artigo-chamada__rot{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.artigo-chamada__txt{font-size:1.0625rem;line-height:1.5;color:var(--preto);max-width:46ch;text-wrap:pretty}
+.artigo-chamada .btn{margin-top:8px}
+
+/* Apêndice: filete preto de abertura; cada seção com título pequeno à esquerda e conteúdo à direita no desktop */
+.apendice{margin-top:64px;border-top:1px solid var(--preto)}
+.apx-secao{padding:28px 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:1fr;gap:16px}
+.apx-titulo{font-size:1rem;line-height:1.3;font-weight:500;letter-spacing:-.005em}
+.apx-secao,.apx-secao p,.apx-secao li,.apx-secao dd{font-size:1rem;line-height:1.6;color:var(--texto)}
+@media (min-width:750px){ .apx-secao{grid-template-columns:9.5rem 1fr;gap:24px} .apx-titulo{padding-top:2px} }
+/* Sobre o autor: prosa */
+.apx-texto p + p{margin-top:.7em}
+/* Glossário: termo em destaque sobre a definição, em blocos separados por respiro */
+.apx-glossario{margin:0;display:flex;flex-direction:column;gap:14px}
+.apx-glossario dt{font-weight:500;color:var(--preto)}
+.apx-glossario dd{margin:2px 0 0}
+/* Referências: número em coluna própria (volta ao ponto do texto) */
+.apx-refs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:r}
+.apx-refs li{display:grid;grid-template-columns:2rem 1fr;gap:0}
+.apx-refs__n{color:var(--texto-card);text-decoration:none;font-variant-numeric:tabular-nums}
+.apx-refs__n:hover{color:var(--preto)}
+.apx-refs--sem-num li{grid-template-columns:1fr}
+.apx-refs li:target{background:rgb(0 0 0 / .05)}
+/* Para ler mais: lista sem marcadores, com filete curto à esquerda */
+.apx-leituras{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.apx-leituras li{padding-left:16px;border-left:1px solid var(--claro3)}
+
+/* Termos do glossário no texto: sublinhado pontilhado; definição ao passar o mouse, focar ou tocar */
+.termo{position:relative;cursor:help;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgb(0 0 0 / .5);outline:none}
+.termo:focus-visible{outline:1px solid var(--preto);outline-offset:2px}
+.termo__def{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);z-index:20;width:min(320px,80vw);padding:14px 16px;background:var(--preto);color:var(--claro);font-size:.875rem;line-height:1.5;font-style:normal;text-align:left;cursor:auto;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility .15s ease}
+.termo__def strong{font-weight:500;color:var(--claro)}
+@media (hover:hover){ .termo:hover .termo__def{opacity:1;visibility:visible} }
+.termo:focus .termo__def,.termo.aberto .termo__def{opacity:1;visibility:visible}
+.termo.esq .termo__def{left:0;transform:none}
+.termo.dir .termo__def{left:auto;right:0;transform:none}
+@media (max-width:749px){
+  .termo__def{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;transform:none;padding:18px 20px;font-size:.9375rem}
+  .termo.esq .termo__def,.termo.dir .termo__def{left:16px;right:16px}
+}
 .leia-tambem .posts{margin-top:24px}
+/* Apêndice dentro do corpo do artigo: anula os estilos de título e lista do texto corrido */
+.artigo-corpo .apx-titulo{font-size:1rem;line-height:1.3;letter-spacing:-.005em;margin:0;padding:0;border:0}
+.artigo-corpo .apx-secao ul,.artigo-corpo .apx-secao ol{padding-left:0}
+.artigo-corpo .apx-secao li + li{margin-top:0}
+.artigo-corpo .apendice p + p{margin-top:.7em}
+.artigo-corpo .artigo-chamada p + p{margin-top:0}

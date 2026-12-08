@@ -169,3 +169,29 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
     if (abrir) l.querySelectorAll('.rev').forEach(function(e){ e.classList.add('on'); });
   });
 })();
+
+// Blog: termos do glossário — toque abre e fecha; no desktop o balão não sai da tela
+(function(){
+  var termos = document.querySelectorAll('.termo');
+  if (!termos.length) return;
+  function fechar(exceto){ termos.forEach(function(t){ if (t !== exceto) t.classList.remove('aberto'); }); }
+  function ajustar(t){
+    t.classList.remove('esq','dir');
+    if (window.innerWidth < 750) return;
+    var r = t.getBoundingClientRect(), meio = r.left + r.width / 2;
+    if (meio < 180) t.classList.add('esq'); else if (window.innerWidth - meio < 180) t.classList.add('dir');
+  }
+  termos.forEach(function(t){
+    t.addEventListener('mouseenter', function(){ ajustar(t); });
+    t.addEventListener('focus', function(){ ajustar(t); });
+    t.addEventListener('click', function(e){
+      if (e.target.closest('.termo__def')) return;
+      e.preventDefault(); ajustar(t);
+      var abrir = !t.classList.contains('aberto'); fechar(t); t.classList.toggle('aberto', abrir);
+      if (!abrir) t.blur();
+    });
+    t.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.termo')) { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
+})();

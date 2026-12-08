@@ -378,6 +378,69 @@ def markdown(txt):
     fecha()
     return '\n'.join(out)
 
+# ---------------- Apêndice dos posts: padrão único para todo o blog ----------------
+# Ordem fixa: Sobre o autor, Glossário, Referências, Para ler mais. Os títulos antigos dos textos são normalizados.
+APX_NOMES = {"Sobre o autor e o livro": "Sobre o autor", "Sobre o autor": "Sobre o autor", "Glossário": "Glossário",
+             "Referências": "Referências", "Referência": "Referências", "Bibliografia complementar": "Para ler mais", "Para ler mais": "Para ler mais"}
+APX_ORDEM = ["Sobre o autor", "Glossário", "Referências", "Para ler mais"]
+
+def separar_apendice(md):
+    corpo, secoes, atual = [], {}, None
+    for linha in md.splitlines():
+        m = re.match(r"^#{2,3} +(.+?)\s*$", linha)
+        if m and m.group(1) in APX_NOMES:
+            atual = APX_NOMES[m.group(1)]; secoes.setdefault(atual, []); continue
+        (secoes[atual] if atual else corpo).append(linha)
+    return "\n".join(corpo), {k: "\n".join(v).strip() for k, v in secoes.items()}
+
+def ler_glossario(md):
+    return [(m.group(1).strip(), m.group(2).strip()) for m in re.finditer(r"^\*\*(.+?)\.\*\*\s+(.+)$", md, re.M)]
+
+def render_apendice(secoes):
+    partes = []
+    for nome in APX_ORDEM:
+        md = secoes.get(nome)
+        if not md: continue
+        if nome == "Glossário":
+            itens = ler_glossario(md)
+            html_ = '<dl class="apx-glossario">' + "".join(f'<div><dt>{_inline(t)}</dt><dd>{_inline(d)}</dd></div>' for t, d in itens) + '</dl>'
+        elif nome == "Referências":
+            notas = re.findall(r'<p id="nota-(\d+)"><a href="#ref-\d+">\d+</a>\.?\s*(.*?)</p>', md, re.S)
+            if notas:
+                html_ = '<ol class="apx-refs">' + "".join(f'<li id="nota-{n}"><a class="apx-refs__n" href="#ref-{n}" aria-label="Voltar ao texto, nota {n}">{n}</a><div>{t.strip()}</div></li>' for n, t in notas) + '</ol>'
+            else:
+                itens = [l.strip()[2:] if l.strip().startswith("- ") else l.strip() for l in md.splitlines() if l.strip()]
+                html_ = '<ol class="apx-refs apx-refs--sem-num">' + "".join(f'<li><div>{_inline(i)}</div></li>' for i in itens) + '</ol>'
+        elif nome == "Para ler mais":
+            itens = [l.strip()[2:] for l in md.splitlines() if l.strip().startswith("- ")]
+            html_ = '<ul class="apx-leituras">' + "".join(f'<li>{_inline(i)}</li>' for i in itens) + '</ul>'
+        else:
+            html_ = '<div class="apx-texto">' + markdown(md) + '</div>'
+        partes.append(f'<section class="apx-secao"><h2 class="apx-titulo">{nome}</h2>{html_}</section>')
+    return f'<div class="apendice">{"".join(partes)}</div>' if partes else ""
+
+def marcar_termos(corpo_html, glossario):
+    """Primeira ocorrência de cada termo do glossário no texto corrido vira um termo com a definição ao passar o mouse ou tocar."""
+    if not glossario: return corpo_html
+    feitos = set()
+    def nos_paragrafos(m):
+        p_html = m.group(0)
+        pedacos = re.split(r"(<[^>]+>)", p_html)
+        for t, d in glossario:
+            if t in feitos: continue
+            rx = re.compile(r"(?<![\w-])(" + re.escape(t) + r")(s|es)?(?![\w-])", re.I)
+            for i, ped in enumerate(pedacos):
+                if ped.startswith("<") or not ped: continue
+                if i > 0 and re.match(r"<a\b|<sup", pedacos[i-1] or ""): continue
+                mm = rx.search(ped)
+                if mm:
+                    definicao = html.escape(re.sub(r"<[^>]+>", "", _inline(d)), quote=False)
+                    alvo = mm.group(0)
+                    pedacos[i] = ped[:mm.start()] + f'<span class="termo" tabindex="0" role="button" aria-label="{html.escape(alvo)}: ver definição">{alvo}<span class="termo__def" role="tooltip"><strong>{html.escape(t)}.</strong> {definicao}</span></span>' + ped[mm.end():]
+                    feitos.add(t); break
+        return "".join(pedacos)
+    return re.sub(r"<p>.*?</p>", nos_paragrafos, corpo_html, flags=re.S)
+
 def src_img(x): return x["img"] if x["img"].startswith("http") else "img/" + x["img"]
 def cls_capa(x): return (" " + x["capa"]) if x.get("capa") else ""
 
@@ -420,8 +483,7 @@ def card_post(x, extra=""):
             f'<p class="corpo">{x["resumo"]}</p></div></a>')
 
 def tempo_leitura(md):
-    txt = re.sub(r"<[^>]+>", " ", md)
-    txt = txt.split("## Referências")[0]
+    txt = re.sub(r"<[^>]+>", " ", separar_apendice(md)[0])
     return max(1, round(len(re.findall(r"\w+", txt)) / 200))
 
 def relacionados(x, n=3):
@@ -616,7 +678,9 @@ def build():
     # ---------------- Textos do blog (uma página por texto) ----------------
     for x in TEXTOS:
         bruto = open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read()
-        corpo_md = markdown(bruto)
+        texto_md, secoes = separar_apendice(bruto)
+        corpo_md = marcar_termos(markdown(texto_md), ler_glossario(secoes.get("Glossário", "")))
+        apendice = render_apendice(secoes)
         minutos = tempo_leitura(bruto)
         leia = "".join(card_post(y) for y in relacionados(x))
         nota = f'<p class="artigo-serie">{SERIE_TXT[x["serie"]]}</p>' if x.get("serie") in SERIE_TXT else ""
@@ -632,7 +696,8 @@ def build():
   <div class="artigo-corpo">
     {nota}
     {corpo_md}
-    <aside class="artigo-chamada"><p>As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental.</p><a href="faca-parte.html">Agendar aula experimental <span class="seta">→</span></a></aside>
+    <aside class="artigo-chamada"><p class="artigo-chamada__rot">Aula experimental</p><p class="artigo-chamada__txt">As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental, em que você conhece o grupo e o modo de trabalho.</p><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></aside>
+    {apendice}
     <p class="artigo-volta"><a class="btn btn-preto" href="blog.html">Ver todos os textos</a></p>
   </div>
 </div>
