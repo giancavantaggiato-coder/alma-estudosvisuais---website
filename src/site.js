@@ -123,7 +123,7 @@
 
   // Blog: filtro por tema e busca
   var posts = document.querySelectorAll('.post'), q = document.getElementById('q'), cont = document.querySelector('.contagem'), vazio = document.querySelector('.vazio');
-  if (posts.length) {
+  if (posts.length && cont && vazio) {
     var tag = null;
     function sem(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
     var LIM = 10, lim = LIM, mais = document.querySelector('.mais-posts button'), grade = document.querySelector('.posts');
@@ -220,4 +220,23 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
   if (!barra || !alvo) return;
   if (!('IntersectionObserver' in window)) { barra.classList.add('on'); return; }
   new IntersectionObserver(function (es) { barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(alvo);
+})();
+
+// Menu: ao rolar para cima, volta fixo no topo; ao descer, sai de cena
+(function () {
+  var nav = document.querySelector('header.nav'); if (!nav) return;
+  var solida = nav.classList.contains('solida'), ult = window.scrollY, h = nav.offsetHeight || 72, pedido = false;
+  function atualizar() {
+    pedido = false;
+    var y = window.scrollY, gaveta = document.body.classList.contains('menu-aberto');
+    if (y <= h) {
+      if (nav.classList.contains('fixa') && (y <= 0 || !nav.classList.contains('on'))) { nav.classList.remove('fixa', 'on'); document.body.classList.remove('nav-espaco'); }
+    } else {
+      if (!nav.classList.contains('fixa')) { nav.classList.add('fixa'); if (solida) document.body.classList.add('nav-espaco'); }
+      if (y < ult - 4 || gaveta) nav.classList.add('on');
+      else if (y > ult + 4) nav.classList.remove('on');
+    }
+    ult = y;
+  }
+  window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive: true });
 })();

@@ -816,3 +816,11 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
 }
 /* Subtítulo do Início: mais presença e quebra controlada */
 .hero__sub{font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.4;color:rgba(253,251,232,.92);max-width:24em;text-wrap:balance;margin-top:12px;letter-spacing:-.005em}
+/* Menu volta ao rolar para cima: some ao descer, reaparece fixo no topo ao subir */
+.nav.fixa{position:fixed;top:0;left:0;right:0;inset:0 0 auto 0;background:var(--preto);color:var(--claro);transform:translateY(-100%);transition:transform .25s ease;z-index:80}
+.nav.fixa.solida{background:var(--claro);color:var(--preto)}
+.nav.fixa.on{transform:none;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav.fixa.solida.on{box-shadow:0 1px 0 var(--linha)}
+.nav.fixa:not(.solida) .loja{background:var(--claro);border-color:var(--claro);color:var(--preto)}
+body.nav-espaco{padding-top:73px}
+@media (prefers-reduced-motion:reduce){.nav.fixa{transition:none}}
