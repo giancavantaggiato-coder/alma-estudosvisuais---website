@@ -253,6 +253,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "bacon-e-a-fotografia", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_del_Papa_Inocencio_X._Roma%2C_by_Diego_Vel%C3%A1zquez.jpg?width=1600", "capa": "capa-inocencio", "tag": "História da Arte",
+   "data": "2026-12-08", "data_txt": "8 dez 2026",
+   "titulo": "Francis Bacon e a fotografia", "subtitulo": "Muybridge, Eisenstein, Velázquez em reprodução e as fotos de jornal que o pintor transformou em pintura",
+   "resumo": "Bacon quase nunca pintou diante de um modelo. Trabalhava a partir de fotografias de Muybridge, fotogramas de cinema, reproduções de pinturas, livros de medicina e fotos de amigos. Comparar essas fontes com as pinturas revela onde começa a obra."},
   {"slug": "desenhar-e-dom", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Studies_of_a_Seated_Female%2C_Child%27s_Head%2C_and_Three_Studies_of_a_Baby_-_1978.37_-_Cleveland_Museum_of_Art.tif?width=1280", "capa": "capa-rafael", "tag": "Mitos da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Desenhar é dom ou se aprende?", "subtitulo": "O que os mestres, os tratados e as pesquisas dizem sobre talento e aprendizado",

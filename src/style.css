@@ -865,3 +865,4 @@ body.nav-espaco{padding-top:73px}
 @media (max-width:640px){.figura.par .par__imgs{grid-template-columns:1fr}}
 .figura.par.par--largo .par__imgs{grid-template-columns:1.9fr 1fr}
 @media (max-width:640px){.figura.par.par--largo .par__imgs{grid-template-columns:1fr}}
+.capa-inocencio img{object-position:50% 12%}
