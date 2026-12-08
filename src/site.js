@@ -56,15 +56,8 @@
       body: JSON.stringify(dados)
     }).then(function (r) { if (!r.ok) throw new Error(r.status); });
   }
-  // Cópia por e-mail para a direção (FormSubmit: o primeiro envio pede uma confirmação no e-mail de destino)
-  var EMAIL_AVISO = 'giancarlo@almaestudosvisuais.com.br';
-  function copiarPorEmail(d) {
-    var corpo = { _subject: 'Aula experimental: ' + (d.nome || 'novo pedido'), _template: 'table', _captcha: 'false',
-      Nome: d.nome, 'E-mail': d.email, WhatsApp: d.whatsapp, Detalhes: d.mensagem, Página: d.pagina };
-    return fetch('https://formsubmit.co/ajax/' + EMAIL_AVISO, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corpo)
-    }).catch(function () {});
-  }
+  // Cópia por e-mail para a direção: desligada até haver um serviço de envio próprio (o FormSubmit não respondeu)
+  function copiarPorEmail() {}
   var OK = {
     whatsapp: 'Recebemos seu número. Vamos chamar você no WhatsApp para combinar a aula experimental.',
     novidades: 'Inscrição feita. Obrigado!',
