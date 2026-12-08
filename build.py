@@ -285,7 +285,7 @@ TEXTOS = [
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Pintura como estrutura", "subtitulo": "Margit Staber e o que sustenta uma pintura",
    "resumo": "A partir de um ensaio da série Vision + Value, de Gyorgy Kepes, o que é a estrutura de uma pintura, da perspectiva renascentista a Klee, Mondrian e Max Bill, e por que direção, peso, ritmo e tensão são as qualidades com que descrevemos qualquer obra."},
-  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Prisoner%2C_called_Bearded_Slave_%28Schiavo_barbuto%29%2C_Galleria_dell%27Accademia%2C_Florence_%2826651357276%29.jpg?width=2000", "tag": "Teoria da Arte",
+  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Prisoner%2C_called_Bearded_Slave_%28Schiavo_barbuto%29%2C_Galleria_dell%27Accademia%2C_Florence_%2826651357276%29.jpg?width=2000", "capa": "capa-barbudo", "tag": "Teoria da Arte",
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Fazer, conhecer, exprimir", "subtitulo": "Luigi Pareyson e as três definições da Arte",
    "resumo": "Para Luigi Pareyson, as definições de Arte se reduzem a três, o fazer, o conhecer e o exprimir. Como ele examina cada uma e por que sua resposta, a formatividade, parte do trabalho de dar forma."},
