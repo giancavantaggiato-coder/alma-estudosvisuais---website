@@ -40,7 +40,7 @@ def nav(atual, solida=False):
 def comecar_html(extra="", botao=True):
     btn = '<a class="btn btn-preto" href="faca-parte.html">Agendar aula</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental de uma hora, em que você conhece o atelier e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
 </section>'''
 COMECAR = comecar_html()
 
@@ -200,11 +200,11 @@ FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": 
 
 def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in itens)
 
-PERCURSO = [("Aula experimental", "Uma aula com o grupo, para você conhecer o atelier e o modo como trabalhamos."),
+PERCURSO = [("Aula experimental", "Uma hora no atelier, em um dia combinado, para conhecer o espaço e o modo como trabalhamos."),
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
             ("Formação contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
-            ("Aula experimental", "Você passa uma tarde ou uma noite no atelier, trabalhando junto ao grupo, e conhece o espaço e o modo como estudamos. Conversamos sobre as aulas, sobre o seu repertório e sobre o que pretende estudar."),
+            ("Aula experimental", "Uma hora no atelier, em um dia combinado, para conhecer o espaço e o modo como estudamos e conversar sobre o que você pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
 
 # Vídeo "Como são nossas aulas": img/percurso.mp4 (hoje um vídeo vazio, só para ocupar o lugar; troque pelo vídeo final).
@@ -619,7 +619,7 @@ def build():
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental, em que você conhece o atelier, o grupo e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div></div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental de uma hora, em que você conhece o atelier e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div></div>
 </section>'''
     # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
@@ -704,7 +704,7 @@ def build():
   <div class="artigo-corpo">
     {nota}
     {corpo_md}
-    <aside class="artigo-chamada"><p class="artigo-chamada__rot">Aula experimental</p><p class="artigo-chamada__txt">As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental, em que você conhece o grupo e o modo de trabalho.</p><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></aside>
+    <aside class="artigo-chamada"><p class="artigo-chamada__rot">Aula experimental</p><p class="artigo-chamada__txt">As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental, em que você conhece o atelier e o modo de trabalho.</p><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></aside>
     {apendice}
     <p class="artigo-volta"><a class="btn btn-preto" href="blog.html">Ver todos os textos</a></p>
   </div>
@@ -726,7 +726,7 @@ def build():
                 "".join(f'<label><input type="{tipo}" name="{nome}" value="{o}"><span>{o}</span></label>' for o in opcoes) +
                 '</div></fieldset>')
     PASSOS = "".join(f'<li><span class="passos__n">{i:02d}</span><div><h3 class="passos__t">{t}</h3><p>{x}</p></div></li>' for i, (t, x) in enumerate(INGRESSO, 1))
-    pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental gratuita no Alma: conheça o atelier, o grupo e o modo de trabalho.",
+    pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental gratuita no Alma: conheça o atelier e o modo de trabalho.",
       '''<section class="abertura escura wrap"><h1 class="t1">Aula experimental</h1>
   <p>A aula experimental é gratuita e sem compromisso. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
 <section class="secao wrap ingresso-desk" id="ingresso">
@@ -801,7 +801,7 @@ def build():
     # ---------------- Termos e condições (do atelier, diferentes dos da loja) ----------------
     TERMOS = [
       ("1. Sobre estes termos", "<p>Estes termos valem para o site almaestudosvisuais.com.br e para as aulas do Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28, Rua São Paulo, 864, São Caetano do Sul – SP. Ao agendar uma aula experimental ou se matricular, você concorda com eles. As compras na loja Alma Materiais Artísticos seguem os termos próprios da loja.</p>"),
-      ("2. Aula experimental", "<p>A aula experimental é gratuita e não cria compromisso de matrícula. Depois do pedido feito pelo site, combinamos o dia pelo WhatsApp. Na aula, você trabalha junto ao grupo, conhece o espaço e o modo como estudamos, e conversamos sobre as aulas, o seu repertório e o que pretende estudar.</p><p>Se não puder comparecer no dia combinado, avise pelo WhatsApp para remarcarmos.</p>"),
+      ("2. Aula experimental", "<p>A aula experimental é gratuita e não cria compromisso de matrícula. Depois do pedido feito pelo site, combinamos o dia pelo WhatsApp. A aula dura uma hora e acontece em um dia combinado, fora do horário das turmas. Nela, você conhece o espaço e o modo como estudamos, e conversamos sobre as aulas, o seu repertório e o que pretende estudar.</p><p>Se não puder comparecer no dia combinado, avise pelo WhatsApp para remarcarmos.</p>"),
       ("3. Matrícula e aulas", "<p>Quem decide continuar escolhe a frequência, de uma a três aulas por semana ou um pacote de aulas no mês, e os dias fixos de aula, de acordo com as vagas disponíveis. Cada aula dura 3 horas, e as turmas acontecem à tarde e à noite.</p><p>O atelier funciona como um grupo único, com acompanhamento individual. Todos começam pelo currículo básico de Desenho e Plástica e, depois, cada aluno escolhe o material em que vai se aprofundar.</p><p>O acompanhamento da agenda, das faltas e das reposições é feito pelo app do aluno.</p>"),
       ("4. Mensalidade e pagamento", "<p>O valor da mensalidade corresponde à frequência escolhida e é apresentado na aula experimental. A mensalidade vence todo mês no dia escolhido pelo aluno, entre os dias 1 e 28, e é paga pelas formas indicadas no app ou combinadas com o atelier.</p><p>Se houver atraso, entramos em contato para conversar e encontrar a melhor solução. Não cobramos multa nem juros.</p>"),
       ("5. Mudanças de frequência, dias e vencimento", "<p>Mudanças de frequência, de dias de aula ou de data de vencimento são pedidas pelo app e passam a valer depois de aprovadas pela direção. Mudanças de dias dependem de vaga no atelier.</p>"),
