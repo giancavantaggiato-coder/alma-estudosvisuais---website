@@ -95,7 +95,7 @@ RODAPE = f'''{ACOMPANHE}
     <div class="rod__linha rod__sobre">
       <a class="rod__marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
       <p class="rod__rot">Sobre o Alma</p>
-      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de desenho, pintura e escultura em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.</p>
+      <p class="rod__sobre-texto">O Alma Centro de Estudos Visuais é um atelier-escola de Artes Visuais em São Caetano do Sul, dedicado à formação, à pesquisa e à experimentação em Artes Visuais. Do atelier nasceu a loja Alma Materiais Artísticos.</p>
       <a class="rod__a rod__mais" href="{LOJA}" target="_blank" rel="noopener">Conheça a loja{SETA_EXT}</a>
     </div>
     <div class="rod__linha">
@@ -123,7 +123,7 @@ RODAPE = f'''{ACOMPANHE}
 SITE = "https://almaestudosvisuais.com.br"
 NEGOCIO = json.dumps({"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Alma Centro de Estudos Visuais",
   "url": SITE, "logo": SITE + "/img/apple-touch-icon.png", "image": SITE + "/img/hero-inicio.jpg",
-  "description": "Atelier-escola de desenho, pintura e escultura em São Caetano do Sul.", "telephone": "+55 11 99319-6228",
+  "description": "Atelier-escola de Artes Visuais em São Caetano do Sul: desenho, pintura, gravura, escultura e design.", "telephone": "+55 11 99319-6228",
   "email": "contato@almaestudosvisuais.com.br", "address": {"@type": "PostalAddress", "streetAddress": "Rua São Paulo, 864",
   "addressLocality": "São Caetano do Sul", "addressRegion": "SP", "postalCode": "09530-211", "addressCountry": "BR"},
   "sameAs": ["https://www.instagram.com/alma.estudosvisuais/", LOJA]}, ensure_ascii=False)
@@ -506,8 +506,8 @@ def build():
         if os.path.exists(p): shutil.copy(p, SAIDA)
 
     # ---------------- Início ----------------
-    pagina("index.html", "Alma Centro de Estudos Visuais | Aulas de desenho, pintura e escultura em São Caetano do Sul",
-      "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura e loja de materiais artísticos.",
+    pagina("index.html", "Alma Centro de Estudos Visuais | Aulas de Artes Visuais em São Caetano do Sul",
+      "Atelier-escola de Artes Visuais em São Caetano do Sul. Aulas de desenho, pintura, gravura, escultura e design para adultos, com ou sem experiência. Aula experimental gratuita.",
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
@@ -624,7 +624,7 @@ def build():
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420/uma aula por semana")]) + '</dl></section>'
-    pagina("nossas-aulas.html", "Aulas de desenho, pintura e escultura | Alma, São Caetano do Sul", "Aulas de desenho, pintura e escultura para adultos em São Caetano do Sul, com ou sem experiência. Currículo básico, formação contínua e aula experimental gratuita.",
+    pagina("nossas-aulas.html", "Aulas de Artes Visuais: desenho, pintura, gravura, escultura e design | Alma, São Caetano do Sul", "Aulas de Artes Visuais para adultos em São Caetano do Sul: desenho, pintura, gravura, escultura, design e outros materiais, com ou sem experiência. Currículo básico, formação contínua e aula experimental gratuita.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os materiais e os temas que quer aprofundar.</p></section>
 <section class="aulas-foto">
