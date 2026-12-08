@@ -456,7 +456,7 @@ def tit_completo(x): return x["titulo"] + (": " + x["subtitulo"] if x.get("subti
 
 def cartao_nota(x):
     return f'''<a class="cartao rev" href="{x["slug"]}.html"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>
-<div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
+<div class="meta"><span class="cat">{x["tag"]}</span><span>{minutos(x)} min de leitura</span></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
 
 NOTAS_SEC = f'''<section class="secao wrap" id="notas">
   {intro("Blog", "<p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>",
@@ -705,7 +705,7 @@ def build():
           f'''<article data-leitura="{x["slug"]}">
 <div class="wrap artigo-capa"><div class="larga{cls_capa(x)}"><img src="{src_img(x)}" alt="" fetchpriority="high"></div></div>
 <header class="wrap artigo-cab">
-  <div class="artigo-linha"><span class="pill">{x["tag"]}</span><span><time datetime="{x["data"]}">{x["data_txt"]}</time>, {minutos} min de leitura</span></div>
+  <div class="artigo-linha"><span class="pill">{x["tag"]}</span><span>{minutos} min de leitura</span></div>
   <h1 class="t1">{x["titulo"]}</h1>
   <p class="artigo-sub">{x["subtitulo"]}</p>
 </header>
