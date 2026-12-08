@@ -289,7 +289,7 @@ button,input,textarea{font:inherit;color:inherit}
 /* ---------- Telas menores ---------- */
 @media (max-width:989px){
   .duas > *:first-child,.duas > *:last-child,
-  .hero h1,.hero .botoes,.faixa .txt,.faixa .botoes,
+  .hero h1,.hero__txt,.hero .botoes,.faixa .txt,.faixa .botoes,
   .form-linha .campo,.form-linha .btn,
   .formulario .grade > .col:first-child,.formulario .grade > .col:last-child{grid-column:1 / -1}
   .duas{row-gap:16px}
@@ -798,3 +798,15 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
   .ingresso-mob .itens{margin-top:0}
   .ingresso-mob + .wrap .formulario{padding-top:24px}
 }
+
+/* Início: subtítulo que diz o que o Alma é, logo abaixo do título */
+.hero__txt{grid-column:1 / span 7}
+.hero__txt h1{max-width:18em}
+.hero__sub{margin-top:14px;max-width:32em;color:rgba(253,251,232,.78);font-size:clamp(.9375rem,1.2vw,1.0625rem);line-height:1.5}
+/* Início no celular: a barra entra só depois dos botões do topo e permanece */
+@media (max-width:759px){
+  body.inicio .barra-cta{transform:translateY(110%);transition:transform .25s ease}
+  body.inicio .barra-cta.on{transform:none}
+}
+@media (prefers-reduced-motion:reduce){body.inicio .barra-cta{transition:none}}
+@media (max-width:989px){.hero__txt{grid-column:1 / -1}}

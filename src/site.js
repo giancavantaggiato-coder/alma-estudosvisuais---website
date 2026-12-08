@@ -213,3 +213,11 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
   document.addEventListener('click', function(e){ if (!e.target.closest('.termo')) { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
 })();
+
+// Início: a barra "Agendar aula" do celular aparece quando os botões do topo saem da tela
+(function () {
+  var barra = document.querySelector('body.inicio .barra-cta'), alvo = document.querySelector('.hero .botoes');
+  if (!barra || !alvo) return;
+  if (!('IntersectionObserver' in window)) { barra.classList.add('on'); return; }
+  new IntersectionObserver(function (es) { barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(alvo);
+})();
