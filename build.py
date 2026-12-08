@@ -253,7 +253,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "bacon-e-a-fotografia", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_del_Papa_Inocencio_X._Roma%2C_by_Diego_Vel%C3%A1zquez.jpg?width=1600", "capa": "capa-inocencio", "tag": "História da Arte",
+  {"slug": "bacon-e-a-fotografia", "img": "https://media.tate.org.uk/art/images/work/T/T00/T00226_10.jpg", "capa": "capa-bacon-vangogh", "tag": "História da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Francis Bacon e a fotografia", "subtitulo": "Muybridge, Eisenstein, Velázquez em reprodução e as fotos de jornal que o pintor transformou em pintura",
    "resumo": "Bacon quase nunca pintou diante de um modelo. Trabalhava a partir de fotografias de Muybridge, fotogramas de cinema, reproduções de pinturas, livros de medicina e fotos de amigos. Comparar essas fontes com as pinturas revela onde começa a obra."},

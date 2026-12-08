@@ -866,3 +866,6 @@ body.nav-espaco{padding-top:73px}
 .figura.par.par--largo .par__imgs{grid-template-columns:1.9fr 1fr}
 @media (max-width:640px){.figura.par.par--largo .par__imgs{grid-template-columns:1fr}}
 .capa-inocencio img{object-position:50% 12%}
+.capa-bacon-vangogh img{object-position:50% 22%}
+.figura.par.par--tres .par__imgs{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:640px){.figura.par.par--tres .par__imgs{grid-template-columns:1fr}}
