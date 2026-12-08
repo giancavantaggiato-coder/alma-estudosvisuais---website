@@ -201,7 +201,7 @@ PERCURSO = [("Aula experimental", "Uma aula com o grupo, para você conhecer o a
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
             ("Formação Contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
-            ("Aula no atelier", "Você participa de uma aula regular, junto ao grupo e com orientação individual. Conversamos sobre seu repertório e sobre o que pretende estudar."),
+            ("Aula experimental", "Você passa uma tarde ou uma noite no atelier, trabalhando junto ao grupo, e conhece o espaço e o modo como estudamos. Conversamos sobre as aulas, sobre o seu repertório e sobre o que pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
 
 # Vídeo "Como são nossas aulas": img/percurso.mp4 (hoje um vídeo vazio, só para ocupar o lugar; troque pelo vídeo final).
