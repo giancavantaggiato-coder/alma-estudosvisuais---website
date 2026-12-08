@@ -745,3 +745,6 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .priv-sec + .priv-sec{padding-top:0}
 .priv-sec .corpo a,.consentimento a{text-underline-offset:4px}
 .consentimento{margin-top:16px;font-size:.8125rem;color:var(--texto-card)}
+.priv-sec .corpo ul{margin:.6em 0 0;padding-left:1.1em}
+.priv-sec .corpo li + li{margin-top:.35em}
+.priv-sec .corpo strong{font-weight:500;color:var(--preto)}
