@@ -40,7 +40,7 @@ As provas, porém, nunca deixaram de aparecer. As escavações de Pompeia e Herc
 
 Algumas obras sobreviveram melhor porque foram enterradas cedo. As *korai* da Acrópole de Atenas, esculturas de jovens derrubadas pelos persas em 480 a.C. e depois soterradas, conservam restos de vermelho, verde e azul nas roupas e nos cabelos. A *Kore de Phrasikleia*, do século VI a.C., guarda vestígios suficientes para que se identificassem vários pigmentos, além de aplicações em ouro.<sup class="nota-ref"><a href="#nota-7" id="ref-7">7</a></sup>
 
-<figure class="figura vertical"><img src="img/vaso-centuripe-met.png" alt="Vaso de terracota com tampa, pintado com figuras femininas em vestes claras sobre fundo rosa-avermelhado" loading="lazy"><figcaption>Vaso de terracota pintado, Centuripe, Sicília, período helenístico. The Metropolitan Museum of Art, Nova York. Open Access.</figcaption></figure>
+<figure class="figura vertical"><img src="img/vaso-centuripe-met.jpg" alt="Vaso de terracota com tampa, pintado com figuras femininas em vestes claras sobre fundo rosa-avermelhado" loading="lazy"><figcaption>Vaso de terracota pintado, Centuripe, Sicília, período helenístico. The Metropolitan Museum of Art, Nova York. Open Access.</figcaption></figure>
 
 ### Ver o que o olho não vê
 

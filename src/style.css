@@ -764,3 +764,9 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .doc .corpo li + li{margin-top:.35em}
 .doc .corpo strong{font-weight:500;color:var(--preto)}
 @media (max-width:760px){.doc__sec + .doc__sec{margin-top:32px;padding-top:32px}.doc__tit{font-size:1.125rem}}
+
+/* Acompanhe no celular: painel de redes na altura do conteúdo (cerca de metade da newsletter); fora do Início, some, porque as redes já estão no rodapé */
+@media (max-width:759px){
+  .acomp__painel--redes{min-height:0;gap:16px}
+  body:not(.inicio) .acomp__painel--redes{display:none}
+}

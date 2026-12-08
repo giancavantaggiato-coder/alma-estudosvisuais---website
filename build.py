@@ -14,7 +14,7 @@ def e(t): return html.escape(t, quote=False)
 
 def _v(f): return hashlib.md5(open(os.path.join(RAIZ, "src", f), "rb").read()).hexdigest()[:8]
 
-MENU = [("nossas-aulas.html", "Nossas aulas"), ("sobre.html", "Sobre"), ("blog.html", "Blog"),
+MENU = [("nossas-aulas.html", "Nossas aulas"), ("sobre.html", "Sobre nós"), ("blog.html", "Blog"),
         ("contato.html", "Contato")]
 
 def nav(atual, solida=False):
@@ -85,7 +85,7 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
   </div>
 </section>'''
 
-INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
+INFO = [("index.html", "Início"), ("sobre.html", "Sobre nós"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
         ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), ("termos.html", "Termos e Condições"), ("privacidade.html", "Privacidade")]
 def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
@@ -128,7 +128,7 @@ NEGOCIO = json.dumps({"@context": "https://schema.org", "@type": "EducationalOrg
   "addressLocality": "São Caetano do Sul", "addressRegion": "SP", "postalCode": "09530-211", "addressCountry": "BR"},
   "sameAs": ["https://www.instagram.com/alma.estudosvisuais/", LOJA]}, ensure_ascii=False)
 
-def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None, enxuto=False, imagem=None):
+def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=True, fim=None, enxuto=False, imagem=None, ld=None):
     og = imagem or "img/hero-inicio.jpg"
     if not og.startswith("http"): og = SITE + "/" + og
     url = SITE + "/" + ("" if arquivo == "index.html" else arquivo[:-5])
@@ -146,7 +146,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{url}">{'<script type="application/ld+json">' + NEGOCIO + '</script>' if arquivo == "index.html" else ''}
+<link rel="canonical" href="{url}">{'<script type="application/ld+json">' + NEGOCIO + '</script>' if arquivo == "index.html" else ''}{''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + '</script>' for x in (ld or []))}
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -154,7 +154,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v={_v("style.css")}">
 </head>
-<body{' class="enxuto"' if enxuto else ''}>
+<body{(' class="' + ' '.join(c for c in (("enxuto" if enxuto else ""), ("inicio" if arquivo == "index.html" else "")) if c) + '"') if (enxuto or arquivo == "index.html") else ''}>
 {nav(atual or arquivo, solida)}
 <main>
 {corpo}
@@ -200,7 +200,7 @@ def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in
 
 PERCURSO = [("Aula experimental", "Uma aula com o grupo, para você conhecer o atelier e o modo como trabalhamos."),
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
-            ("Formação Contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
+            ("Formação contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
             ("Aula experimental", "Você passa uma tarde ou uma noite no atelier, trabalhando junto ao grupo, e conhece o espaço e o modo como estudamos. Conversamos sobre as aulas, sobre o seu repertório e sobre o que pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
@@ -255,7 +255,7 @@ TEXTOS = [
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "Joias de liberdade", "subtitulo": "O ouro e a prata das mulheres negras da Bahia",
    "resumo": "As “joias de crioula”, usadas por mulheres negras na Bahia dos séculos XVIII e XIX, entre o ganho nas ruas, a compra da alforria, a ourivesaria negra e as tradições africanas que sobrevivem na penca de balangandãs."},
-  {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.png", "tag": "História da Arte",
+  {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.jpg", "tag": "História da Arte",
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "A necessidade, única senhora da Arte", "subtitulo": "Otto Wagner e a invenção da arquitetura moderna em Viena",
    "resumo": "Do historicismo da Ringstrasse à Caixa Econômica Postal e à igreja de Steinhof, como Otto Wagner defendeu que a forma nasce da função, construiu uma cidade inteira e formou, isolado em Viena, uma geração de arquitetos modernos."},
@@ -457,7 +457,7 @@ def cartao_nota(x):
 <div class="meta"><span class="cat">{x["tag"]}</span><time datetime="{x["data"]}">{x["data_txt"]}</time></div><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3></a>'''
 
 NOTAS_SEC = f'''<section class="secao wrap" id="notas">
-  {intro("Notas e Ensaios", "<p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>",
+  {intro("Blog", "<p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>",
          '<a class="btn btn-preto" href="blog.html">Ver todos</a>')}
   <div class="tres apos-cab">''' + "".join(cartao_nota(x) for x in TEXTOS[:3]) + '''</div>
 </section>'''
@@ -470,8 +470,8 @@ def continuar(excluir=("sobre",), titulo="Continue no Alma"):
     ult = TEXTOS[0]
     itens = [
       ("aulas", "nossas-aulas.html", "img/frente-atelier.jpg", "", "Educação", "Nossas aulas", "O percurso de cada aluno, do currículo básico à pesquisa própria.", False),
-      ("blog", "blog.html", src_img(ult), cls_capa(ult), "Blog", "Notas e Ensaios", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
-      ("sobre", "sobre.html", "img/sobre-bauhaus.jpg", "", "Sobre", "O Alma", "O manifesto, a história do atelier e a direção pedagógica.", False),
+      ("blog", "blog.html", src_img(ult), cls_capa(ult), "Textos", "Blog", "Textos sobre percepção visual, técnica, História da Arte e pensamento artístico.", False),
+      ("sobre", "sobre.html", "img/sobre-bauhaus.jpg", "", "Sobre nós", "O Alma", "O manifesto, a história do atelier e a direção pedagógica.", False),
       ("loja", LOJA, LOJA_CAPA, "", "Loja", "Alma Materiais Artísticos", "Materiais para desenho, pintura e escultura, escolhidos por quem os usa no atelier.", True),
     ]
     cards = "".join(
@@ -506,7 +506,7 @@ def build():
         if os.path.exists(p): shutil.copy(p, SAIDA)
 
     # ---------------- Início ----------------
-    pagina("index.html", "Alma Centro de Estudos Visuais",
+    pagina("index.html", "Alma Centro de Estudos Visuais | Aulas de desenho, pintura e escultura em São Caetano do Sul",
       "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura e loja de materiais artísticos.",
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
@@ -519,7 +519,7 @@ def build():
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Diferentes frentes, um pensamento.</h2>
       <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística, e cada uma de suas frentes parte dessa mesma prática. O Atelier reúne adultos em formação contínua. A loja Alma Materiais Artísticos oferece os materiais que usamos no dia a dia. Os Workshops, em preparação, vão abrir o atelier ao público.</p></div>
-    <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
+    <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre nós</a></div>
   </div>
 </section>
 <section class="secao wrap" id="como-funciona">
@@ -564,8 +564,8 @@ def build():
     DIRECAO = ("<p>Giancarlo Avantaggiato é artista plástico e diretor do Alma. Há mais de treze anos trabalha entre desenho, pintura, colagem e escultura, com mostras individuais e coletivas em diferentes estados do Brasil e escultura pública em São Caetano do Sul.</p>"
       "<p>Sua formação une a prática de atelier e a pesquisa acadêmica. Estuda há doze anos no atelier do artista plástico José Paulo de Latorre e é graduado em Design de Produto e mestre em Arquitetura, Urbanismo e Design pelo Centro Universitário Belas Artes de São Paulo, com a dissertação <em>Da ideia à Forma</em>, sobre o modo como conceitos abstratos ganham existência material.</p>"
       "<p>No Alma, responde pela direção geral e pedagógica e conduz as aulas do atelier, acompanhando o percurso de cada aluno.</p>")
-    pagina("sobre.html", "Sobre | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
-      f'''<section class="abertura escura wrap"><h1 class="t1">Sobre o Alma</h1>
+    pagina("sobre.html", "Sobre nós | Alma", "A percepção visual como forma de compreensão do mundo. Conheça o manifesto e a história do Alma.",
+      f'''<section class="abertura escura wrap"><h1 class="t1">Sobre nós</h1>
   <p>O Alma é um atelier-escola de Artes Visuais em São Caetano do Sul. Tudo o que fazemos parte da ideia de que toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relaciona as partes entre si, e o artista trabalha diante dessas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
@@ -624,7 +624,7 @@ def build():
       f'<div class="ficha__linha rev"><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
         ("Formato", "Aulas coletivas, com acompanhamento individual"), ("Duração", "3 horas por aula"),
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420/uma aula por semana")]) + '</dl></section>'
-    pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Workshops: como funcionam as aulas do Alma.",
+    pagina("nossas-aulas.html", "Aulas de desenho, pintura e escultura | Alma, São Caetano do Sul", "Aulas de desenho, pintura e escultura para adultos em São Caetano do Sul, com ou sem experiência. Currículo básico, formação contínua e aula experimental gratuita.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
   <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os materiais e os temas que quer aprofundar.</p></section>
 <section class="aulas-foto">
@@ -645,13 +645,14 @@ def build():
 </section>
 <section class="secao wrap" id="faq">
   {intro("Perguntas frequentes", "<p>Outras dúvidas podem ser enviadas pelo WhatsApp ou por e-mail.</p>", acordeao(FAQ_AULAS, abrir_primeiro=False))}
-</section>''', fim=ATELIER_FIM)
+</section>''', fim=ATELIER_FIM,
+      ld=[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in FAQ]}])
 
     # ---------------- Blog ----------------
     TAGS = sorted({x["tag"] for x in TEXTOS})
     N = len(TEXTOS)
     CONT = f"{N} texto publicado" if N == 1 else f"{N} textos publicados"
-    pagina("blog.html", "Blog | Alma", "Notas e Ensaios: textos sobre percepção visual, processos de criação, técnica e história da arte.",
+    pagina("blog.html", "Blog | Alma", "Textos do Alma sobre percepção visual, processos de criação, técnica e história da arte.",
       f'''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Blog</h1>
   <p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>
   <div class="busca">
@@ -710,14 +711,19 @@ def build():
 <section class="secao wrap leia-tambem" aria-labelledby="leia-t">
   <h2 class="t3" id="leia-t">Leia também</h2>
   <div class="posts apos-cab">{leia}</div>
-</section>''', atual="blog.html", solida=True, comecar=False, enxuto=True, imagem=src_img(x))
+</section>''', atual="blog.html", solida=True, comecar=False, enxuto=True, imagem=src_img(x),
+          ld=[{"@context": "https://schema.org", "@type": "Article", "headline": x["titulo"], "description": x["resumo"],
+               "datePublished": x["data"], "image": src_img(x) if src_img(x).startswith("http") else SITE + "/" + src_img(x),
+               "mainEntityOfPage": SITE + "/" + x["slug"], "inLanguage": "pt-BR",
+               "author": {"@type": "Organization", "name": "Alma Centro de Estudos Visuais", "url": SITE},
+               "publisher": {"@type": "Organization", "name": "Alma Centro de Estudos Visuais", "logo": {"@type": "ImageObject", "url": SITE + "/img/apple-touch-icon.png"}}}])
 
     # ---------------- Faça Parte ----------------
     def _escolhas(nome, titulo, opcoes, tipo="radio"):
         return (f'<fieldset class="escolhas"><legend>{titulo}</legend><div class="escolhas__op">' +
                 "".join(f'<label><input type="{tipo}" name="{nome}" value="{o}"><span>{o}</span></label>' for o in opcoes) +
                 '</div></fieldset>')
-    pagina("faca-parte.html", "Aula experimental | Alma", "Agende uma aula experimental no Alma: conheça o atelier, o grupo e o modo de trabalho.",
+    pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental no Alma: conheça o atelier, o grupo e o modo de trabalho.",
       '''<section class="abertura escura wrap"><h1 class="t1">Aula experimental</h1>
   <p>O ingresso no Alma começa por uma aula experimental, um primeiro contato com o atelier, o grupo e o modo de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
 <section class="secao wrap" id="ingresso">
@@ -738,7 +744,7 @@ def build():
         <label><span>Quer contar mais alguma coisa? <span class="opcional">(opcional)</span></span><textarea name="mensagem" rows="3" placeholder="O que procura, dias de preferência, alguma dúvida"></textarea></label>
       </div>
     </div>
-    <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button>
+    <div class="enviar"><button class="btn btn-preto" type="submit">Agendar aula experimental</button>
       <p class="direto">Prefere falar direto? <a href="https://wa.me/5511993196228" target="_blank" rel="noopener">Chame no WhatsApp <span class="seta">↗︎</span></a></p></div>
     <p class="aviso" role="status"></p>
     <p class="consentimento">Ao enviar, você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
@@ -746,7 +752,7 @@ def build():
 </section>''', comecar=False, enxuto=True)
 
     # ---------------- Contato ----------------
-    pagina("contato.html", "Contato | Alma", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
+    pagina("contato.html", "Contato | Alma, São Caetano do Sul", "Endereço, WhatsApp e e-mail do Alma Centro de Estudos Visuais, em São Caetano do Sul.",
       '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Contato</h1>
   <p>O Alma fica em São Caetano do Sul, no ABC Paulista. O atendimento acontece de segunda a sábado, e a visita ao atelier pode ser agendada por WhatsApp ou e-mail.</p></section>
 <section class="contatos-sec wrap">
@@ -763,7 +769,7 @@ def build():
   <hr class="filete">
 </section>
 <section class="secao wrap">
-  ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser enviadas por e-mail ou WhatsApp.</p>",
+  ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada e curadoria de material para turmas podem ser enviadas por e-mail ou WhatsApp.</p>",
       '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>WhatsApp <span class="seta">↗︎</span></a></div>') + '''
 </section>''', enxuto=True)
 
@@ -790,7 +796,7 @@ def build():
     TERMOS = [
       ("1. Sobre estes termos", "<p>Estes termos valem para o site almaestudosvisuais.com.br e para as aulas do Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28, Rua São Paulo, 864, São Caetano do Sul – SP. Ao agendar uma aula experimental ou se matricular, você concorda com eles. As compras na loja Alma Materiais Artísticos seguem os termos próprios da loja.</p>"),
       ("2. Aula experimental", "<p>A aula experimental é gratuita e não cria compromisso de matrícula. Depois do pedido feito pelo site, combinamos o dia pelo WhatsApp. Na aula, você trabalha junto ao grupo, conhece o espaço e o modo como estudamos, e conversamos sobre as aulas, o seu repertório e o que pretende estudar.</p><p>Se não puder comparecer no dia combinado, avise pelo WhatsApp para remarcarmos.</p>"),
-      ("3. Matrícula e aulas", "<p>Quem decide continuar escolhe a frequência semanal, de uma a três aulas por semana, e os dias fixos de aula, de acordo com as vagas disponíveis. Cada aula dura 3 horas, e as turmas acontecem à tarde e à noite.</p><p>O atelier funciona como um grupo único, com acompanhamento individual. Todos começam pelo currículo básico de Desenho e Plástica e, depois, cada aluno escolhe o material em que vai se aprofundar.</p><p>O acompanhamento da agenda, das faltas e das reposições é feito pelo app do aluno.</p>"),
+      ("3. Matrícula e aulas", "<p>Quem decide continuar escolhe a frequência, de uma a três aulas por semana ou um pacote de aulas no mês, e os dias fixos de aula, de acordo com as vagas disponíveis. Cada aula dura 3 horas, e as turmas acontecem à tarde e à noite.</p><p>O atelier funciona como um grupo único, com acompanhamento individual. Todos começam pelo currículo básico de Desenho e Plástica e, depois, cada aluno escolhe o material em que vai se aprofundar.</p><p>O acompanhamento da agenda, das faltas e das reposições é feito pelo app do aluno.</p>"),
       ("4. Mensalidade e pagamento", "<p>O valor da mensalidade corresponde à frequência escolhida e é apresentado na aula experimental. A mensalidade vence todo mês no dia escolhido pelo aluno, entre os dias 1 e 28, e é paga pelas formas indicadas no app ou combinadas com o atelier.</p><p>Se houver atraso, entramos em contato para conversar e encontrar a melhor solução. Não cobramos multa nem juros.</p>"),
       ("5. Mudanças de frequência, dias e vencimento", "<p>Mudanças de frequência, de dias de aula ou de data de vencimento são pedidas pelo app e passam a valer depois de aprovadas pela direção. Mudanças de dias dependem de vaga no atelier.</p>"),
       ("6. Faltas e reposições", "<p>A aula pode ser desmarcada pelo app com pelo menos 1 hora de antecedência. Cada falta desmarcada vira uma reposição, que pode ser usada em qualquer dia com vaga no atelier. É possível acumular até 8 reposições.</p><p>As reposições valem enquanto a matrícula estiver ativa e não substituem a mensalidade. Faltas sem aviso prévio não geram reposição.</p>"),
