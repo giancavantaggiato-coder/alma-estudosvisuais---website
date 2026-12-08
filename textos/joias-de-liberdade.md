@@ -127,7 +127,7 @@ Cada uma dessas peças reúne o trabalho de quem a fez, o ganho de quem a compro
 <p id="nota-6"><a href="#ref-6">6</a>. MOURÃO, Tadeu. “Acima de tudo, as Mães: tradições artísticas e cosmológicas negras nas pencas de balangandãs”. <em>MODOS: Revista de História da Arte</em>, Campinas, v. 6, n. 1, 2022, p. 250; TEIXEIRA, op. cit., p. 15.</p>
 <p id="nota-7"><a href="#ref-7">7</a>. CONDURU, op. cit., p. 33; TEIXEIRA, op. cit., p. 30.</p>
 <p id="nota-8"><a href="#ref-8">8</a>. TEIXEIRA, op. cit., p. 15–16, com base em Luiz Mott.</p>
-<p id="nota-9"><a href="#ref-9">9</a>. “Cotação do ouro hoje”, meltvalue.com, 25 nov. 2026. Cálculo com o grama do ouro 24 quilates a R$ 669,46, sem considerar o feitio das peças.</p>
+<p id="nota-9"><a href="#ref-9">9</a>. “Cotação do ouro hoje”, meltvalue.com, nov. 2026. Cálculo com o grama do ouro 24 quilates a R$ 669,46, sem considerar o feitio das peças.</p>
 <p id="nota-10"><a href="#ref-10">10</a>. TEIXEIRA, op. cit., p. 17–18, com base em Pierre Verger; CONDURU, op. cit., p. 33.</p>
 <p id="nota-11"><a href="#ref-11">11</a>. “Festa de Nossa Senhora da Boa Morte celebra luta pela liberdade”. <em>Brasil de Fato</em>, 15 ago. 2019; TEIXEIRA, op. cit., p. 18, nota 6.</p>
 <p id="nota-12"><a href="#ref-12">12</a>. CONDURU, op. cit., p. 33.</p>

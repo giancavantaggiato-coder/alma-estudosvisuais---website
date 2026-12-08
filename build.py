@@ -253,10 +253,6 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-  {"slug": "joias-de-liberdade", "img": "capa-joias-penca.jpg", "tag": "História da Arte",
-   "data": "2026-12-03", "data_txt": "3 dez 2026",
-   "titulo": "Joias de liberdade", "subtitulo": "O ouro e a prata das mulheres negras da Bahia",
-   "resumo": "As “joias de crioula”, usadas por mulheres negras na Bahia dos séculos XVIII e XIX, entre o ganho nas ruas, a compra da alforria, a ourivesaria negra e as tradições africanas que sobrevivem na penca de balangandãs."},
   {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.jpg", "tag": "História da Arte",
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "A necessidade, única senhora da Arte", "subtitulo": "Otto Wagner e a invenção da arquitetura moderna em Viena",
@@ -289,7 +285,7 @@ TEXTOS = [
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Pintura como estrutura", "subtitulo": "Margit Staber e o que sustenta uma pintura",
    "resumo": "A partir de um ensaio da série Vision + Value, de Gyorgy Kepes, o que é a estrutura de uma pintura, da perspectiva renascentista a Klee, Mondrian e Max Bill, e por que direção, peso, ritmo e tensão são as qualidades com que descrevemos qualquer obra."},
-  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/%27Awakening_Slave%27_by_Michelangelo_-_JBU_02.jpg?width=1600", "tag": "Teoria da Arte",
+  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Courbet_-_L%27Atelier_du_peintre%2C_Entre_1854_et_1855%2C_RF_2257.jpg?width=2000", "tag": "Teoria da Arte",
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Fazer, conhecer, exprimir", "subtitulo": "Luigi Pareyson e as três definições da Arte",
    "resumo": "Para Luigi Pareyson, as definições de Arte se reduzem a três, o fazer, o conhecer e o exprimir. Como ele examina cada uma e por que sua resposta, a formatividade, parte do trabalho de dar forma."},
@@ -305,6 +301,10 @@ TEXTOS = [
    "data": "2026-11-16", "data_txt": "16 nov 2026",
    "titulo": "A base da pintura", "subtitulo": "Grisalha, verdaccio e cor morta na pintura clássica",
    "resumo": "Das Virtudes de Giotto à cor morta de Rembrandt, como os pintores construíam a base da obra em Valor antes das cores definitivas, e o que era de fato o verdaccio."},
+  {"slug": "joias-de-liberdade", "img": "capa-joias-penca.jpg", "tag": "História da Arte",
+   "data": "2026-11-15", "data_txt": "15 nov 2026",
+   "titulo": "Joias de liberdade", "subtitulo": "O ouro e a prata das mulheres negras da Bahia",
+   "resumo": "As “joias de crioula”, usadas por mulheres negras na Bahia dos séculos XVIII e XIX, entre o ganho nas ruas, a compra da alforria, a ourivesaria negra e as tradições africanas que sobrevivem na penca de balangandãs."},
   {"slug": "hegel-fim-da-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Jan_Vermeer_-_The_Art_of_Painting_-_Google_Art_Project.jpg?width=1600", "tag": "Teoria da Arte",
    "data": "2026-11-15", "data_txt": "15 nov 2026",
    "titulo": "Hegel e o fim da Arte", "subtitulo": "O que significa dizer que a Arte é, para nós, algo do passado",
