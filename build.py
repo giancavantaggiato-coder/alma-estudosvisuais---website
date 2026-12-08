@@ -253,6 +253,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "nietzsche-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Exekias_Dionysos_Staatliche_Antikensammlungen_2044.jpg?width=1600", "tag": "Teoria da Arte",
+   "data": "2026-12-08", "data_txt": "8 dez 2026",
+   "titulo": "Nietzsche e a Arte", "subtitulo": "O apolíneo, o dionisíaco e a Arte como o grande estimulante da vida",
+   "resumo": "Do Nascimento da tragédia ao Crepúsculo dos ídolos, como Nietzsche pensou a Arte a partir de duas forças, o apolíneo e o dionisíaco, e por que a considerou uma das forças que tornam a vida possível."},
   {"slug": "bacon-e-a-fotografia", "img": "https://media.tate.org.uk/art/images/work/T/T00/T00226_10.jpg", "capa": "capa-bacon-vangogh", "tag": "História da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Francis Bacon e a fotografia", "subtitulo": "Muybridge, Eisenstein, Velázquez em reprodução e as fotos de jornal que o pintor transformou em pintura",
