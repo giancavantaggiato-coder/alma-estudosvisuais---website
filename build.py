@@ -20,7 +20,7 @@ MENU = [("nossas-aulas.html", "Nossas aulas"), ("sobre.html", "Sobre nós"), ("b
 def nav(atual, solida=False):
     itens = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == atual else ""}>{t}</a>' for h, t in MENU) + f'<a href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a>'
-    gav = "".join(f'<a href="{h}">{t}</a>' for h, t in MENU) + f'<a href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a>'
+    gav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == atual else ""}>{t}</a>' for h, t in MENU) + f'<a href="{LOJA}" target="_blank" rel="noopener">Loja <span class="seta">↗︎</span></a>'
     return f'''<header class="nav wrap{' solida' if solida else ''}">
   <div class="esq">
     <a class="marca" href="index.html" aria-label="Alma, página inicial">{LOGO}</a>
@@ -155,8 +155,9 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 <link rel="stylesheet" href="style.css?v={_v("style.css")}">
 </head>
 <body{(' class="' + ' '.join(c for c in (("enxuto" if enxuto else ""), ("inicio" if arquivo == "index.html" else "")) if c) + '"') if (enxuto or arquivo == "index.html") else ''}>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 {nav(atual or arquivo, solida)}
-<main>
+<main id="conteudo" tabindex="-1">
 {corpo}
 {(fim or COMECAR) if comecar else ''}
 </main>
@@ -170,7 +171,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
     doc = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: f'href="./{m.group(1) or ""}"', doc)
     doc = re.sub(r'href="([a-z0-9-]+)\.html', r'href="\1', doc)
     # Sem viúvas: a última palavra de cada parágrafo fica presa à anterior
-    doc = re.sub(r'(?<=[^\s>]) ([^\s<]{1,16})(</p>|</dd>)', r'&nbsp;\1\2', doc)
+    doc = re.sub(r'(?<=[^\s>]) ([^\s<>"=]{1,16})(</p>|</dd>)', r'&nbsp;\1\2', doc)
     open(os.path.join(SAIDA, arquivo), "w").write(doc)
 
 def itens(lista, numerar=False):

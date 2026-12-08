@@ -71,21 +71,27 @@
       var tipo = f.dataset.form, aviso = f.querySelector('.aviso') || f.parentNode.querySelector('.aviso');
       var d = { tipo: tipo, pagina: location.pathname };
       new FormData(f).forEach(function (v, k) { v = String(v).trim(); if (!v) return; d[k] = d[k] ? d[k] + ', ' + v : v; });
-      if (tipo === 'candidatura' && !d.nome) return dizer(aviso, 'Preencha o seu nome.');
-      if (d.email !== undefined && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return dizer(aviso, 'Confira o e-mail.');
-      if (tipo === 'candidatura' && (d.whatsapp || '').replace(/\D/g, '').length < 11) return dizer(aviso, 'Confira o WhatsApp com DDD, no formato 011 9.0000.0000.');
+      f.querySelectorAll('[aria-invalid]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+      function errado(nome, msg) {
+        var campo = f.querySelector('[name="' + nome + '"]');
+        if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); campo.addEventListener('input', function () { campo.removeAttribute('aria-invalid'); }, { once: true }); }
+        dizer(aviso, msg);
+      }
+      if (tipo === 'candidatura' && !d.nome) return errado('nome', 'Preencha o seu nome.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') && f.querySelector('[name="email"]')) return errado('email', d.email ? 'Confira o e-mail.' : 'Preencha o seu e-mail.');
+      if (tipo === 'candidatura' && (d.whatsapp || '').replace(/\D/g, '').length < 11) return errado('whatsapp', 'Confira o WhatsApp com DDD, no formato 011 9.0000.0000.');
       // Escolhas e interesses vão juntos no campo de mensagem
       var linhas = [];
       Object.keys(ROTULOS).forEach(function (k) { if (d[k]) { linhas.push(ROTULOS[k] + ': ' + d[k]); delete d[k]; } });
       if (linhas.length) d.mensagem = linhas.join('\n') + (d.mensagem ? '\n' + d.mensagem : '');
-      var b = f.querySelector('button[type=submit]'); b.disabled = true;
+      var b = f.querySelector('button[type=submit]'), rot = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; dizer(aviso, '');
       enviar(d).then(function () {
         if (tipo === 'candidatura') copiarPorEmail(d);
         window.almaConversao && almaConversao(tipo);
         f.reset(); prepararTel(); dizer(aviso, OK[tipo]);
       })
         .catch(function () { dizer(aviso, 'Não foi possível enviar agora. Chame no WhatsApp (11) 99319-6228 ou escreva para contato@almaestudosvisuais.com.br.'); })
-        .finally(function () { b.disabled = false; });
+        .finally(function () { b.disabled = false; b.textContent = rot; });
     });
   });
 
