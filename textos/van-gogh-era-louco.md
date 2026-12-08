@@ -83,7 +83,7 @@ O artigo de Aurier também não o convenceu. Van Gogh escreveu a Theo que aquele
 
 A ideia de um artista que cria sem saber o que faz, levado por uma força maior do que ele, é antiga e ganhou força no Romantismo. Hegel já discordava dela. Para ele, é um disparate acreditar que o verdadeiro artista não sabe o que faz, porque sem ponderação e escolha ninguém consegue dominar o conteúdo a que precisa dar forma.<sup class="nota-ref"><a href="#nota-18" id="ref-18">18</a></sup> A vida de Van Gogh se presta bem a esse mito. Ele foi pobre e solitário, adoeceu, morreu cedo e só foi reconhecido depois.
 
-Van Gogh sofreu de fato, e muito. Mas o Museu Van Gogh conclui que a obra não deve ser vista como produto da doença, e sim como algo que ele conseguiu fazer apesar dela.<sup class="nota-ref"><a href="#nota-19" id="ref-19">19</a></sup> Ela veio das cópias de Bargue e de Millet, do estudo da cor de Delacroix e da observação diária da paisagem, sustentadas por uma disciplina que ele manteve até o fim, mesmo dentro de um asilo. Quando se atribui essa obra à loucura, perde-se de vista o pintor que aprendeu, devagar, a dar Forma ao que via.
+Van Gogh sofreu de fato, e muito. Mas o Museu Van Gogh conclui que a obra não deve ser vista como produto da doença, e sim como algo que ele conseguiu fazer apesar dela.<sup class="nota-ref"><a href="#nota-19" id="ref-19">19</a></sup> Ela veio das cópias de Bargue e de Millet, do estudo da cor de Delacroix e da observação diária da paisagem, sustentadas por uma disciplina que ele manteve até o fim, mesmo dentro de um asilo. Quando se atribui essa obra à loucura, perde-se de vista o pintor que aprendeu a dar Forma ao que via.
 
 
 ## Referências
