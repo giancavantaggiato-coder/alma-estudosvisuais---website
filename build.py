@@ -491,7 +491,7 @@ def minutos(x):
         _MIN[x["slug"]] = tempo_leitura(open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read())
     return _MIN[x["slug"]]
 
-def card_post(x, extra="", data=True):
+def card_post(x, extra="", data=False):
     # Cartão de texto: tema, data e tempo de leitura numa linha só; título; resumo em até três linhas
     quando = f'<time datetime="{x["data"]}">{x["data_txt"]}</time>' if data else ""
     return (f'<a class="post rev{extra}" href="{x["slug"]}.html" data-tag="{x["tag"]}">'
@@ -715,8 +715,8 @@ def build():
     {corpo_md}
     <aside class="artigo-chamada" id="newsletter-texto" aria-labelledby="news-t">
       <p class="artigo-chamada__rot">Newsletter</p>
-      <h2 class="artigo-chamada__tit" id="news-t">Receba o próximo texto</h2>
-      <p class="artigo-chamada__txt">Percepção, técnica e História da Arte, a partir do que estudamos no atelier. Cada texto novo chega ao seu e-mail no dia em que é publicado, junto com os avisos de workshops.*</p>
+      <h2 class="artigo-chamada__tit" id="news-t">Os textos do mês no seu e-mail</h2>
+      <p class="artigo-chamada__txt">Uma vez por mês, a newsletter do Alma reúne os textos publicados no blog — percepção, técnica e História da Arte, a partir do que estudamos no atelier — e os avisos de workshops.*</p>
       <form class="chamada-form" data-form="novidades" novalidate>
         <input type="hidden" name="interesse" value="Blog">
         <label class="sr" for="news-email">E-mail</label>
