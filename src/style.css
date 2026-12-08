@@ -859,3 +859,6 @@ body.nav-espaco{padding-top:73px}
 @media (prefers-reduced-motion:reduce){.nav.fixa{transition:none}}
 
 .nav.fixa.sem-anim{transition:none}
+
+.figura.par .par__imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+@media (max-width:640px){.figura.par .par__imgs{grid-template-columns:1fr}}
