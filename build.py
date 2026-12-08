@@ -293,7 +293,7 @@ TEXTOS = [
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Pintura como estrutura", "subtitulo": "Margit Staber e o que sustenta uma pintura",
    "resumo": "A partir de um ensaio da série Vision + Value, de Gyorgy Kepes, o que é a estrutura de uma pintura, da perspectiva renascentista a Klee, Mondrian e Max Bill, e por que direção, peso, ritmo e tensão são as qualidades com que descrevemos qualquer obra."},
-  {"slug": "o-que-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Prisoner%2C_called_Bearded_Slave_%28Schiavo_barbuto%29%2C_Galleria_dell%27Accademia%2C_Florence_%2826651357276%29.jpg?width=2000", "capa": "capa-barbudo", "tag": "Teoria da Arte",
+  {"slug": "fazer-conhecer-exprimir", "img": "capa-atlas-prisioneiro.jpg", "tag": "Teoria da Arte",
    "data": "2026-11-30", "data_txt": "30 nov 2026",
    "titulo": "Fazer, conhecer, exprimir", "subtitulo": "Luigi Pareyson e as três definições da Arte",
    "resumo": "Para Luigi Pareyson, as definições de Arte se reduzem a três, o fazer, o conhecer e o exprimir. Como ele examina cada uma e por que sua resposta, a formatividade, parte do trabalho de dar forma."},
@@ -880,6 +880,14 @@ def build():
         f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>")
     with open(os.path.join(SAIDA, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # Endereços antigos que mudaram de nome: a página velha redireciona para a nova
+    REDIRECIONAR = {"o-que-e-a-arte": "fazer-conhecer-exprimir"}
+    for velho, novo in REDIRECIONAR.items():
+        with open(os.path.join(SAIDA, velho + ".html"), "w", encoding="utf-8") as f:
+            f.write(f'<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando</title>'
+                    f'<link rel="canonical" href="{SITE}/{novo}"><meta name="robots" content="noindex">'
+                    f'<meta http-equiv="refresh" content="0; url={novo}"></head>'
+                    f'<body><a href="{novo}">Continuar para o texto</a><script>location.replace("{novo}"+location.hash)</script></body></html>')
 
     print("ok:", sorted(os.listdir(SAIDA)))
 
