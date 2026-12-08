@@ -808,6 +808,11 @@ def build():
   <p>Como funcionam as aulas do atelier e o uso deste site. Versão em vigor desde 7 de dezembro de 2026.</p></section>
 ''' + ('<section class="secao wrap doc"><div class="doc__corpo">' + "".join(f'<div class="doc__sec"><h2 class="doc__tit">{t}</h2><div class="corpo">{x}</div></div>' for t, x in TERMOS) + '</div></section>'), comecar=False, enxuto=True)
 
+    pagina("404.html", "Página não encontrada | Alma", "Página não encontrada.",
+      '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Página não encontrada</h1>
+      <p>O endereço pode ter mudado ou não existir mais.</p>
+      <div class="botoes" style="justify-content:center;margin-top:24px"><a class="btn btn-claro" href="/">Ir para o início</a><a class="btn" href="/blog">Ver o blog</a></div></section>''', comecar=False, enxuto=True)
+
     # Endereços antigos que mudaram: redireciona para o novo
     for velho, novo in {"a-cor-das-estatuas": "a-cor-das-esculturas"}.items():
         with open(os.path.join(SAIDA, velho + ".html"), "w", encoding="utf-8") as f:
@@ -815,6 +820,25 @@ def build():
                     f'<link rel="canonical" href="https://almaestudosvisuais.com.br/{novo}">'
                     f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/{novo}">'
                     f'</head><body><a href="/{novo}">Continuar</a></body></html>')
+
+    # 404 servido em qualquer caminho: caminhos relativos partem da raiz
+    p404 = os.path.join(SAIDA, "404.html")
+    t404 = open(p404, encoding="utf-8").read().replace("<head>", '<head><base href="/">', 1)
+    open(p404, "w", encoding="utf-8").write(t404)
+    # Sitemap e robots para os buscadores
+    import datetime
+    hoje = datetime.date.today().isoformat()
+    urls = []
+    for nome in sorted(os.listdir(SAIDA)):
+        if not nome.endswith(".html") or nome == "404.html": continue
+        txt = open(os.path.join(SAIDA, nome), encoding="utf-8").read()
+        if 'content="noindex"' in txt: continue
+        caminho = "" if nome == "index.html" else nome[:-5]
+        urls.append(f"<url><loc>{SITE}/{caminho}</loc><lastmod>{hoje}</lastmod></url>")
+    with open(os.path.join(SAIDA, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>")
+    with open(os.path.join(SAIDA, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
     print("ok:", sorted(os.listdir(SAIDA)))
 
