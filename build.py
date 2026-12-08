@@ -253,6 +253,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "desenhar-e-dom", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Michiel_Sweerts_-_De_tekenles_%281660%29.jpg?width=2000", "tag": "Mitos da Arte",
+   "data": "2026-12-08", "data_txt": "8 dez 2026",
+   "titulo": "Desenhar é dom ou se aprende?", "subtitulo": "O que os mestres, os tratados e as pesquisas dizem sobre talento e aprendizado",
+   "resumo": "Da oficina de Cennini às cópias de Leonardo e Michelangelo e às pesquisas recentes sobre o aprendizado do desenho, por que a ideia de que quem não nasceu sabendo não aprende a desenhar não se sustenta."},
   {"slug": "van-gogh-era-louco", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg?width=2000", "tag": "Mitos da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Van Gogh era louco?", "subtitulo": "O que as cartas, os médicos e as pinturas dizem sobre o pintor e a sua doença",
