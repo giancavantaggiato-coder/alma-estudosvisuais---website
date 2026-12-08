@@ -85,7 +85,7 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
 </section>'''
 
 INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
-        ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições"), ("privacidade.html", "Privacidade")]
+        ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), ("termos.html", "Termos e Condições"), ("privacidade.html", "Privacidade")]
 def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
 RODAPE = f'''{ACOMPANHE}
@@ -781,6 +781,23 @@ def build():
       '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Política de privacidade</h1>
   <p>Como tratamos os dados que você envia pelo site. Última atualização em dezembro de 2026.</p></section>
 ''' + "".join(f'<section class="secao wrap priv-sec">{intro(t, x)}</section>' for t, x in PRIV), comecar=False, enxuto=True)
+
+
+    # ---------------- Termos e condições (do atelier, diferentes dos da loja) ----------------
+    TERMOS = [
+      ("Sobre estes termos", "<p>Estes termos valem para o site almaestudosvisuais.com.br e para as aulas do Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28, Rua São Paulo, 864, São Caetano do Sul – SP. As compras na loja Alma Materiais Artísticos seguem os termos próprios da loja.</p>"),
+      ("Aula experimental", "<p>O ingresso começa por uma aula experimental, agendada pelo WhatsApp a partir do pedido feito no site. Nela a pessoa participa de uma aula regular com o grupo e conhece o modo de trabalho do atelier. A aula experimental não cria nenhum compromisso de matrícula.</p>"),
+      ("Matrícula e mensalidade", "<p>Depois da aula experimental, quem decide continuar escolhe a frequência semanal e os dias fixos de aula. A mensalidade corresponde à frequência escolhida e vence todo mês no dia definido pelo aluno, entre os dias 1 e 28. Mudanças de frequência, de dias ou de vencimento são pedidas pelo app do aluno e passam a valer depois de aprovadas pela direção.</p><p>Os materiais não estão incluídos na mensalidade.</p>"),
+      ("Faltas e reposições", "<p>A aula pode ser desmarcada pelo app com pelo menos 1 hora de antecedência. A falta desmarcada vira uma reposição, que pode ser usada em qualquer dia com vaga no atelier. É possível acumular até 8 reposições.</p><p>As reposições valem enquanto a matrícula estiver ativa e não substituem a mensalidade. Se o aluno pausar a matrícula, o saldo de reposições não é mantido na volta.</p>"),
+      ("Convivência no atelier", "<p>O atelier é um espaço de trabalho compartilhado. Pedimos cuidado com os materiais, os cavaletes e o trabalho dos colegas, e que cada aluno deixe seu lugar organizado ao fim da aula.</p>"),
+      ("Imagens e obras", "<p>Os trabalhos produzidos pelos alunos pertencem a eles. O Alma só publica fotos de alunos ou de seus trabalhos com autorização.</p><p>Os textos do blog são do Alma e podem ser citados com indicação da fonte. As obras reproduzidas nos textos pertencem aos seus autores e acervos, e são usadas para fins de estudo e comentário.</p>"),
+      ("Privacidade", "<p>O tratamento dos dados pessoais enviados pelo site está descrito na <a href=\"privacidade.html\">Política de privacidade</a>.</p>"),
+      ("Alterações e contato", "<p>Estes termos podem ser atualizados, e a data da última versão fica no topo da página. Dúvidas podem ser enviadas para <a href=\"mailto:contato@almaestudosvisuais.com.br\">contato@almaestudosvisuais.com.br</a> ou pelo WhatsApp (11) 99319-6228.</p>"),
+    ]
+    pagina("termos.html", "Termos e condições | Alma", "Termos e condições do site e das aulas do Alma Centro de Estudos Visuais.",
+      '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Termos e condições</h1>
+  <p>Regras do site e das aulas do atelier. Última atualização em dezembro de 2026.</p></section>
+''' + "".join(f'<section class="secao wrap priv-sec">{intro(t, x)}</section>' for t, x in TERMOS), comecar=False, enxuto=True)
 
     # Endereços antigos que mudaram: redireciona para o novo
     for velho, novo in {"a-cor-das-estatuas": "a-cor-das-esculturas"}.items():
