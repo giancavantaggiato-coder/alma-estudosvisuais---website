@@ -810,3 +810,7 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
 }
 @media (prefers-reduced-motion:reduce){body.inicio .barra-cta{transition:none}}
 @media (max-width:989px){.hero__txt{grid-column:1 / -1}}
+/* Celular: o agendamento fica com a barra fixa; nas seções, sai o botão "Agendar aula" repetido (o do topo do Início permanece) */
+@media (max-width:759px){
+  main a.btn[href="faca-parte"]:not(.hero a),main a.btn[href="faca-parte.html"]:not(.hero a){display:none}
+}
