@@ -514,13 +514,13 @@ def build():
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
     <div class="hero__txt"><h1 class="t1">Da ideia à Forma.<br>No seu ritmo.</h1>
-    <p class="hero__sub">Atelier-escola de Artes Visuais<br>em São Caetano do Sul.</p></div>
+    <p class="hero__sub">Atelier-escola de Artes Visuais<br>em São Caetano do Sul</p></div>
     <div class="botoes"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn" href="nossas-aulas.html">Nossas aulas</a></div>
   </div>
 </section>
 <section class="faixa wrap">
   <div class="lin">
-    <div class="txt rev"><h2 class="t2">Diferentes frentes, um pensamento.</h2>
+    <div class="txt rev"><h2 class="t2">Diferentes frentes, um pensamento</h2>
       <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística, e cada uma de suas frentes parte dessa mesma prática. O Atelier reúne adultos em formação contínua. A loja Alma Materiais Artísticos oferece os materiais que usamos no dia a dia. Os Workshops, em preparação, vão abrir o atelier ao público.</p></div>
     <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre nós</a></div>
   </div>
