@@ -716,7 +716,7 @@ def build():
     <aside class="artigo-chamada" id="newsletter-texto" aria-labelledby="news-t">
       <p class="artigo-chamada__rot">Newsletter</p>
       <h2 class="artigo-chamada__tit" id="news-t">Receba nossos textos todo mês</h2>
-      <p class="artigo-chamada__txt">Uma vez por mês, os textos novos do blog e as próximas atividades do Alma no seu e-mail.*</p>
+      <p class="artigo-chamada__txt">Uma vez por mês, os textos novos do blog e as próximas atividades do Alma no seu e-mail.</p>
       <form class="chamada-form" data-form="novidades" novalidate>
         <input type="hidden" name="interesse" value="Blog">
         <label class="sr" for="news-email">E-mail</label>
