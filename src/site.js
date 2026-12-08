@@ -126,21 +126,21 @@
   if (posts.length && cont && vazio) {
     var tag = null;
     function sem(t) { return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-    var LIM = 10, lim = LIM, mais = document.querySelector('.mais-posts button'), grade = document.querySelector('.posts');
+    var LIM = 12, lim = LIM, mais = document.querySelector('.mais-posts button'), grade = document.querySelector('.posts');
     function filtrar() {
       var termo = sem(q ? q.value.trim() : ''), n = 0, filtrando = tag || termo, vis = 0;
       grade && grade.classList.toggle('filtrando', !!filtrando);
-      var dq = document.querySelector('.destaque-sec'); if (dq) dq.hidden = !!filtrando;
+      var ls = document.querySelector('.lidos-sec'); if (ls && ls.dataset.pronta) ls.hidden = !!filtrando;
       posts.forEach(function (p) {
         var ok = (!tag || p.dataset.tag === tag) && (!termo || sem(p.textContent).indexOf(termo) >= 0);
-        if (!filtrando && p.classList.contains('post--destaque')) { p.hidden = true; return; }
         if (ok) n++;
         var mostra = ok && (filtrando || vis < lim);
         if (mostra) vis++;
         p.hidden = !mostra; if (mostra) p.classList.add('on');
       });
       if (mais) mais.hidden = !!filtrando || n <= lim;
-      cont.textContent = filtrando ? n + (n === 1 ? ' texto encontrado' : ' textos encontrados') : cont.dataset.total + (cont.dataset.total === '1' ? ' texto publicado' : ' textos publicados');
+      cont.textContent = filtrando ? n + (n === 1 ? ' texto encontrado' : ' textos encontrados') : cont.dataset.total + (cont.dataset.total === '1' ? ' texto publicado' : ' textos publicados') + ', do mais recente ao mais antigo';
+      var tt = document.getElementById('todos-t'); if (tt) tt.textContent = filtrando ? 'Resultados' : 'Todos os textos';
       vazio.hidden = n > 0;
     }
     document.querySelectorAll('.tags button').forEach(function (b) {
@@ -153,6 +153,28 @@
     q && q.addEventListener('input', filtrar);
     mais && mais.addEventListener('click', function () { lim += LIM; filtrar(); });
     filtrar();
+  }
+
+  // Blog: "Mais lidos do mês" (pessoas diferentes que abriram cada texto nos últimos 30 dias, pela medição própria).
+  // A faixa só aparece com pelo menos quatro textos lidos; antes disso a página abre direto em "Todos os textos".
+  var lista = document.querySelector('.lidos'), dados = document.getElementById('blog-dados'), secLidos = document.querySelector('.lidos-sec');
+  if (C.medir && C.url && lista && dados && secLidos) {
+    var D = JSON.parse(dados.textContent);
+    fetch(C.url + '/rest/v1/rpc/mais_vistos', {
+      method: 'POST', headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_site: 'estudosvisuais', p_dias: 30, p_n: 4 })
+    }).then(function (r) { return r.ok ? r.json() : []; }).then(function (r) {
+      r = (r || []).filter(function (x) { return D[x.conteudo]; });
+      if (r.length < 4) return;
+      lista.innerHTML = r.map(function (x) {
+        var d = D[x.conteudo];
+        return '<li><a class="lido" href="' + x.conteudo + '.html"><div class="foto' + (d.k ? ' ' + d.k : '') + '"><img src="' + d.i + '" alt="" loading="lazy"></div>' +
+          '<div class="lido__txt"><span class="cat">' + d.c + '</span><h3 class="t3">' + d.t + '</h3></div></a></li>';
+      }).join('');
+      var q2 = document.getElementById('q'), on = document.querySelector('.tags [aria-pressed="true"]');
+      secLidos.hidden = !!((q2 && q2.value.trim()) || on);
+      secLidos.dataset.pronta = '1';
+    }).catch(function () {});
   }
 })();
 
@@ -248,4 +270,67 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
     else if (acum > 24) nav.classList.remove('on');
   }
   window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive: true });
+})();
+
+// Medição própria do site (Supabase, tabela site_eventos): visualizações, cliques e leituras completas.
+// Sem dado pessoal: a sessão é um código aleatório que vale só enquanto a aba estiver aberta.
+(function () {
+  var C = window.ALMA_CONFIG || {};
+  if (!C.medir || !C.url) return;
+  function sessao() {
+    try { var s = sessionStorage.getItem('alma_s'); if (!s) { s = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem('alma_s', s); } return s; } catch (e) { return null; }
+  }
+  var w = window.innerWidth, aparelho = w < 750 ? 'celular' : (w < 990 ? 'tablet' : 'desktop');
+  var pagina = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+  var origem = null; try { if (document.referrer) { var u = new URL(document.referrer); if (u.host !== location.host) origem = u.host.replace(/^www\./, ''); } } catch (e) {}
+  var campanha = null; try { campanha = new URLSearchParams(location.search).get('utm_campaign'); } catch (e) {}
+  var art = document.querySelector('article[data-leitura]'), conteudo = art ? art.dataset.leitura : null;
+  function enviar(ev) {
+    ev.site = 'estudosvisuais'; ev.pagina = pagina; ev.sessao = sessao(); ev.aparelho = aparelho; ev.origem = origem; ev.campanha = campanha;
+    if (ev.conteudo === undefined) ev.conteudo = conteudo;
+    try {
+      fetch(C.url + '/rest/v1/rpc/registrar_evento', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p: ev })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  enviar({ tipo: 'visualizacao' });
+
+  // Leitura completa: a pessoa chegou ao fim do texto (a chamada para a aula, logo depois do último parágrafo)
+  if (art && 'IntersectionObserver' in window) {
+    var fim = art.querySelector('.artigo-chamada'), feito = false;
+    if (fim) {
+      var io = new IntersectionObserver(function (es) {
+        if (!feito && es.some(function (e) { return e.isIntersecting; })) { feito = true; io.disconnect(); enviar({ tipo: 'leitura' }); }
+      });
+      io.observe(fim);
+    }
+  }
+
+  // Cliques em links e botões: onde (seção), o quê (texto do botão) e para onde (endereço)
+  function nomeSecao(el) {
+    var s = el.closest('section,header,footer,nav,aside,article,form,[id]');
+    if (!s) return null;
+    if (s.id) return s.id;
+    var c = (s.getAttribute('class') || '').split(/\s+/).filter(function (x) { return x && x !== 'wrap' && x !== 'secao' && x !== 'rev' && x !== 'on'; })[0];
+    return c || s.tagName.toLowerCase();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a,button,summary');
+    if (!a) return;
+    var rot = (a.getAttribute('aria-label') || a.querySelector('h3') && a.querySelector('h3').textContent || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var alvo = a.getAttribute('href') || (a.dataset && a.dataset.tag ? 'tema: ' + a.dataset.tag : (a.type === 'submit' ? 'envio de formulário' : a.tagName.toLowerCase()));
+    var dest = null, m = /^([a-z0-9-]+)(\.html)?$/.exec(a.getAttribute('href') || '');
+    if (m && (a.classList.contains('post') || a.classList.contains('lido'))) dest = m[1];
+    enviar({ tipo: 'clique', rotulo: rot || null, alvo: alvo, secao: nomeSecao(a), conteudo: dest || conteudo });
+  }, true);
+
+  // Busca do blog: o termo procurado (depois de uma pausa na digitação), para saber o que as pessoas procuram
+  var q = document.getElementById('q'), t = null;
+  if (q) q.addEventListener('input', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { var v = q.value.trim(); if (v.length >= 3) enviar({ tipo: 'clique', secao: 'busca', rotulo: v.slice(0, 60), alvo: 'busca' }); }, 1500);
+  });
 })();

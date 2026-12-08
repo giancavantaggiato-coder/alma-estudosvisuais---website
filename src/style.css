@@ -667,24 +667,47 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .mapa-abrir a{text-underline-offset:4px}
 @media (max-width:749px){ .mapa-bloco{min-height:320px} }
 
-/* Blog: texto mais recente em destaque (foto larga, e abaixo o título à esquerda e o resumo à direita,
-   na mesma grade das seções do site) e "carregar mais" */
-.destaque{display:block;text-decoration:none}
-.destaque__foto{aspect-ratio:4/3;overflow:hidden;background:var(--claro2)}
-.destaque__foto img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
-.destaque:hover .destaque__foto img{opacity:.9}
-.destaque__txt{margin-top:24px;row-gap:16px}
-.destaque__meta{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:.75rem;line-height:1.4;color:var(--texto-card)}
-.destaque__meta .pill{font-size:.6875rem;line-height:1.3;padding:4px 8px;background:var(--claro2);border-radius:2px;color:var(--preto)}
-.destaque .t2{text-wrap:balance}
-.destaque .corpo{max-width:60ch}
-.destaque__ler{display:inline-block;margin-top:16px;font-size:.875rem;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.destaque__filete{margin-top:var(--r)}
-.destaque-sec{padding-bottom:0}
+/* ---------- Blog: página de listagem ----------
+   Ordem: busca e temas (abertura escura) > Mais lidos do mês (só com dados reais) > Todos os textos.
+   Títulos de seção centralizados, como o restante da página; as grades ficam na grade do site. */
+.blog-abertura{padding-bottom:var(--r)}
+.sec-tit{text-align:center}
+.lidos-sec{padding-top:var(--r);padding-bottom:0}
+.lidos-sec[hidden]{display:none}
+.lidos{list-style:none;margin:28px 0 0;padding:0 0 var(--r);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px var(--gap);border-bottom:1px solid var(--linha);counter-reset:lido}
+.lidos li{min-width:0;counter-increment:lido}
+.lido{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:14px;text-decoration:none;color:inherit}
+.lido .foto{grid-column:1 / -1;aspect-ratio:3/2;overflow:hidden;background:var(--claro2)}
+.lido .foto img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
+.lido:hover .foto img{opacity:.88}
+.lido::before{content:counter(lido);grid-row:2;font-size:1.625rem;line-height:1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lido__txt{grid-row:2;display:flex;flex-direction:column;gap:4px;min-width:0}
+.lido__txt .cat{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.lido .t3{font-size:1rem;line-height:1.3;text-wrap:balance}
+.lido:hover .t3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
 .todos-sec{padding-top:var(--r)}
-.post--destaque[hidden]{display:none}
-@media (min-width:750px){ .destaque__foto{aspect-ratio:21/9} }
-@media (max-width:749px){ .destaque__txt > *{grid-column:1 / -1 !important} }
+.lidos-sec[hidden] + .todos-sec{padding-top:var(--r)}
+.contagem{text-align:center;margin-top:8px;font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.todos-sec .posts{margin-top:32px;row-gap:48px}
+.post__txt{display:flex;flex-direction:column;gap:8px}
+.post .foto{margin-bottom:16px}
+.post .meta{flex-wrap:wrap;column-gap:12px;row-gap:2px;color:var(--texto-card)}
+.post .meta .cat{color:var(--preto)}
+.post .t3{text-wrap:balance}
+.post .corpo{margin-top:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post:hover .t3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (min-width:1200px){ .todos-sec .posts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:989px){ .lidos{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px} }
+@media (max-width:749px){
+  .lidos{grid-template-columns:1fr;gap:0;margin-top:20px}
+  .lidos li + li{border-top:1px solid var(--linha)}
+  .lido{grid-template-columns:auto 88px 1fr;grid-template-rows:auto;align-items:center;column-gap:16px;padding:14px 0}
+  .lido::before{grid-row:1;grid-column:1;font-size:1.25rem;min-width:1ch}
+  .lido .foto{grid-row:1;grid-column:2;aspect-ratio:1}
+  .lido__txt{grid-row:1;grid-column:3}
+  .todos-sec .posts{row-gap:40px}
+}
 .mais-posts{display:flex;justify-content:center;margin-top:48px}
 .mais-posts button[hidden]{display:none}
 
@@ -693,7 +716,17 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .artigo-chamada{margin-top:56px;padding:28px;background:var(--claro2);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .artigo-chamada__rot{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
 .artigo-chamada__txt{font-size:1.0625rem;line-height:1.5;color:var(--preto);max-width:46ch;text-wrap:pretty}
-.artigo-chamada .btn{margin-top:8px}
+.artigo-chamada__tit{font-size:1.375rem;line-height:1.2;font-weight:500;letter-spacing:-.01em;color:var(--preto);margin:0}
+.artigo-corpo .artigo-chamada h2.artigo-chamada__tit{margin:0;padding:0;border:0;font-size:1.375rem;line-height:1.2}
+.chamada-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;max-width:30rem;margin-top:8px}
+.chamada-form .campo{background:var(--claro)}
+.chamada-form .btn{min-height:44px}
+.chamada-form__aviso{grid-column:1 / -1;font-size:.8125rem;line-height:1.4;color:var(--preto);margin:0}
+.chamada-form__aviso:empty{display:none}
+.chamada-form__termos{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.chamada-form__termos a,.artigo-chamada__aula a{color:inherit;text-underline-offset:3px}
+.artigo-chamada__aula{margin-top:12px;padding-top:16px;border-top:1px solid rgb(0 0 0 / .14);width:100%;font-size:.875rem;line-height:1.5;color:var(--texto-card)}
+@media (max-width:479px){ .chamada-form{grid-template-columns:1fr} }
 
 /* Apêndice: filete preto de abertura; cada seção com título pequeno à esquerda e conteúdo à direita no desktop */
 .apendice{margin-top:64px;border-top:1px solid var(--preto)}

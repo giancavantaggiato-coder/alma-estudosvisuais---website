@@ -485,10 +485,24 @@ def continuar(excluir=("sobre",), titulo="Continue no Alma"):
   <div class="tres apos-cab">{cards}</div>
 </section>'''
 
-def card_post(x, extra=""):
-    return (f'<a class="post rev{extra}" href="{x["slug"]}.html" data-tag="{x["tag"]}"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>'
-            f'<div class="post__txt"><div class="cab"><h3 class="t3 uma-linha" title="{tit_completo(x)}">{x["titulo"]}</h3><span class="pill">{x["tag"]}</span></div>'
+_MIN = {}
+def minutos(x):
+    if x["slug"] not in _MIN:
+        _MIN[x["slug"]] = tempo_leitura(open(os.path.join(RAIZ, "textos", x["slug"] + ".md"), encoding="utf-8").read())
+    return _MIN[x["slug"]]
+
+def card_post(x, extra="", data=True):
+    # Cartão de texto: tema, data e tempo de leitura numa linha só; título; resumo em até três linhas
+    quando = f'<time datetime="{x["data"]}">{x["data_txt"]}</time>' if data else ""
+    return (f'<a class="post rev{extra}" href="{x["slug"]}.html" data-tag="{x["tag"]}">'
+            f'<div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>'
+            f'<div class="post__txt"><p class="meta"><span class="cat">{x["tag"]}</span>{quando}<span>{minutos(x)} min de leitura</span></p>'
+            f'<h3 class="t3" title="{tit_completo(x)}">{x["titulo"]}</h3>'
             f'<p class="corpo">{x["resumo"]}</p></div></a>')
+
+def card_lido(x):
+    return (f'<li><a class="lido" href="{x["slug"]}.html"><div class="foto{cls_capa(x)}"><img src="{src_img(x)}" alt="" loading="lazy"></div>'
+            f'<div class="lido__txt"><span class="cat">{x["tag"]}</span><h3 class="t3">{x["titulo"]}</h3></div></a></li>')
 
 def tempo_leitura(md):
     txt = re.sub(r"<[^>]+>", " ", separar_apendice(md)[0])
@@ -656,7 +670,7 @@ def build():
     N = len(TEXTOS)
     CONT = f"{N} texto publicado" if N == 1 else f"{N} textos publicados"
     pagina("blog.html", "Blog | Alma", "Textos do Alma sobre percepção visual, processos de criação, técnica e história da arte.",
-      f'''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Blog</h1>
+      f'''<section class="abertura abertura--centro escura blog-abertura wrap"><h1 class="t1">Blog</h1>
   <p>Textos sobre percepção, técnica, História da Arte e pensamento artístico. São as questões que aparecem no dia a dia do atelier, desenvolvidas com mais tempo.</p>
   <div class="busca">
     <label for="q">O que você procura?</label>
@@ -665,20 +679,15 @@ def build():
   </div>
   <div class="tags" role="group" aria-label="Filtrar por tema">{"".join(f'<button type="button" aria-pressed="false" data-tag="{t}">{t}</button>' for t in TAGS)}</div>
 </section>
-<section class="secao wrap destaque-sec">
-  <a class="destaque rev" href="{TEXTOS[0]["slug"]}.html">
-    <div class="destaque__foto{cls_capa(TEXTOS[0])}"><img src="{src_img(TEXTOS[0])}" alt="" fetchpriority="high"></div>
-    <div class="duas destaque__txt">
-      <div><p class="destaque__meta"><span class="pill">{TEXTOS[0]["tag"]}</span><span>Mais recente</span></p><h2 class="t2">{TEXTOS[0]["titulo"]}</h2></div>
-      <div><p class="corpo">{TEXTOS[0]["resumo"]}</p><span class="destaque__ler">Ler texto <span class="seta">→</span></span></div>
-    </div>
-  </a>
-  <hr class="filete destaque__filete">
+<section class="secao wrap lidos-sec" aria-labelledby="lidos-t" hidden>
+  <h2 class="t3 sec-tit" id="lidos-t">Mais lidos do mês</h2>
+  <ol class="lidos ranking"></ol>
+  <script type="application/json" id="blog-dados">{json.dumps({x["slug"]: {"t": x["titulo"], "c": x["tag"], "i": src_img(x), "k": x.get("capa", "")} for x in TEXTOS}, ensure_ascii=False)}</script>
 </section>
-<section class="secao wrap todos-sec">
-  <h2 class="t3 contagem" data-total="{N}" aria-live="polite">{CONT}</h2>
-  <div class="posts">''' + "".join(
-        card_post(x, " post--destaque" if i == 0 else "") for i, x in enumerate(TEXTOS)) + f'''</div>
+<section class="secao wrap todos-sec" aria-labelledby="todos-t">
+  <h2 class="t3 sec-tit" id="todos-t">Todos os textos</h2>
+  <p class="contagem" data-total="{N}" aria-live="polite">{CONT}, do mais recente ao mais antigo</p>
+  <div class="posts">''' + "".join(card_post(x) for x in TEXTOS) + f'''</div>
   <p class="vazio" hidden>Nenhum texto encontrado com esses termos.</p>
   <div class="mais-posts"><button class="btn btn-preto" type="button" hidden>Carregar mais textos</button></div>
 </section>
@@ -694,7 +703,7 @@ def build():
         leia = "".join(card_post(y) for y in relacionados(x))
         nota = f'<p class="artigo-serie">{SERIE_TXT[x["serie"]]}</p>' if x.get("serie") in SERIE_TXT else ""
         pagina(x["slug"] + ".html", f'{x["titulo"]} | Blog do Alma', x["resumo"],
-          f'''<article>
+          f'''<article data-leitura="{x["slug"]}">
 <div class="wrap artigo-capa"><div class="larga{cls_capa(x)}"><img src="{src_img(x)}" alt="" fetchpriority="high"></div></div>
 <header class="wrap artigo-cab">
   <div class="artigo-linha"><span class="pill">{x["tag"]}</span><span><time datetime="{x["data"]}">{x["data_txt"]}</time>, {minutos} min de leitura</span></div>
@@ -705,7 +714,20 @@ def build():
   <div class="artigo-corpo">
     {nota}
     {corpo_md}
-    <aside class="artigo-chamada"><p class="artigo-chamada__rot">Aula experimental</p><p class="artigo-chamada__txt">As questões deste texto fazem parte do dia a dia do atelier. A formação no Alma começa por uma aula experimental, em que você conhece o atelier e o modo de trabalho.</p><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></aside>
+    <aside class="artigo-chamada" id="newsletter-texto" aria-labelledby="news-t">
+      <p class="artigo-chamada__rot">Newsletter</p>
+      <h2 class="artigo-chamada__tit" id="news-t">Receba os próximos textos</h2>
+      <p class="artigo-chamada__txt">Cada texto do blog parte de uma questão trabalhada no atelier. Inscreva-se para receber os novos por e-mail assim que forem publicados, junto com os workshops e os estudos que o Alma preparar para quem acompanha de longe.*</p>
+      <form class="chamada-form" data-form="novidades" novalidate>
+        <input type="hidden" name="interesse" value="Blog">
+        <label class="sr" for="news-email">E-mail</label>
+        <input class="campo" id="news-email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
+        <button class="btn btn-preto" type="submit">Inscrever</button>
+        <p class="aviso chamada-form__aviso" role="status"></p>
+      </form>
+      <p class="chamada-form__termos">Ao se inscrever você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
+      <p class="artigo-chamada__aula">Está em São Paulo ou no ABC? <a href="faca-parte.html">Agende uma aula experimental</a> e conheça o atelier.*</p>
+    </aside>
     {apendice}
     <p class="artigo-volta"><a class="btn btn-preto" href="blog.html">Ver todos os textos</a></p>
   </div>
