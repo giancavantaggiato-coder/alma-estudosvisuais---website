@@ -729,9 +729,14 @@ def build():
     pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental gratuita no Alma: conheça o atelier, o grupo e o modo de trabalho.",
       '''<section class="abertura escura wrap"><h1 class="t1">Aula experimental</h1>
   <p>A aula experimental é gratuita e sem compromisso. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
-<section class="secao wrap agenda" id="ingresso">
-  <div class="agenda__grade">
-  <form class="formulario agenda__form" data-form="candidatura" novalidate aria-label="Pedido de aula experimental">
+<section class="secao wrap ingresso-desk" id="ingresso">
+  ''' + intro("Como ingressar", "", itens(INGRESSO, numerar=True)) + '''
+</section>
+<section class="wrap ingresso-mob">
+  <div class="acordeao"><details><summary>Como funciona</summary><div class="resp">''' + itens(INGRESSO, numerar=True) + '''</div></details></div>
+</section>
+<section class="wrap">
+  <form class="formulario" data-form="candidatura" novalidate aria-label="Pedido de aula experimental">
     <div class="grade">
       <div class="col">
         <label>Nome<input name="nome" autocomplete="name" required></label>
@@ -750,11 +755,6 @@ def build():
     <p class="aviso" role="status"></p>
     <p class="consentimento">Ao enviar, você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
   </form>
-  <aside class="agenda__passos" aria-labelledby="como-ingressar">
-    <h2 class="t3" id="como-ingressar">Como funciona</h2>
-    <ol class="passos" role="list">''' + PASSOS + '''</ol>
-  </aside>
-  </div>
 </section>''', comecar=False, enxuto=True)
 
     # ---------------- Contato ----------------
