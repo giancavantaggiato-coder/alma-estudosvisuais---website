@@ -62,14 +62,15 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
       <div class="acomp__topo">
         <p class="acomp__rot">Newsletter</p>
         <h2 class="acomp__titulo">Acompanhe as novidades</h2>
-        <p class="acomp__chamada">Workshops, novos textos e a agenda do atelier, por e-mail. Marque o que mais interessa.</p>
+        <p class="acomp__chamada">Workshops, novos textos e a agenda do atelier, por <span class="nobr">e-mail</span>.</p>
       </div>
       <form class="acomp__form" data-form="novidades" novalidate>
         <div class="acomp__campos">
           <label><span class="sr">Nome</span><input class="acomp__input" name="nome" autocomplete="given-name" placeholder="Nome"></label>
           <label><span class="sr">E-mail</span><input class="acomp__input" name="email" type="email" autocomplete="email" placeholder="E-mail" required></label>
         </div>
-        <fieldset class="acomp__interesses"><legend class="sr">Interesses</legend>
+        <fieldset class="acomp__interesses"><legend class="acomp__legenda">Tenho interesse em</legend>
+          <label><input type="checkbox" name="interesse" value="Atelier"><span>Atelier</span></label>
           <label><input type="checkbox" name="interesse" value="Workshops"><span>Workshops</span></label>
           <label><input type="checkbox" name="interesse" value="Jovens Artistas"><span>Jovens Artistas</span></label>
           <label><input type="checkbox" name="interesse" value="Blog"><span>Blog</span></label>

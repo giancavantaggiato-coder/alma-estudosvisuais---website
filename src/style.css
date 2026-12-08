@@ -748,3 +748,8 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .priv-sec .corpo ul{margin:.6em 0 0;padding-left:1.1em}
 .priv-sec .corpo li + li{margin-top:.35em}
 .priv-sec .corpo strong{font-weight:500;color:var(--preto)}
+/* Newsletter: interesses com rótulo, no mesmo tom dos campos */
+.acomp__interesses{flex-direction:row;align-items:center}
+.acomp__legenda{width:100%;float:left;padding:0;margin:4px 0 10px;font-size:.875rem;color:var(--claro);opacity:.7}
+.acomp__legenda + label{clear:left}
+.nobr{white-space:nowrap}
