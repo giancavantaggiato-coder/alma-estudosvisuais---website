@@ -76,7 +76,7 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
         </fieldset>
         <div class="acomp__fim">
           <button class="acomp__enviar" type="submit">Inscrever</button>
-          <p class="acomp__termos">Ao se inscrever você aceita os <a href="{LOJA}/policies/terms-of-service" target="_blank" rel="noopener">Termos de Uso{SETA_EXT}</a>.</p>
+          <p class="acomp__termos">Ao se inscrever você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
           <p class="aviso acomp__termos" role="status"></p>
         </div>
       </form>
@@ -85,7 +85,7 @@ ACOMPANHE = f'''<section class="acomp wrap" id="novidades" aria-label="Acompanhe
 </section>'''
 
 INFO = [("index.html", "Início"), ("sobre.html", "Sobre"), ("nossas-aulas.html", "Nossas aulas"), ("blog.html", "Blog"),
-        ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições")]
+        ("faca-parte.html", "Aula experimental"), ("contato.html", "Contato"), (APP, "App do aluno"), (LOJA + "/policies/terms-of-service", "Termos e Condições"), ("privacidade.html", "Privacidade")]
 def _ext(h): return ' target="_blank" rel="noopener"' if h.startswith("http") else ""
 
 RODAPE = f'''{ACOMPANHE}
@@ -172,6 +172,11 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
     doc = re.sub(r'(?<=[^\s>]) ([^\s<]{1,16})(</p>|</dd>)', r'&nbsp;\1\2', doc)
     open(os.path.join(SAIDA, arquivo), "w").write(doc)
 
+def itens(lista, numerar=False):
+    cls = "itens itens--num" if numerar else "itens"
+    return f'<ol class="{cls}" role="list">' + "".join(
+        f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
+
 def intro(titulo, texto_html, extra="", tag="h2"):
     corpo = f'<div class="corpo">{texto_html}</div>' if texto_html else ""
     return f'''<div class="duas intro rev"><{tag} class="t2">{titulo}</{tag}><div class="direita">{corpo}{extra}</div></div>'''
@@ -194,7 +199,7 @@ def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in
 
 PERCURSO = [("Aula experimental", "Uma aula com o grupo, para você conhecer o atelier e o modo como trabalhamos."),
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
-            ("Formação Contínua", "Depois do currículo básico, o aluno escolhe o seu meio — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
+            ("Formação Contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
             ("Aula no atelier", "Você participa de uma aula regular, junto ao grupo e com orientação individual. Conversamos sobre seu repertório e sobre o que pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
@@ -293,7 +298,7 @@ TEXTOS = [
    "data": "2026-11-16", "data_txt": "16 nov 2026",
    "titulo": "Žižek e o lugar vazio da Arte", "subtitulo": "O que o filósofo esloveno vê, e critica, na Arte contemporânea",
    "resumo": "Do mictório de Duchamp à caveira de Holbein, a leitura de Žižek sobre por que a Arte contemporânea perdeu o lugar que a sustentava."},
-  {"slug": "grisalha", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg?width=1600", "capa": "capa-magos", "tag": "História da Arte",
+  {"slug": "grisalha", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint_Jerome_Leonardo_-_image_only_%28Q972196%29.jpg?width=1600", "capa": "capa-jeronimo", "tag": "História da Arte",
    "data": "2026-11-16", "data_txt": "16 nov 2026",
    "titulo": "A base da pintura", "subtitulo": "Grisalha, verdaccio e cor morta na pintura clássica",
    "resumo": "Das Virtudes de Giotto à cor morta de Rembrandt, como os pintores construíam a base da obra em Valor antes das cores definitivas, e o que era de fato o verdaccio."},
@@ -512,9 +517,12 @@ def build():
 <section class="faixa wrap">
   <div class="lin">
     <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
-      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Esse trabalho acontece em três frentes. O Atelier reúne adultos em formação contínua. Jovens Artistas leva a mesma base a crianças e adolescentes. Os Workshops abrem o atelier ao público, em encontros ao longo do ano.</p></div>
-    <div class="botoes rev"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
+      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Hoje esse trabalho acontece no Atelier, que reúne adultos em formação contínua. Em breve, o programa Jovens Artistas levará a mesma base a crianças e adolescentes, e os Workshops abrirão o atelier ao público em encontros ao longo do ano.</p></div>
+    <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
+</section>
+<section class="secao wrap" id="como-funciona">
+  {intro("Como funciona", "<p>Aulas coletivas de 3 horas, com acompanhamento individual. Todos começam pela mesma base, com ou sem experiência, e a mensalidade parte de R$ 420 para uma aula por semana.</p>", itens(PERCURSO, numerar=True) + '<div class="botoes apos-itens"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a><a class="btn btn-linha-escura" href="nossas-aulas.html">Nossas aulas</a></div>')}
 </section>
 {continuar(titulo="Conheça mais")}''', atual="index.html")
 
@@ -598,15 +606,11 @@ def build():
             f'<details class="rev"{" open" if (i == 0 and abrir_primeiro) else ""}><summary>{q}</summary><p class="resp">{r}</p></details>' for i, (q, r) in enumerate(itens)) + '</div>'
     # Princípios: mesmo componente da loja (alma-principios): filete no alto, título e descrição, sem numeração
     # Itens na coluna da direita, abaixo do texto: mesma estrutura título à esquerda, conteúdo à direita
-    def itens(lista, numerar=False):
-        cls = "itens itens--num" if numerar else "itens"
-        return f'<ol class="{cls}" role="list">' + "".join(
-            f'<li class="rev">{f"<span class=\"itens__num\">{i:02d}</span>" if numerar else ""}<div><h3 class="itens__nome">{t}</h3><p class="corpo">{d}</p></div></li>' for i, (t, d) in enumerate(lista, 1)) + '</ol>'
     ENSINO_TODOS = [("Percepção Visual", "A visão organiza a relação entre as partes do que está diante de nós, e é a partir dessa estrutura que reconhecemos as coisas. A percepção é, nesse sentido, uma forma de inteligência que opera nos próprios sentidos. No atelier, exercitamos essa inteligência de forma consciente."),
               ("Formação do Pensamento", "A prática desenvolve a intuição, o estudo dos fundamentos forma o intelecto, e os dois se aprofundam mutuamente. Construído ao longo da própria formação, esse pensamento orienta o modo como a pessoa compreende as relações no mundo."),
               ("Processo Formativo", "A formação é um movimento contínuo. Ao formar uma obra, o artista também é formado por ela, e a cada trabalho amplia o repertório com que começa o seguinte. Por isso o aluno passa por diferentes processos antes de se aprofundar naquele que dará direção ao seu trabalho."),
               ("Composição", "Compor é distribuir os elementos de uma obra no plano ou no espaço. Cada elemento tem um peso visual, que varia com sua posição e dimensão, e uma direção, que gera tensão com os demais. A composição ordena essas forças até que a obra alcance unidade, mantendo seu grau de complexidade.")]
-    FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier é um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em meios e etapas diferentes do percurso.")] + FAQ[4:]
+    FAQ_AULAS = FAQ[:4] + [("Como funcionam as aulas?", "O atelier é um grupo único. Cada aluno vem em dias fixos da semana, e cada aula dura 3 horas. Na mesma aula trabalham juntos alunos em materiais e etapas diferentes do percurso.")] + FAQ[4:]
     PREPARO = [("jovens", "Jovens Artistas", "Prática artística e percepção visual para crianças e adolescentes."), ("extensao", "Workshops", "Atividades abertas e sazonais, para além do espaço do atelier.")]
     def _aviso(k, t):
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
@@ -621,13 +625,13 @@ def build():
         ("Frequência", "Dias fixos, de uma a três vezes por semana"), ("Mensalidade", "A partir de R$ 420/uma aula por semana")]) + '</dl></section>'
     pagina("nossas-aulas.html", "Nossas aulas | Alma", "Atelier, Jovens Artistas e Workshops: como funcionam as aulas do Alma.",
       f'''<section class="abertura escura wrap"><h1 class="t1">Nossas aulas</h1>
-  <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os meios e os temas que quer aprofundar.</p></section>
+  <p>O atelier é um espaço de estudo, trabalho e convivência. As aulas são coletivas, e cada aluno é acompanhado individualmente, no seu ritmo. Todos começam pela mesma base e, com o tempo, cada um encontra os materiais e os temas que quer aprofundar.</p></section>
 <section class="aulas-foto">
   <div class="larga rev"><img src="img/hero-inicio.jpg" alt="Alunos trabalhando em esculturas no atelier" loading="lazy"></div>
 </section>
 {INFO_AULAS}
 <section class="secao wrap" id="percurso">
-  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Depois, cada um escolhe o seu meio e, com o tempo, desenvolve uma pesquisa própria.</p>", itens(PERCURSO, numerar=True))}
+  {intro("O percurso", "<p>" + FORMACAO[0][1] + " Depois, cada um escolhe o seu material e, com o tempo, desenvolve uma pesquisa própria.</p>", itens(PERCURSO, numerar=True))}
   {video_percurso()}
 </section>
 <section class="secao wrap escuro" id="ensino">
@@ -736,6 +740,7 @@ def build():
     <div class="enviar"><button class="btn btn-preto" type="submit">Enviar</button>
       <p class="direto">Prefere falar direto? <a href="https://wa.me/5511993196228" target="_blank" rel="noopener">Chame no WhatsApp <span class="seta">↗︎</span></a></p></div>
     <p class="aviso" role="status"></p>
+    <p class="consentimento">Ao enviar, você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
   </form>
 </section>''', comecar=False, enxuto=True)
 
@@ -760,6 +765,22 @@ def build():
   ''' + intro("Parcerias", "<p>Trabalhamos com escolas, instituições culturais e coletivos interessados em formação visual continuada. Propostas de residência, oficina fechada, curadoria de material para turmas e projetos de extensão podem ser enviadas por e-mail ou WhatsApp.</p>",
       '<div class="botoes"><a class="btn btn-preto" href="mailto:contato@almaestudosvisuais.com.br?subject=Parcerias">E-mail</a><a class="btn btn-preto" href="#" data-whatsapp>WhatsApp <span class="seta">↗︎</span></a></div>') + '''
 </section>''', enxuto=True)
+
+
+    # ---------------- Política de privacidade ----------------
+    PRIV = [
+      ("Quem somos", "<p>Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28, Rua São Paulo, 864, São Caetano do Sul – SP, 09530-211. Somos responsáveis pelos dados pessoais coletados neste site. Para qualquer assunto sobre privacidade, escreva para <a href=\"mailto:contato@almaestudosvisuais.com.br\">contato@almaestudosvisuais.com.br</a>.</p>"),
+      ("Quais dados coletamos", "<p>Apenas o que você informa nos formulários. No pedido de aula experimental, nome, e-mail, WhatsApp e as escolhas sobre experiência, interesse e período, além da mensagem opcional. Na newsletter, nome, e-mail e os interesses marcados.</p><p>Também registramos a página em que o formulário foi enviado e a data do envio.</p>"),
+      ("Para que usamos", "<p>Para responder ao seu pedido e combinar a aula experimental, para enviar a newsletter e os avisos que você pediu, e para organizar o atendimento do atelier. Não vendemos nem cedemos seus dados para fins de marketing de terceiros.</p><p>A base legal é o seu consentimento, dado no envio do formulário, e o procedimento preliminar a um possível contrato de aulas.</p>"),
+      ("Com quem compartilhamos", "<p>Os dados ficam guardados no Supabase, serviço de banco de dados que usamos para o site. Uma cópia do pedido de aula experimental é enviada ao e-mail da direção por meio do FormSubmit. O mapa da página de Contato é carregado do Google Maps, e as fontes do site, do Google Fonts. Esses serviços tratam os dados apenas para prestar o serviço contratado.</p><p>Quando ativarmos ferramentas de medição de audiência, como Google Analytics ou Meta, esta página será atualizada para informar quais são.</p>"),
+      ("Por quanto tempo", "<p>Os pedidos de aula ficam guardados enquanto forem úteis para o atendimento e por até 2 anos depois do último contato. A inscrição na newsletter vale até você pedir para sair.</p>"),
+      ("Seus direitos", "<p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, saber com quem foram compartilhados e retirar o consentimento. Basta escrever para <a href=\"mailto:contato@almaestudosvisuais.com.br\">contato@almaestudosvisuais.com.br</a> ou chamar no WhatsApp (11) 99319-6228. Respondemos em até 15 dias.</p>"),
+      ("Cookies", "<p>O site não usa cookies próprios de publicidade nem de rastreamento. Serviços incorporados, como o mapa do Google, podem usar cookies segundo as políticas deles.</p>"),
+    ]
+    pagina("privacidade.html", "Política de privacidade | Alma", "Como o Alma Centro de Estudos Visuais coleta, usa e protege os dados pessoais enviados pelo site.",
+      '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Política de privacidade</h1>
+  <p>Como tratamos os dados que você envia pelo site. Última atualização em dezembro de 2026.</p></section>
+''' + "".join(f'<section class="secao wrap priv-sec">{intro(t, x)}</section>' for t, x in PRIV), comecar=False, enxuto=True)
 
     # Endereços antigos que mudaram: redireciona para o novo
     for velho, novo in {"a-cor-das-estatuas": "a-cor-das-esculturas"}.items():

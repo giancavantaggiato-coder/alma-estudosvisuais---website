@@ -40,7 +40,7 @@ Educar, porém, não era a única função. No século XII, o abade Suger recons
 
 ## Paralelamente, na China
 
-<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg?width=1280" alt="Pintura vertical em tinta sobre seda com uma montanha imensa ao fundo e, embaixo, pequenos viajantes com mulas entre árvores e rochas" loading="lazy"><figcaption>Fan Kuan, <em>Viajantes entre montanhas e riachos</em>, início do século XI. Museu do Palácio Nacional, Taipei. Domínio público, via Wikimedia Commons.</figcaption></figure>
+<figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Guo_Xi_-_Early_Spring_%28large%29.jpg?width=1000" alt="Pintura vertical em tinta sobre seda, com montanhas que se erguem em camadas de névoa, pinheiros retorcidos, cascatas e pequenas figuras junto à base" loading="lazy"><figcaption>Guo Xi, <em>Início da primavera</em>, 1072. Tinta e cor leve sobre seda. Museu do Palácio Nacional, Taipé. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
 Paralelamente ao percurso europeu, e por muito tempo sem contato com ele, outras culturas responderam à mesma pergunta de outro modo. A história do Ocidente não é a história da Arte, e a China mostra que a separação entre o trabalho da mão e o do intelecto, tão decisiva na Europa, não era uma necessidade.
 
@@ -50,7 +50,7 @@ O método de formação também era outro. Os pintores não iam ao campo copiar 
 
 ## O Renascimento e a pintura como saber
 
-<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Masaccio%2C_trinit%C3%A0.jpg?width=1280" alt="Afresco com Cristo crucificado sob uma abóbada em perspectiva, com Deus Pai atrás da cruz, a Virgem e são João ao lado e dois doadores ajoelhados embaixo" loading="lazy"><figcaption>Masaccio, <em>Trindade</em>, c. 1427. Santa Maria Novella, Florença. Domínio público, via Wikimedia Commons.</figcaption></figure>
+<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Piero_della_Francesca_-_The_Flagellation_-_WGA17600.jpg?width=1280" alt="Pintura com Cristo atado a uma coluna ao fundo de uma loggia construída em perspectiva rigorosa e, à direita, três homens de pé em primeiro plano" loading="lazy"><figcaption>Piero della Francesca, <em>Flagelação de Cristo</em>, c. 1455–1465. Óleo e têmpera sobre madeira. Galleria Nazionale delle Marche, Urbino. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
 Em 1435, Leon Battista Alberti escreveu no *Da pintura* que considerava muito bom o pintor ser instruído nas artes liberais, mas que desejava antes de tudo que soubesse geometria.<sup class="nota-ref"><a href="#nota-8" id="ref-8">8</a></sup> Por trás da recomendação havia uma reivindicação. Se a pintura depende da perspectiva e da proporção, quem pinta exerce o intelecto tanto quanto a mão, e a pintura pode deixar o lugar de ofício mecânico que lhe fora reservado desde a Antiguidade. Leonardo levou essa ideia adiante e fez da pintura o seu modo de conhecer o mundo e até de fazer ciência.<sup class="nota-ref"><a href="#nota-2">2</a></sup>
 
@@ -72,7 +72,7 @@ Foi também nesse período que Hegel formulou a tese de que a Arte já não é a
 
 ## Duchamp e a recusa do gosto
 
-<figure class="figura"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Marcel_Duchamp%2C_1917%2C_Fountain%2C_photograph_by_Alfred_Stieglitz.jpg?width=1280" alt="Fotografia em preto e branco de um urinol de porcelana deitado de costas, com a assinatura R. Mutt 1917" loading="lazy"><figcaption>Alfred Stieglitz, fotografia da <em>Fonte</em>, 1917, publicada na revista <em>The Blind Man</em>. Domínio público, via Wikimedia Commons.</figcaption></figure>
+<figure class="figura vertical"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Richard_Mutt_Case%2C_The_Blind_Man%2C_No._2%2C_New_York%2C_1917.jpg?width=1000" alt="Página impressa da revista The Blind Man com o editorial The Richard Mutt Case" loading="lazy"><figcaption>“The Richard Mutt Case”, editorial da revista <em>The Blind Man</em>, n. 2, Nova York, 1917, que defendeu a <em>Fonte</em> depois da recusa. Domínio público, via Wikimedia Commons.</figcaption></figure>
 
 Em 1917, um urinol de porcelana assinado R. Mutt foi inscrito na exposição da Sociedade de Artistas Independentes de Nova York, que prometia aceitar qualquer obra cuja inscrição fosse paga. A comissão o recusou, e Marcel Duchamp, que fazia parte dela e era o autor da peça, deixou o cargo.<sup class="nota-ref"><a href="#nota-12" id="ref-12">12</a></sup> A *Fonte* não chegou a ser exposta. Dela restou sobretudo a fotografia que Alfred Stieglitz fez logo depois.
 

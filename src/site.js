@@ -1,6 +1,24 @@
 (function () {
   var C = window.ALMA_CONFIG || {};
 
+  // Medição: só carrega se o ID estiver preenchido em config.js
+  if (C.ga4) {
+    var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', C.ga4);
+  }
+  if (C.metaPixel) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', C.metaPixel); fbq('track', 'PageView');
+  }
+  // Conversões: pedido de aula = lead; newsletter = cadastro
+  window.almaConversao = function (tipo) {
+    try {
+      if (tipo === 'candidatura') { window.gtag && gtag('event', 'generate_lead', { form: 'aula_experimental' }); window.fbq && fbq('track', 'Lead'); }
+      if (tipo === 'novidades') { window.gtag && gtag('event', 'sign_up', { method: 'newsletter' }); window.fbq && fbq('track', 'CompleteRegistration'); }
+    } catch (e) {}
+  };
+
   // Gaveta (menu no celular)
   var gav = document.getElementById('gaveta'), veu = document.querySelector('.veu'), abrir = document.querySelector('.nav .abrir');
   function menu(on) {
@@ -70,6 +88,7 @@
       var b = f.querySelector('button[type=submit]'); b.disabled = true;
       enviar(d).then(function () {
         if (tipo === 'candidatura') copiarPorEmail(d);
+        window.almaConversao && almaConversao(tipo);
         f.reset(); prepararTel(); dizer(aviso, OK[tipo]);
       })
         .catch(function () { dizer(aviso, 'Não foi possível enviar agora. Chame no WhatsApp (11) 99319-6228 ou escreva para contato@almaestudosvisuais.com.br.'); })
