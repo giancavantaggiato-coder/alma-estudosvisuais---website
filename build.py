@@ -506,7 +506,7 @@ def build():
 
     # ---------------- Início ----------------
     pagina("index.html", "Alma Centro de Estudos Visuais",
-      "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura, Jovens Artistas e Workshops.",
+      "Centro de Estudos Visuais em São Caetano do Sul: atelier de Desenho, pintura e escultura e loja de materiais artísticos.",
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
@@ -516,8 +516,8 @@ def build():
 </section>
 <section class="faixa wrap">
   <div class="lin">
-    <div class="txt rev"><h2 class="t2">Três frentes, um pensamento.</h2>
-      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. Hoje esse trabalho acontece no Atelier, que reúne adultos em formação contínua. Em breve, o programa Jovens Artistas levará a mesma base a crianças e adolescentes, e os Workshops abrirão o atelier ao público em encontros ao longo do ano.</p></div>
+    <div class="txt rev"><h2 class="t2">Um atelier, um pensamento.</h2>
+      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. O centro de tudo é o Atelier, que reúne adultos em formação contínua. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia, e dela nascem os Workshops, em preparação, que vão abrir o atelier ao público.</p></div>
     <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
 </section>
