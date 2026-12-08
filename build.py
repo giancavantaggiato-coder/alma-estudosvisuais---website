@@ -517,8 +517,8 @@ def build():
 </section>
 <section class="faixa wrap">
   <div class="lin">
-    <div class="txt rev"><h2 class="t2">Um atelier, um pensamento.</h2>
-      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística. O centro de tudo é o Atelier, que reúne adultos em formação contínua. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia, e dela nascem os Workshops, em preparação, que vão abrir o atelier ao público.</p></div>
+    <div class="txt rev"><h2 class="t2">Diferentes frentes, um pensamento.</h2>
+      <p class="corpo">O Alma é um espaço dedicado ao desenvolvimento do pensamento visual e da prática artística, e cada uma de suas frentes parte dessa mesma prática. O Atelier reúne adultos em formação contínua. A loja Alma Materiais Artísticos oferece os materiais que usamos no dia a dia. Os Workshops, em preparação, vão abrir o atelier ao público.</p></div>
     <div class="botoes rev"><a class="btn btn-linha" href="sobre.html">Sobre o Alma</a></div>
   </div>
 </section>
@@ -783,7 +783,7 @@ def build():
     pagina("privacidade.html", "Política de privacidade | Alma", "Como o Alma Centro de Estudos Visuais coleta, usa e protege os dados pessoais enviados pelo site.",
       '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Política de privacidade</h1>
   <p>Como o Alma cuida dos dados que você envia por este site, de acordo com a Lei Geral de Proteção de Dados. Versão em vigor desde 7 de dezembro de 2026.</p></section>
-''' + "".join(f'<section class="secao wrap priv-sec">{intro(t, x)}</section>' for t, x in PRIV), comecar=False, enxuto=True)
+''' + ('<section class="secao wrap doc"><div class="doc__corpo">' + "".join(f'<div class="doc__sec"><h2 class="doc__tit">{t}</h2><div class="corpo">{x}</div></div>' for t, x in PRIV) + '</div></section>'), comecar=False, enxuto=True)
 
 
     # ---------------- Termos e condições (do atelier, diferentes dos da loja) ----------------
@@ -806,7 +806,7 @@ def build():
     pagina("termos.html", "Termos e condições | Alma", "Termos e condições do site e das aulas do Alma Centro de Estudos Visuais.",
       '''<section class="abertura abertura--centro escura wrap"><h1 class="t1">Termos e condições</h1>
   <p>Como funcionam as aulas do atelier e o uso deste site. Versão em vigor desde 7 de dezembro de 2026.</p></section>
-''' + "".join(f'<section class="secao wrap priv-sec">{intro(t, x)}</section>' for t, x in TERMOS), comecar=False, enxuto=True)
+''' + ('<section class="secao wrap doc"><div class="doc__corpo">' + "".join(f'<div class="doc__sec"><h2 class="doc__tit">{t}</h2><div class="corpo">{x}</div></div>' for t, x in TERMOS) + '</div></section>'), comecar=False, enxuto=True)
 
     # Endereços antigos que mudaram: redireciona para o novo
     for velho, novo in {"a-cor-das-estatuas": "a-cor-das-esculturas"}.items():

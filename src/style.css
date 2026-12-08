@@ -753,3 +753,14 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .acomp__legenda{width:100%;float:left;padding:0;margin:4px 0 2px;font-size:.875rem;color:var(--claro);opacity:.7}
 .acomp__legenda + label{clear:left}
 .nobr{white-space:nowrap}
+
+/* Termos e privacidade: leitura em coluna única, como documento */
+.doc__corpo{max-width:720px;margin:0 auto}
+.doc__sec + .doc__sec{margin-top:36px;padding-top:36px;border-top:1px solid rgba(0,0,0,.12)}
+.doc__tit{font-size:1.25rem;line-height:1.3;font-weight:500;letter-spacing:-.01em;margin:0 0 14px;color:var(--preto)}
+.doc .corpo p + p{margin-top:.8em}
+.doc .corpo a{text-underline-offset:4px}
+.doc .corpo ul{margin:.6em 0 0;padding-left:1.1em}
+.doc .corpo li + li{margin-top:.35em}
+.doc .corpo strong{font-weight:500;color:var(--preto)}
+@media (max-width:760px){.doc__sec + .doc__sec{margin-top:32px;padding-top:32px}.doc__tit{font-size:1.125rem}}
