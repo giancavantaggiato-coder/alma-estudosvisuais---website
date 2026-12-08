@@ -139,8 +139,7 @@
         p.hidden = !mostra; if (mostra) p.classList.add('on');
       });
       if (mais) mais.hidden = !!filtrando || n <= lim;
-      cont.textContent = filtrando ? n + (n === 1 ? ' texto encontrado' : ' textos encontrados') : cont.dataset.total + (cont.dataset.total === '1' ? ' texto publicado' : ' textos publicados') + ', do mais recente ao mais antigo';
-      var tt = document.getElementById('todos-t'); if (tt) tt.textContent = filtrando ? 'Resultados' : 'Todos os textos';
+      cont.textContent = filtrando ? n + (n === 1 ? ' texto encontrado' : ' textos encontrados') : cont.dataset.total + (cont.dataset.total === '1' ? ' texto publicado' : ' textos publicados');
       vazio.hidden = n > 0;
     }
     document.querySelectorAll('.tags button').forEach(function (b) {

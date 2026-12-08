@@ -688,7 +688,7 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 
 .todos-sec{padding-top:var(--r)}
 .lidos-sec[hidden] + .todos-sec{padding-top:var(--r)}
-.contagem{text-align:center;margin-top:8px;font-size:.75rem;line-height:1.4;color:var(--texto-card)}
+.contagem{text-align:center}
 .todos-sec .posts{margin-top:32px;row-gap:48px}
 .post__txt{display:flex;flex-direction:column;gap:8px}
 .post .foto{margin-bottom:16px}

@@ -685,8 +685,7 @@ def build():
   <script type="application/json" id="blog-dados">{json.dumps({x["slug"]: {"t": x["titulo"], "c": x["tag"], "i": src_img(x), "k": x.get("capa", "")} for x in TEXTOS}, ensure_ascii=False)}</script>
 </section>
 <section class="secao wrap todos-sec" aria-labelledby="todos-t">
-  <h2 class="t3 sec-tit" id="todos-t">Todos os textos</h2>
-  <p class="contagem" data-total="{N}" aria-live="polite">{CONT}, do mais recente ao mais antigo</p>
+  <h2 class="t3 sec-tit contagem" id="todos-t" data-total="{N}" aria-live="polite">{CONT}</h2>
   <div class="posts">''' + "".join(card_post(x) for x in TEXTOS) + f'''</div>
   <p class="vazio" hidden>Nenhum texto encontrado com esses termos.</p>
   <div class="mais-posts"><button class="btn btn-preto" type="button" hidden>Carregar mais textos</button></div>
