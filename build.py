@@ -161,7 +161,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 {corpo}
 {(fim or COMECAR) if comecar else ''}
 </main>
-{'' if arquivo in ("faca-parte.html", "404.html") else '<div class="barra-cta" aria-hidden="true" hidden><span class="barra-cta__txt">Aula experimental gratuita</span><a class="btn btn-claro" href="faca-parte.html" tabindex="-1">Agendar aula</a></div>'}
+{'' if arquivo in ("faca-parte.html", "404.html") else '<div class="barra-cta"><span class="barra-cta__txt">Aula experimental gratuita</span><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a></div>'}
 {RODAPE}
 <script src="config.js?v={_v("config.js")}"></script>
 <script src="site.js?v={_v("site.js")}" defer></script>

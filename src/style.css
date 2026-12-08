@@ -781,16 +781,15 @@ main:focus{outline:none}
 button[type=submit][disabled]{opacity:.6;cursor:progress}
 /* Rodapé no celular: área de toque mais generosa nos links */
 @media (max-width:759px){.rod__a{padding-block:4px}}
-/* Celular: barra fixa com o convite para a aula experimental, depois da primeira tela e fora do rodapé */
+/* Celular: barra fixa "Agendar aula" o tempo todo (exceto na própria página da aula experimental); o bloco "Sua formação começa agora" sai no celular, porque a barra já cumpre esse papel */
 .barra-cta{display:none}
 @media (max-width:759px){
-  .barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--preto);color:var(--claro);transform:translateY(110%);transition:transform .25s ease}
-  .barra-cta[hidden]{display:flex}
-  .barra-cta.on{transform:none}
+  .barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--preto);color:var(--claro);border-top:1px solid rgba(255,255,255,.12)}
   .barra-cta__txt{font-size:.875rem}
   .barra-cta .btn{min-height:40px;padding:0 18px}
+  body:has(.barra-cta){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .comecar{display:none}
 }
-@media (prefers-reduced-motion:reduce){.barra-cta{transition:none}}
 /* Aula experimental: no computador, passos numerados e formulário à direita; no celular, "Como funciona" recolhido acima do formulário */
 .ingresso-mob{display:none}
 @media (max-width:759px){
