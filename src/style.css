@@ -824,3 +824,5 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
 .nav.fixa:not(.solida) .loja{background:var(--claro);border-color:var(--claro);color:var(--preto)}
 body.nav-espaco{padding-top:73px}
 @media (prefers-reduced-motion:reduce){.nav.fixa{transition:none}}
+
+.nav.fixa.sem-anim{transition:none}

@@ -225,18 +225,27 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
 // Menu: ao rolar para cima, volta fixo no topo; ao descer, sai de cena
 (function () {
   var nav = document.querySelector('header.nav'); if (!nav) return;
-  var solida = nav.classList.contains('solida'), ult = window.scrollY, h = nav.offsetHeight || 72, pedido = false;
+  var solida = nav.classList.contains('solida'), h = nav.offsetHeight || 72;
+  var ult = Math.max(0, window.scrollY), acum = 0, pedido = false;
+  function soltar() { nav.classList.remove('fixa', 'on'); document.body.classList.remove('nav-espaco'); }
+  function prender() {
+    // entra já escondido, sem animação, para não "piscar" ao passar do topo
+    nav.classList.add('sem-anim', 'fixa'); if (solida) document.body.classList.add('nav-espaco');
+    nav.offsetHeight; nav.classList.remove('sem-anim');
+  }
   function atualizar() {
     pedido = false;
-    var y = window.scrollY, gaveta = document.body.classList.contains('menu-aberto');
-    if (y <= h) {
-      if (nav.classList.contains('fixa') && (y <= 0 || !nav.classList.contains('on'))) { nav.classList.remove('fixa', 'on'); document.body.classList.remove('nav-espaco'); }
-    } else {
-      if (!nav.classList.contains('fixa')) { nav.classList.add('fixa'); if (solida) document.body.classList.add('nav-espaco'); }
-      if (y < ult - 4 || gaveta) nav.classList.add('on');
-      else if (y > ult + 4) nav.classList.remove('on');
-    }
-    ult = y;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = Math.min(Math.max(0, window.scrollY), max); // ignora o "elástico" do iPhone no topo e no fim
+    var d = y - ult; ult = y;
+    if (document.body.classList.contains('menu-aberto')) return;
+    if (y <= 0) { soltar(); acum = 0; return; }
+    if (y <= h * 2) { if (!nav.classList.contains('on')) soltar(); return; }
+    if (!nav.classList.contains('fixa')) prender();
+    // só muda de estado depois de um movimento consistente (evita tremer com rolagens pequenas)
+    acum = (d > 0) === (acum > 0) ? acum + d : d;
+    if (acum < -24) nav.classList.add('on');
+    else if (acum > 24) nav.classList.remove('on');
   }
   window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(atualizar); } }, { passive: true });
 })();
