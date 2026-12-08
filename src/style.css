@@ -870,4 +870,5 @@ body.nav-espaco{padding-top:73px}
 .figura.par.par--tres .par__imgs{grid-template-columns:1fr 1fr 1fr}
 @media (max-width:640px){.figura.par.par--tres .par__imgs{grid-template-columns:1fr}}
 
-.capa-manuscrito img{object-position:55% 18%}
+.capa-manuscrito{background:#1a1011 !important;display:flex;align-items:flex-end;justify-content:center}
+.capa-manuscrito img{width:auto !important;height:92% !important;max-width:none !important;flex:none;object-fit:fill !important;clip-path:inset(5.9% 6% 0 10%);transform:translateX(-2%)}
