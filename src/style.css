@@ -862,3 +862,5 @@ body.nav-espaco{padding-top:73px}
 
 .figura.par .par__imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
 @media (max-width:640px){.figura.par .par__imgs{grid-template-columns:1fr}}
+.figura.par.par--largo .par__imgs{grid-template-columns:1.9fr 1fr}
+@media (max-width:640px){.figura.par.par--largo .par__imgs{grid-template-columns:1fr}}
