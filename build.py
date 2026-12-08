@@ -253,6 +253,10 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
+  {"slug": "van-gogh-era-louco", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_Gogh_-_Almond_blossom_-_Google_Art_Project.jpg?width=2000", "tag": "Mitos da Arte",
+   "data": "2026-12-08", "data_txt": "8 dez 2026",
+   "titulo": "Van Gogh era louco?", "subtitulo": "O que as cartas, os médicos e as pinturas dizem sobre o pintor e a sua doença",
+   "resumo": "Van Gogh adoeceu gravemente, mas não pintava durante as crises. As cartas, os registros médicos e as pesquisas recentes desmontam o mito do gênio louco e revelam um pintor de estudo, método e trabalho diário."},
   {"slug": "a-necessidade-unica-senhora-da-arte", "img": "capa-wagner-akademiestrasse.jpg", "tag": "História da Arte",
    "data": "2026-12-03", "data_txt": "3 dez 2026",
    "titulo": "A necessidade, única senhora da Arte", "subtitulo": "Otto Wagner e a invenção da arquitetura moderna em Viena",
