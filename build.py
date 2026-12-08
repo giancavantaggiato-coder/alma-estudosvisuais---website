@@ -161,6 +161,7 @@ def pagina(arquivo, titulo, descricao, corpo, atual=None, solida=False, comecar=
 {corpo}
 {(fim or COMECAR) if comecar else ''}
 </main>
+{'' if arquivo in ("faca-parte.html", "404.html") else '<div class="barra-cta" aria-hidden="true" hidden><span class="barra-cta__txt">Aula experimental gratuita</span><a class="btn btn-claro" href="faca-parte.html" tabindex="-1">Agendar aula</a></div>'}
 {RODAPE}
 <script src="config.js?v={_v("config.js")}"></script>
 <script src="site.js?v={_v("site.js")}" defer></script>
@@ -724,14 +725,13 @@ def build():
         return (f'<fieldset class="escolhas"><legend>{titulo}</legend><div class="escolhas__op">' +
                 "".join(f'<label><input type="{tipo}" name="{nome}" value="{o}"><span>{o}</span></label>' for o in opcoes) +
                 '</div></fieldset>')
-    pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental no Alma: conheça o atelier, o grupo e o modo de trabalho.",
+    PASSOS = "".join(f'<li><span class="passos__n">{i:02d}</span><div><h3 class="passos__t">{t}</h3><p>{x}</p></div></li>' for i, (t, x) in enumerate(INGRESSO, 1))
+    pagina("faca-parte.html", "Aula experimental gratuita | Alma", "Agende uma aula experimental gratuita no Alma: conheça o atelier, o grupo e o modo de trabalho.",
       '''<section class="abertura escura wrap"><h1 class="t1">Aula experimental</h1>
-  <p>O ingresso no Alma começa por uma aula experimental, um primeiro contato com o atelier, o grupo e o modo de trabalho. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
-<section class="secao wrap" id="ingresso">
-  ''' + intro("Como ingressar", "", itens(INGRESSO, numerar=True)) + '''
-</section>
-<section class="wrap">
-  <form class="formulario" data-form="candidatura" novalidate>
+  <p>A aula experimental é gratuita e sem compromisso. Deixe seus dados e combinamos o dia pelo WhatsApp.</p></section>
+<section class="secao wrap agenda" id="ingresso">
+  <div class="agenda__grade">
+  <form class="formulario agenda__form" data-form="candidatura" novalidate aria-label="Pedido de aula experimental">
     <div class="grade">
       <div class="col">
         <label>Nome<input name="nome" autocomplete="name" required></label>
@@ -740,16 +740,21 @@ def build():
       </div>
       <div class="col">
         ''' + _escolhas("experiencia", "Experiência com Arte", ["Nenhuma", "Alguma", "Pratico com frequência"]) + '''
-        ''' + _escolhas("interesse", "O que quer estudar", ["Desenho", "Pintura", "Escultura", "Ainda não sei"], "checkbox") + '''
+        ''' + _escolhas("interesse", "O que quer estudar", ["Desenho", "Pintura", "Gravura", "Escultura", "Design", "Ainda não sei"], "checkbox") + '''
         ''' + _escolhas("periodo", "Período de preferência", ["Tarde", "Noite", "Sem preferência"]) + '''
         <label><span>Quer contar mais alguma coisa? <span class="opcional">(opcional)</span></span><textarea name="mensagem" rows="3" placeholder="O que procura, dias de preferência, alguma dúvida"></textarea></label>
       </div>
     </div>
     <div class="enviar"><button class="btn btn-preto" type="submit">Agendar aula experimental</button>
-      <p class="direto">Prefere falar direto? <a href="https://wa.me/5511993196228" target="_blank" rel="noopener">Chame no WhatsApp <span class="seta">↗︎</span></a></p></div>
+      <p class="direto">Respondemos pelo WhatsApp em até 1 dia útil. Prefere falar direto? <a href="https://wa.me/5511993196228" target="_blank" rel="noopener">Chame no WhatsApp <span class="seta">↗︎</span></a></p></div>
     <p class="aviso" role="status"></p>
     <p class="consentimento">Ao enviar, você concorda com a nossa <a href="privacidade.html">Política de privacidade</a>.</p>
   </form>
+  <aside class="agenda__passos" aria-labelledby="como-ingressar">
+    <h2 class="t3" id="como-ingressar">Como funciona</h2>
+    <ol class="passos" role="list">''' + PASSOS + '''</ol>
+  </aside>
+  </div>
 </section>''', comecar=False, enxuto=True)
 
     # ---------------- Contato ----------------

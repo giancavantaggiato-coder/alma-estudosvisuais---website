@@ -781,3 +781,41 @@ main:focus{outline:none}
 button[type=submit][disabled]{opacity:.6;cursor:progress}
 /* Rodapé no celular: área de toque mais generosa nos links */
 @media (max-width:759px){.rod__a{padding-block:4px}}
+/* Aula experimental: formulário em primeiro lugar; no computador, os passos ficam ao lado, fixos durante a rolagem */
+.agenda__grade{display:grid;gap:48px}
+.agenda__form{padding-bottom:0}
+.agenda__form .grade > .col:first-child,.agenda__form .grade > .col:last-child{grid-column:1 / -1}
+.agenda__form .enviar{flex-direction:column;align-items:flex-start;gap:12px;justify-content:flex-start}
+.agenda__passos{border-top:1px solid rgba(0,0,0,.12);padding-top:32px}
+.agenda__passos .t3{margin:0 0 8px}
+.passos{list-style:none;margin:0;padding:0}
+.passos li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.passos__n{font-size:.8125rem;color:var(--texto-card);padding-top:3px}
+.passos__t{font-size:1rem;font-weight:500;margin:0 0 6px}
+.passos p{font-size:.9375rem;line-height:1.55;color:var(--texto-card);margin:0}
+@media (min-width:960px){
+  .agenda__grade{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 var(--gap);align-items:start}
+  .agenda__passos{order:-1;position:sticky;top:96px;border-top:0;padding-top:0;padding-right:clamp(0px,4vw,64px)}
+  .agenda__form .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .agenda__form .grade > .col:first-child{grid-column:1 / -1}
+  .agenda__form .grade > .col:last-child{grid-column:1 / -1}
+}
+/* Celular: barra fixa com o convite para a aula experimental, depois da primeira tela e fora do rodapé */
+.barra-cta{display:none}
+@media (max-width:759px){
+  .barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--preto);color:var(--claro);transform:translateY(110%);transition:transform .25s ease}
+  .barra-cta[hidden]{display:flex}
+  .barra-cta.on{transform:none}
+  .barra-cta__txt{font-size:.875rem}
+  .barra-cta .btn{min-height:40px;padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){.barra-cta{transition:none}}
+/* Aula experimental: o formulário ocupa a coluna inteira (anula a grade antiga de 12 colunas) */
+@media (min-width:990px){
+  .agenda__form.formulario{display:block}
+  .agenda__form .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px var(--gap)}
+  .agenda__form .grade > .col:first-child{grid-column:auto}
+  .agenda__form .grade > .col:last-child{grid-column:auto}
+  .agenda__form .col{display:flex;flex-direction:column;gap:20px}
+  .agenda__form textarea{height:140px}
+}

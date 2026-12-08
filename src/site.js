@@ -61,7 +61,7 @@
   var OK = {
     whatsapp: 'Recebemos seu número. Vamos chamar você no WhatsApp para combinar a aula experimental.',
     novidades: 'Inscrição feita. Obrigado!',
-    candidatura: 'Recebemos seu pedido. Respondemos pelo WhatsApp em até 3 dias úteis para combinar a sua aula experimental.',
+    candidatura: 'Recebemos seu pedido. Respondemos pelo WhatsApp em até 1 dia útil para combinar a sua aula experimental.',
     aviso: 'Combinado. Avisamos você quando as inscrições abrirem.'
   };
   var ROTULOS = { experiencia: 'Experiência', interesse: 'Interesse', periodo: 'Período' };
@@ -212,4 +212,20 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('.termo')) { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { fechar(null); var a = document.activeElement; if (a && a.classList && a.classList.contains('termo')) a.blur(); } });
+})();
+
+// Celular: barra "Agendar aula" aparece depois da primeira tela e some perto do rodapé e de outros convites
+(function () {
+  var barra = document.querySelector('.barra-cta'); if (!barra) return;
+  var link = barra.querySelector('a'), perto = 0, alvos = document.querySelectorAll('footer.rod, .comecar, .abertura .botoes, .chamada .botoes');
+  function atualizar() {
+    var on = window.scrollY > window.innerHeight * 0.8 && perto === 0;
+    barra.classList.toggle('on', on); barra.setAttribute('aria-hidden', on ? 'false' : 'true'); link.tabIndex = on ? 0 : -1;
+  }
+  if ('IntersectionObserver' in window) {
+    var vis = new Set();
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); }); perto = vis.size; atualizar(); });
+    alvos.forEach(function (a) { io.observe(a); });
+  }
+  window.addEventListener('scroll', atualizar, { passive: true }); atualizar();
 })();
