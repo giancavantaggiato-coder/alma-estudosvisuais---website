@@ -253,7 +253,7 @@ LOJA_SEC = f'''<section class="secao wrap" id="loja">
 # ---------------- Textos do blog ----------------
 # Cada texto: um arquivo em textos/<slug>.md (markdown simples) e uma entrada aqui. O mais recente primeiro.
 TEXTOS = [
-    {"slug": "pentimento", "img": "https://api.nga.gov/iiif/1a1caf2d-5284-4849-9873-4560341a4b25/full/!1600,1600/0/default.jpg", "tag": "História da Arte", "data": "2026-12-08", "data_txt": "8 dez 2026", "titulo": "Pentimento", "subtitulo": "O arrependimento do pintor e o que ele revela sobre a pintura", "resumo": "De Leonardo a Sargent, as mudanças que os pintores fizeram durante o trabalho, como elas reaparecem com o tempo e nos exames técnicos, e o que ensinam sobre o processo de uma obra."},
+    {"slug": "pentimento", "img": "https://images.metmuseum.org/CRDImages/ep/original/SF%20Flora%20x-ray.jpg", "capa": "capa-flora-raiox", "tag": "História da Arte", "data": "2026-12-08", "data_txt": "8 dez 2026", "titulo": "Pentimento", "subtitulo": "O arrependimento do pintor e o que ele revela sobre a pintura", "resumo": "De Leonardo a Sargent, as mudanças que os pintores fizeram durante o trabalho, como elas reaparecem com o tempo e nos exames técnicos, e o que ensinam sobre o processo de uma obra."},
   {"slug": "nietzsche-e-a-arte", "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Eh_Vorwort.JPG?width=2000", "capa": "capa-manuscrito", "tag": "Teoria da Arte",
    "data": "2026-12-08", "data_txt": "8 dez 2026",
    "titulo": "Nietzsche e a Arte", "subtitulo": "O apolíneo, o dionisíaco e a Arte como o grande estimulante da vida",
