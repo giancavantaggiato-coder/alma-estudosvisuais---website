@@ -544,8 +544,7 @@ def build():
       f'''<section class="hero wrap">
   <img src="img/hero-inicio.jpg" alt="Estudantes trabalhando em esculturas num atelier" fetchpriority="high">
   <div class="chamada">
-    <div class="hero__txt"><h1 class="t1">Da ideia à Forma.<br>No seu ritmo.</h1>
-    <p class="hero__sub">Atelier de Artes Visuais<br>em São Caetano do Sul</p></div>
+    <div class="hero__txt"><h1 class="t1">Da ideia à Forma.<br>No seu ritmo.</h1></div>
     <div class="botoes"><a class="btn btn-claro" href="faca-parte.html">Agendar aula</a><a class="btn btn-linha" href="nossas-aulas.html">Nossas aulas</a></div>
   </div>
 </section>

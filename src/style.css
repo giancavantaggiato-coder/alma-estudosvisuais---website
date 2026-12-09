@@ -833,10 +833,9 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
   .ingresso-mob + .wrap .formulario{padding-top:24px}
 }
 
-/* Início: subtítulo que diz o que o Alma é, logo abaixo do título */
+/* Início: bloco do título */
 .hero__txt{grid-column:1 / span 7}
 .hero__txt h1{max-width:18em}
-.hero__sub{margin-top:14px;max-width:32em;color:rgba(253,251,232,.78);font-size:clamp(.9375rem,1.2vw,1.0625rem);line-height:1.5}
 /* Início no celular: a barra entra só depois dos botões do topo e permanece */
 @media (max-width:759px){
   body.inicio .barra-cta{transform:translateY(110%);transition:transform .25s ease}
@@ -848,8 +847,7 @@ button[type=submit][disabled]{opacity:.6;cursor:progress}
 @media (max-width:759px){
   main a.btn[href="faca-parte"]:not(.hero a),main a.btn[href="faca-parte.html"]:not(.hero a){display:none}
 }
-/* Abertura do Início: título domina; subtítulo é linha de apoio colada a ele; ações separadas do texto; botão secundário em linha para não pesar mais que o título */
-.hero__sub{font-size:clamp(.875rem,1vw,.9375rem);line-height:1.35;color:rgba(253,251,232,.72);max-width:24em;text-wrap:balance;margin-top:8px;letter-spacing:0}
+/* Abertura do Início: título sozinho com as ações; botão secundário em linha para não pesar mais que o título */
 .hero .chamada{row-gap:24px}
 .hero .botoes .btn.btn-linha{background:transparent;border-color:rgba(253,251,232,.55);color:var(--claro)}
 /* Menu volta ao rolar para cima: some ao descer, reaparece fixo no topo ao subir */
