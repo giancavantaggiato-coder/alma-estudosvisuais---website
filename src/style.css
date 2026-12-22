@@ -421,38 +421,37 @@ button,input,textarea{font:inherit;color:inherit}
 }
 
 /* ---------- Manifesto (Sobre): capítulo preto, texto corrido num só corpo ---------- */
-.manifesto{background:var(--preto);color:var(--claro);padding-top:0;padding-bottom:var(--r)}
+.manifesto{background:var(--preto);color:var(--claro);padding-top:0;padding-bottom:40px}
 .manifesto-video{margin-top:var(--r)}
+.manifesto-tit{margin:32px 0 20px}
 /* Texto inteiro, em colunas (também é o que aparece sem JavaScript) */
-.manifesto-palco{padding-top:var(--r)}
-.manifesto-palco h2{margin-bottom:28px}
-.manifesto-texto{columns:3;column-gap:calc(var(--gap) * 2);font-size:1.0625rem;line-height:1.55;outline:none}
+.manifesto-texto{columns:3;column-gap:calc(var(--gap) * 2);font-size:1.0625rem;line-height:1.55}
 .manifesto-texto p{break-inside:avoid;margin:0 0 1.15em}
 .manifesto-texto .verso{max-width:none}
-.manifesto-pe{margin-top:20px}
-/* Na rolagem: o palco fica fixo na tela e cada trecho dá lugar ao seguinte */
-.manifesto-trilho.rola{height:calc(100vh + (var(--n) - 1) * 40vh);height:calc(100svh + (var(--n) - 1) * 40svh)}
-.rola .manifesto-palco{position:sticky;top:0;height:100vh;height:100svh;padding:112px 0 40px;display:flex;flex-direction:column}
-.rola .manifesto-palco h2{margin:0}
-.rola .manifesto-texto{flex:1;min-height:0;display:grid;align-items:center;columns:auto;font-size:clamp(1.5rem,min(3.1vw,4.9vh),2.75rem);line-height:1.22;letter-spacing:-.02em;font-weight:500}
-.rola .momento{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s ease,transform 0s .25s,visibility 0s .25s}
-.rola .momento.antes{transform:translateY(-16px)}
-.rola .momento.atual{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .15s,transform .6s ease .15s,visibility 0s}
-.rola .momento p{margin:0}
-.rola .momento p + p{margin-top:.9em}
-.rola .manifesto-pe{display:flex;align-items:center;gap:32px;margin:0}
-.manifesto-linha{display:none}
-.rola .manifesto-linha{display:block;flex:1;height:1px;background:var(--linha-escura)}
-.manifesto-linha::before{content:"";display:block;height:100%;background:var(--claro);transform:scaleX(var(--p,0));transform-origin:left}
+/* Trechos lado a lado: a página rola normalmente, e o manifesto passa para o lado (dedo, trackpad, setas) */
+.manifesto-texto.lado{display:flex;columns:auto;gap:var(--gap);margin-right:calc(var(--px) * -1);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.22;letter-spacing:-.02em;font-weight:500}
+.manifesto-texto.lado::-webkit-scrollbar{display:none}
+.lado .momento{flex:0 0 64%;scroll-snap-align:start;opacity:.28;transition:opacity .4s ease;cursor:pointer}
+.lado .momento.atual{opacity:1;cursor:auto}
+.lado .momento:last-child{flex-basis:100%}
+.lado .momento p{margin:0}
+.lado .momento p + p{margin-top:.8em}
+.manifesto-pe{display:flex;align-items:center;gap:8px;margin-top:28px}
+.manifesto-seta{width:44px;height:44px;padding:0;border:0;background:none;color:var(--claro);cursor:pointer;display:grid;place-items:center;flex:none}
+.manifesto-seta:first-child{margin-left:-10px}
+.manifesto-seta svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+.manifesto-seta:disabled{opacity:.3;cursor:default}
+.manifesto-linha{flex:1;height:1px;margin:0 16px;background:var(--linha-escura)}
+.manifesto-linha::before{content:"";display:block;height:100%;background:var(--claro);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .3s ease}
+.manifesto-pe.inteiro .manifesto-seta,.manifesto-pe.inteiro .manifesto-linha{display:none}
 @media (max-width:1199px){ .manifesto-texto{columns:2} }
 @media (max-width:749px){
   .manifesto-texto{columns:1;font-size:1rem}
-  .manifesto-trilho.rola{height:calc(100svh + (var(--n) - 1) * 50svh)}
-  .rola .manifesto-palco{padding:96px 0 88px}
-  .rola .manifesto-pe{gap:20px}
-  .rola .manifesto-texto{font-size:clamp(1.125rem,min(6.1vw,3.1vh),1.625rem)}
+  .manifesto-texto.lado{font-size:clamp(1.125rem,5.6vw,1.5rem)}
+  .lado .momento{flex-basis:88%}
+  .manifesto-linha{margin:0 8px}
 }
-@media (prefers-reduced-motion:reduce){ .rola .momento,.rola .momento.antes,.rola .momento.atual{transition:none;transform:none} }
+@media (prefers-reduced-motion:reduce){ .lado .momento,.manifesto-linha::before{transition:none} }
 .sobre-capitulo .abertura{padding-bottom:var(--r)}
 @media (min-width:1280px){ .manifesto-texto{font-size:1.125rem} }
 @media (max-width:749px){ .manifesto-texto{font-size:1rem} .manifesto-texto.fechado{max-height:16em} }

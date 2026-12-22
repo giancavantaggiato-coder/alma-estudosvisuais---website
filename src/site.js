@@ -177,42 +177,39 @@
   }
 })();
 
-// Manifesto (Sobre): a rolagem da página passa os trechos; o botão abre o texto inteiro
+// Manifesto (Sobre): os trechos passam para o lado, sem prender a rolagem da página; o botão abre o texto inteiro
 (function(){
-  var tr = document.getElementById('manifesto-trilho'), t = document.getElementById('manifesto-texto');
-  if (!tr || !t || !window.CSS || !CSS.supports('height','1svh')) return;
-  var ms = [].slice.call(t.querySelectorAll('.momento')), palco = tr.querySelector('.manifesto-palco');
-  var pe = tr.querySelector('.manifesto-pe'), b = tr.querySelector('.manifesto-abrir');
-  var inteiro = false, largura = 0, pedido = 0;
+  var t = document.getElementById('manifesto-texto'), pe = document.querySelector('.manifesto-pe');
+  if (!t || !pe) return;
+  var ms = [].slice.call(t.querySelectorAll('.momento')), setas = [].slice.call(pe.querySelectorAll('.manifesto-seta'));
+  var b = pe.querySelector('.manifesto-abrir'), n = 0, inteiro = false, pedido = 0;
+  var suave = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
+  function x(k){ return ms[k].offsetLeft - ms[0].offsetLeft; }
   function pintar(){
     pedido = 0;
-    if (!tr.classList.contains('rola')) return;
-    var curso = tr.offsetHeight - palco.offsetHeight;
-    var p = Math.max(0, Math.min(1, -tr.getBoundingClientRect().top / curso));
-    var n = Math.min(ms.length - 1, Math.floor(p * ms.length));
-    ms.forEach(function(m, k){ m.classList.toggle('atual', k === n); m.classList.toggle('antes', k < n); });
-    pe.style.setProperty('--p', p);
+    if (inteiro) return;
+    var p = t.scrollLeft; n = 0;
+    ms.forEach(function(m, k){ if (Math.abs(x(k) - p) < Math.abs(x(n) - p)) n = k; });
+    ms.forEach(function(m, k){ m.classList.toggle('atual', k === n); });
+    setas[0].disabled = n === 0; setas[1].disabled = n === ms.length - 1;
+    pe.style.setProperty('--p', (n + 1) / ms.length);
   }
-  function pedir(){ if (!pedido) pedido = requestAnimationFrame(pintar); }
-  // Tela baixa demais para o maior trecho (celular deitado, por exemplo): texto inteiro em colunas
-  function montar(){
-    tr.classList.toggle('rola', !inteiro);
-    var cabe = inteiro || ms.every(function(m){ return m.offsetHeight <= t.clientHeight; });
-    if (!cabe) tr.classList.remove('rola');
-    pe.hidden = !cabe;
-    pintar();
-  }
+  function ir(k){ t.scrollTo({left: x(Math.max(0, Math.min(ms.length - 1, k))), behavior: suave}); }
+  t.classList.add('lado'); pe.hidden = false; pintar();
+  t.addEventListener('scroll', function(){ if (!pedido) pedido = requestAnimationFrame(pintar); }, {passive:true});
+  t.addEventListener('keydown', function(e){
+    if (inteiro || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault(); ir(n + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+  setas.forEach(function(s){ s.addEventListener('click', function(){ ir(n + Number(s.dataset.m)); }); });
+  ms.forEach(function(m, k){ m.addEventListener('click', function(){ if (!inteiro && k !== n) ir(k); }); });
   b.addEventListener('click', function(){
-    inteiro = !inteiro; montar();
+    inteiro = !inteiro;
+    t.classList.toggle('lado', !inteiro); pe.classList.toggle('inteiro', inteiro);
     b.setAttribute('aria-expanded', inteiro ? 'true' : 'false');
     b.textContent = inteiro ? 'Recolher' : 'Ler o manifesto completo';
-    window.scrollTo({top: tr.getBoundingClientRect().top + window.scrollY - (inteiro ? 40 : 0), behavior: 'instant'});
-    if (inteiro) t.focus({preventScroll:true});
+    if (!inteiro) { t.scrollLeft = 0; pintar(); document.querySelector('.manifesto-tit').scrollIntoView({block:'center'}); }
   });
-  window.addEventListener('scroll', pedir, {passive:true});
-  window.addEventListener('resize', function(){ if (window.innerWidth !== largura) { largura = window.innerWidth; montar(); } else pedir(); });
-  largura = window.innerWidth; montar();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(montar);
 })();
 
 // Rodapé: voltar ao topo

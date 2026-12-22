@@ -603,7 +603,7 @@ def build():
                        for linha in v.split(" / "))
     _est = ['<p class="versos">' + "".join(_verso(x) for x in v) + "</p>" for v in
       [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver | ainda está por ser criada.", "E nossa natureza é criadora."]]]
-    # Na rolagem, cada momento ocupa a tela por vez; as estrofes curtas vão em pares
+    # Os trechos passam para o lado, um por vez; as estrofes curtas vão em pares
     assert len(_est) == 14, "o manifesto mudou: rever os pares de MOMENTOS"
     MOMENTOS = [[0], [1], [2], [3], [4, 5], [6], [7, 8], [9], [10, 11], [12, 13]]
     momentos = "".join('<div class="momento">' + "".join(_est[k] for k in m) + "</div>" for m in MOMENTOS)
@@ -619,15 +619,13 @@ def build():
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
   {VIDEO_MANIFESTO}
-  <div class="manifesto-trilho" id="manifesto-trilho" style="--n:{len(MOMENTOS)}">
-    <div class="manifesto-palco">
-      <h2 class="t3">Manifesto</h2>
-      <div class="manifesto-texto" id="manifesto-texto" tabindex="-1">{momentos}</div>
-      <div class="manifesto-pe" hidden>
-        <div class="manifesto-linha" aria-hidden="true"></div>
-        <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="false">Ler o manifesto completo</button>
-      </div>
-    </div>
+  <h2 class="t3 manifesto-tit">Manifesto</h2>
+  <div class="manifesto-texto" id="manifesto-texto" tabindex="0" role="region" aria-label="Manifesto">{momentos}</div>
+  <div class="manifesto-pe" hidden>
+    <button type="button" class="manifesto-seta" data-m="-1" aria-label="Trecho anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button type="button" class="manifesto-seta" data-m="1" aria-label="Próximo trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="manifesto-linha" aria-hidden="true"></div>
+    <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="false">Ler o manifesto completo</button>
   </div>
 </section>
 <section class="secao wrap" id="historia">
