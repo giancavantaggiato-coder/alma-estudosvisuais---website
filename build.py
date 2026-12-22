@@ -41,7 +41,7 @@ def nav(atual, solida=False):
 def comecar_html(extra="", botao=True):
     btn = '<a class="btn btn-preto" href="faca-parte.html">Agendar aula</a>' if botao else ''
     return f'''<section class="comecar wrap" id="comecar">
-  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental de uma hora, em que você conhece o atelier e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
+  <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2><div class="direita"><div class="corpo"><p>O primeiro passo é uma aula experimental de 45 minutos, em que você conhece o atelier e o modo de trabalho. Preencha o formulário e combinamos o dia pelo WhatsApp.</p></div>{btn}</div></div>{extra}
 </section>'''
 COMECAR = comecar_html()
 
@@ -667,7 +667,7 @@ def build():
         return f'''<form class="avise" data-form="aviso" novalidate><input type="hidden" name="interesse" value="{t}"><label class="sr" for="avise-{k}">Seu e-mail para saber quando {t} abrir</label><input class="campo" id="avise-{k}" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required><button class="btn btn-preto" type="submit">Avise-me</button></form><p class="aviso" role="status"></p>'''
     ATELIER_FIM = '''<section class="comecar wrap" id="comecar">
   <div class="duas intro rev"><h2 class="t2">Sua formação começa agora</h2>
-    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental de uma hora, em que você conhece o atelier e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div></div>
+    <div class="direita preparo__item preparo__item--atelier"><p class="corpo">Formação para adultos, em aulas coletivas com acompanhamento individual. O primeiro passo é uma aula experimental de 45 minutos, em que você conhece o atelier e o modo de trabalho.</p><div class="preparo__acao"><a class="btn btn-preto" href="faca-parte.html">Agendar aula</a></div></div></div>
 </section>'''
     # Ficha das aulas: ficha técnica presa à foto, na coluna da direita; só com dados confirmados
     INFO_AULAS = '<section class="wrap ficha" aria-label="Informações das aulas"><dl>' + "".join(
@@ -855,7 +855,7 @@ def build():
     # ---------------- Termos e condições (do atelier, diferentes dos da loja) ----------------
     TERMOS = [
       ("1. Sobre estes termos", "<p>Estes termos valem para o site almaestudosvisuais.com.br e para as aulas do Alma Centro de Estudos Visuais, CNPJ 66.843.784/0001-28, Rua São Paulo, 864, São Caetano do Sul – SP. Ao agendar uma aula experimental ou se matricular, você concorda com eles. As compras na loja Alma Materiais Artísticos seguem os termos próprios da loja.</p>"),
-      ("2. Aula experimental", "<p>A aula experimental é gratuita e não cria compromisso de matrícula. Depois do pedido feito pelo site, combinamos o dia pelo WhatsApp. A aula dura uma hora e acontece em um dia combinado, fora do horário das turmas. Nela, você conhece o espaço e o modo como estudamos, e conversamos sobre as aulas, o seu repertório e o que pretende estudar.</p><p>Se não puder comparecer no dia combinado, avise pelo WhatsApp para remarcarmos.</p>"),
+      ("2. Aula experimental", "<p>A aula experimental é gratuita e não cria compromisso de matrícula. Depois do pedido feito pelo site, combinamos o dia pelo WhatsApp. A aula dura 45 minutos e acontece em um dia combinado, fora do horário das turmas. Nela, você conhece o espaço e o modo como estudamos, e conversamos sobre as aulas, o seu repertório e o que pretende estudar.</p><p>Se não puder comparecer no dia combinado, avise pelo WhatsApp para remarcarmos.</p>"),
       ("3. Matrícula e aulas", "<p>Quem decide continuar escolhe a frequência, de uma a três aulas por semana ou um pacote de aulas no mês, e os dias fixos de aula, de acordo com as vagas disponíveis. Cada aula dura 3 horas, e as turmas acontecem à tarde e à noite.</p><p>O atelier funciona como um grupo único, com acompanhamento individual. Todos começam pelo currículo básico de Desenho e Plástica e, depois, cada aluno escolhe o material em que vai se aprofundar.</p><p>O acompanhamento da agenda, das faltas e das reposições é feito pelo app do aluno.</p>"),
       ("4. Mensalidade e pagamento", "<p>O valor da mensalidade corresponde à frequência escolhida e é apresentado na aula experimental. A mensalidade vence todo mês no dia escolhido pelo aluno, entre os dias 1 e 28, e é paga pelas formas indicadas no app ou combinadas com o atelier.</p><p>Se houver atraso, entramos em contato para conversar e encontrar a melhor solução. Não cobramos multa nem juros.</p>"),
       ("5. Mudanças de frequência, dias e vencimento", "<p>Mudanças de frequência, de dias de aula ou de data de vencimento são pedidas pelo app e passam a valer depois de aprovadas pela direção. Mudanças de dias dependem de vaga no atelier.</p>"),
