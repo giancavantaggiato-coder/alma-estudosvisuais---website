@@ -685,7 +685,7 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 /* Número, tema e título partem da borda esquerda da foto, como nos outros cartões */
 .lido__txt{display:flex;flex-direction:column;gap:6px;min-width:0}
 .lido__txt .cat{font-size:.75rem;line-height:1.4;color:var(--texto-card)}
-.lido__txt .cat::before{content:counter(lido);margin-right:8px;font-weight:500;color:var(--preto);font-variant-numeric:tabular-nums}
+.lido__txt .cat::before{content:"#" counter(lido);margin-right:8px;font-weight:500;color:var(--preto);font-variant-numeric:tabular-nums}
 .lido .t3{font-size:1rem;line-height:1.3;text-wrap:balance}
 .lido:hover .t3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
