@@ -43,7 +43,7 @@ O *disegno interno* é o conceito formado na mente, que permite reconhecer qualq
 <p class="fonte">Federico Zuccaro, <em>L'idea de' pittori, scultori et architetti</em>, 1607, citado por Moshe Barasch, <em>Theories of Art</em>, p. 299. Tradução livre<sup class="nota-ref"><a href="#nota-4" id="ref-4">4</a></sup></p>
 </div>
 
-Zuccaro levou a ideia ao extremo. Num jogo de palavras típico da época, decompôs *disegno* em *di-segn-o* e leu ali o sinal de Deus no homem.<sup class="nota-ref"><a href="#nota-5" id="ref-5">5</a></sup> O exagero, porém, não apaga o essencial. O Desenho abrange tudo o que vai da imagem na mente à linha no papel.
+Zuccaro levou a ideia ao extremo. Num jogo de palavras típico da época, decompôs *disegno* em *di-segn-o* e leu ali o sinal de Deus no homem. O exagero, porém, não apaga o essencial. O Desenho abrange tudo o que vai da imagem na mente à linha no papel.
 
 ### Desenho e cor
 
@@ -57,6 +57,10 @@ Do lado veneziano, Lodovico Dolce respondia que invenção, desenho e cor tinham
 
 No Alma, o Desenho é a base de todos os cursos, da pintura à escultura. A razão está menos na tradição do que no que nele se forma, o que Cennini chamava de desenho dentro da cabeça — a capacidade de ver a proporção do todo com as partes, de organizar a Configuração antes de executá-la, de saber o que se quer antes de tocar o material. A técnica de cada meio vem depois e se apoia nessa base. Escrever Desenho com maiúscula é um modo de lembrar que ele é, ao mesmo tempo, ideia e linha.
 
+## Glossário
+
+**Di-segn-o.** Zuccaro separa a palavra em três partes. As letras das pontas, *di* e *o*, juntas formam *Dio*, que em italiano quer dizer Deus. O que fica no meio, *segn*, remete a *segno*, sinal. Lida assim, a palavra *disegno* conteria a expressão *segno di Dio*, sinal de Deus, que para Zuccaro indicava a presença do divino no homem.
+
 ## Referências
 
 <div class="notas">
@@ -64,7 +68,6 @@ No Alma, o Desenho é a base de todos os cursos, da pintura à escultura. A raz�
 <p id="nota-2"><a href="#ref-2">2</a>. VASARI, Giorgio. <em>Le vite de' più eccellenti pittori, scultori e architettori</em>. 2. ed. Firenze: Giunti, 1568. Introdução.</p>
 <p id="nota-3"><a href="#ref-3">3</a>. PANOFSKY, Erwin. <em>Meaning in the Visual Arts</em>. Garden City: Doubleday, 1955.</p>
 <p id="nota-4"><a href="#ref-4">4</a>. ZUCCARO, Federico. <em>L'idea de' pittori, scultori et architetti</em>, 1607, citado por BARASCH, Moshe. <em>Theories of Art: From Plato to Winckelmann</em>. New York: Routledge, p. 299.</p>
-<p id="nota-5"><a href="#ref-5">5</a>. Zuccaro separa a palavra em três partes. As letras das pontas, <em>di</em> e <em>o</em>, juntas formam <em>Dio</em>, que em italiano quer dizer Deus. O que fica no meio, <em>segn</em>, remete a <em>segno</em>, sinal. Lida assim, a palavra <em>disegno</em> conteria a expressão <em>segno di Dio</em> — sinal de Deus —, que para Zuccaro indicava a presença do divino no homem.</p>
 </div>
 
 ## Bibliografia complementar

@@ -761,8 +761,9 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .termo:focus .termo__def,.termo.aberto .termo__def{opacity:1;visibility:visible}
 .termo.esq .termo__def{left:0;transform:none}
 .termo.dir .termo__def{left:auto;right:0;transform:none}
+@media (min-width:750px){ .termo.baixo .termo__def{bottom:auto;top:calc(100% + 10px)} }
 @media (max-width:749px){
-  .termo__def{position:fixed;left:16px;right:16px;bottom:16px;top:auto;width:auto;transform:none;padding:18px 20px;font-size:.9375rem}
+  .termo__def{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));max-height:60vh;overflow:auto;top:auto;width:auto;transform:none;padding:18px 20px;font-size:.9375rem}
   .termo.esq .termo__def,.termo.dir .termo__def{left:16px;right:16px}
 }
 .leia-tambem .posts{margin-top:24px}

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera o site estático do Alma a partir de modelos simples (sem dependências).
 Saída em ./site — é essa pasta que vai para a hospedagem."""
+import unicodedata
 import os, re, shutil, html, json, hashlib
 
 RAIZ = os.path.dirname(os.path.abspath(__file__))
@@ -418,8 +419,16 @@ def separar_apendice(md):
         (secoes[atual] if atual else corpo).append(linha)
     return "\n".join(corpo), {k: "\n".join(v).strip() for k, v in secoes.items()}
 
+# Padrão do blog: Referências só traz fontes; explicação de termo vai no Glossário e aparece no texto ao passar o mouse.
+# Cada item: **Termo.** Definição. Quando a forma no texto é outra: **Termo {forma no texto}.** Definição.
 def ler_glossario(md):
-    return [(m.group(1).strip(), m.group(2).strip()) for m in re.finditer(r"^\*\*(.+?)\.\*\*\s+(.+)$", md, re.M)]
+    """Lista em ordem alfabética de (termo, definição, forma procurada no texto)."""
+    itens = []
+    for m in re.finditer(r"^\*\*(.+?)\.\*\*\s+(.+)$", md, re.M):
+        t = re.match(r"(.+?)(?:\s*\{(.+)\})?$", m.group(1).strip())
+        itens.append((t.group(1), m.group(2).strip(), t.group(2) or t.group(1)))
+    chave = lambda i: unicodedata.normalize("NFKD", i[0]).encode("ascii", "ignore").decode().lower()
+    return sorted(itens, key=chave)
 
 def render_apendice(secoes):
     partes = []
@@ -428,7 +437,7 @@ def render_apendice(secoes):
         if not md: continue
         if nome == "Glossário":
             itens = ler_glossario(md)
-            html_ = '<dl class="apx-glossario">' + "".join(f'<div><dt>{_inline(t)}</dt><dd>{_inline(d)}</dd></div>' for t, d in itens) + '</dl>'
+            html_ = '<dl class="apx-glossario">' + "".join(f'<div><dt>{_inline(t)}</dt><dd>{_inline(d)}</dd></div>' for t, d, _ in itens) + '</dl>'
         elif nome == "Referências":
             notas = re.findall(r'<p id="nota-(\d+)"><a href="#ref-\d+">\d+</a>\.?\s*(.*?)</p>', md, re.S)
             if notas:
@@ -451,9 +460,9 @@ def marcar_termos(corpo_html, glossario):
     def nos_paragrafos(m):
         p_html = m.group(0)
         pedacos = re.split(r"(<[^>]+>)", p_html)
-        for t, d in glossario:
+        for t, d, forma in glossario:
             if t in feitos: continue
-            rx = re.compile(r"(?<![\w-])(" + re.escape(t) + r")(s|es)?(?![\w-])", re.I)
+            rx = re.compile(r"(?<![\w-])(" + re.escape(forma) + r")(s|es)?(?![\w-])", re.I)
             for i, ped in enumerate(pedacos):
                 if ped.startswith("<") or not ped: continue
                 if i > 0 and re.match(r"<a\b|<sup", pedacos[i-1] or ""): continue
@@ -464,7 +473,10 @@ def marcar_termos(corpo_html, glossario):
                     pedacos[i] = ped[:mm.start()] + f'<span class="termo" tabindex="0" role="button" aria-label="{html.escape(alvo)}: ver definição">{alvo}<span class="termo__def" role="tooltip"><strong>{html.escape(t)}.</strong> {definicao}</span></span>' + ped[mm.end():]
                     feitos.add(t); break
         return "".join(pedacos)
-    return re.sub(r"<p>.*?</p>", nos_paragrafos, corpo_html, flags=re.S)
+    saida = re.sub(r"<p>.*?</p>", nos_paragrafos, corpo_html, flags=re.S)
+    for t, _, _ in glossario:
+        if t not in feitos: print(f"AVISO: termo do glossário não encontrado no texto: {t}")
+    return saida
 
 def src_img(x): return x["img"] if x["img"].startswith("http") else "img/" + x["img"]
 def cls_capa(x): return (" " + x["capa"]) if x.get("capa") else ""

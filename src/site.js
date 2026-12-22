@@ -215,9 +215,10 @@ document.querySelectorAll('[data-topo]').forEach(function (a) {
   if (!termos.length) return;
   function fechar(exceto){ termos.forEach(function(t){ if (t !== exceto) t.classList.remove('aberto'); }); }
   function ajustar(t){
-    t.classList.remove('esq','dir');
+    t.classList.remove('esq','dir','baixo');
     if (window.innerWidth < 750) return;
     var r = t.getBoundingClientRect(), meio = r.left + r.width / 2;
+    var d = t.querySelector('.termo__def'); if (d && r.top - d.offsetHeight < 90) t.classList.add('baixo');
     if (meio < 180) t.classList.add('esq'); else if (window.innerWidth - meio < 180) t.classList.add('dir');
   }
   termos.forEach(function(t){
