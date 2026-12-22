@@ -625,7 +625,7 @@ def build():
     <button type="button" class="manifesto-seta" data-m="-1" aria-label="Trecho anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
     <button type="button" class="manifesto-seta" data-m="1" aria-label="Próximo trecho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <div class="manifesto-linha" aria-hidden="true"></div>
-    <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="false">Ler o manifesto completo</button>
+    <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="false">Ler completo</button>
   </div>
 </section>
 <section class="secao wrap" id="historia">

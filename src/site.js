@@ -207,7 +207,7 @@
     inteiro = !inteiro;
     t.classList.toggle('lado', !inteiro); pe.classList.toggle('inteiro', inteiro);
     b.setAttribute('aria-expanded', inteiro ? 'true' : 'false');
-    b.textContent = inteiro ? 'Recolher' : 'Ler o manifesto completo';
+    b.textContent = inteiro ? 'Recolher' : 'Ler completo';
     if (!inteiro) { t.scrollLeft = 0; pintar(); document.querySelector('.manifesto-tit').scrollIntoView({block:'center'}); }
   });
 })();
