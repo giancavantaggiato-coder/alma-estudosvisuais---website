@@ -201,11 +201,11 @@ FRENTE_LINK = {"Nosso atelier": "nossas-aulas.html#frentes", "Jovens Artistas": 
 
 def lista(itens): return "".join(f"<p><strong>{t}.</strong> {d}</p>" for t, d in itens)
 
-PERCURSO = [("Aula experimental", "Uma hora no atelier, em um dia combinado, para conhecer o espaço e o modo como trabalhamos."),
+PERCURSO = [("Aula experimental", "45 minutos no atelier, em um dia combinado, para conhecer o espaço e o modo como trabalhamos."),
             ("Currículo básico", "Desenho e Plástica, o mesmo começo para todos, com ou sem experiência."),
             ("Formação contínua", "Depois do currículo básico, o aluno escolhe o seu material — aquarela, guache, acrílica, óleo, escultura ou gravura — e se aprofunda nele pelo tempo que quiser.")]
 INGRESSO = [("Agendamento", "Respondemos pelo WhatsApp com os horários disponíveis e combinamos a data da sua aula."),
-            ("Aula experimental", "Uma hora no atelier, em um dia combinado, para conhecer o espaço e o modo como estudamos e conversar sobre o que você pretende estudar."),
+            ("Aula experimental", "45 minutos no atelier, em um dia combinado, para conhecer o espaço e o modo como estudamos e conversar sobre o que você pretende estudar."),
             ("Matrícula", "Se decidir continuar, definimos a frequência semanal, os dias fixos e o início do currículo básico de Desenho e Plástica.")]
 
 # Vídeo "Como são nossas aulas": img/percurso.mp4 (hoje um vídeo vazio, só para ocupar o lugar; troque pelo vídeo final).
