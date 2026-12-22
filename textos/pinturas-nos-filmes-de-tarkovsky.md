@@ -65,7 +65,7 @@ Em *Nostalgia*, de 1983, a *Madonna del Parto* de Piero della Francesca também 
 
 Em *Esculpir o tempo*, Tarkovsky recorre a um conceito japonês que conheceu por um relato do jornalista soviético Vsevolod Ovchinnikov. É *sabi*, que a edição brasileira grafa *saba*, a beleza que o tempo deixa nas coisas, como a madeira escurecida, a pedra áspera e a pátina. Ele afirma que o cinema seria a manifestação ideal desse conceito.<sup class="nota-ref"><a href="#nota-2" id="ref-2-4">2</a></sup> Nos filmes, as pinturas raramente aparecem como originais. São reproduções impressas em livros, cópias montadas no cenário, ícones com a superfície fissurada. O que a câmera registra é a obra já atravessada por sua história material e por sua circulação.
 
-Ao falar do retrato de Ginevra, Tarkovsky deu a razão mais direta para essa presença. Precisava dele para introduzir um elemento atemporal entre os momentos que se sucedem diante dos nossos olhos.<sup class="nota-ref"><a href="#nota-2" id="ref-2-5">2</a></sup> Num filme, é o diretor quem decide quanto dura cada plano, enquanto a pintura deixa esse tempo a quem a olha. Quando a câmera percorre uma pintura devagar, o espectador do cinema experimenta a demora que a observação de uma obra exige.
+Tarkovsky explicou por que levou o retrato de Ginevra para *O espelho*. Precisava dele para introduzir um elemento atemporal entre os momentos que se sucedem diante dos nossos olhos.<sup class="nota-ref"><a href="#nota-2" id="ref-2-5">2</a></sup> Num filme, é o diretor quem decide quanto dura cada plano, enquanto a pintura deixa esse tempo a quem a olha. Quando a câmera percorre uma pintura devagar, o espectador do cinema experimenta a demora que a observação de uma obra exige.
 
 ## Referências
 
