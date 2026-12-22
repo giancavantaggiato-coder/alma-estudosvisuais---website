@@ -177,18 +177,42 @@
   }
 })();
 
-// Manifesto (Sobre): mostra o começo e abre o texto inteiro no mesmo lugar
+// Manifesto (Sobre): a rolagem da página passa os trechos; o botão abre o texto inteiro
 (function(){
-  var t = document.getElementById('manifesto-texto');
-  var b = document.querySelector('.manifesto-abrir');
-  if (!t || !b) return;
-  t.classList.add('fechado'); b.hidden = false; b.setAttribute('aria-expanded','false');
+  var tr = document.getElementById('manifesto-trilho'), t = document.getElementById('manifesto-texto');
+  if (!tr || !t || !window.CSS || !CSS.supports('height','1svh')) return;
+  var ms = [].slice.call(t.querySelectorAll('.momento')), palco = tr.querySelector('.manifesto-palco');
+  var pe = tr.querySelector('.manifesto-pe'), b = tr.querySelector('.manifesto-abrir');
+  var inteiro = false, largura = 0, pedido = 0;
+  function pintar(){
+    pedido = 0;
+    if (!tr.classList.contains('rola')) return;
+    var curso = tr.offsetHeight - palco.offsetHeight;
+    var p = Math.max(0, Math.min(1, -tr.getBoundingClientRect().top / curso));
+    var n = Math.min(ms.length - 1, Math.floor(p * ms.length));
+    ms.forEach(function(m, k){ m.classList.toggle('atual', k === n); m.classList.toggle('antes', k < n); });
+    pe.style.setProperty('--p', p);
+  }
+  function pedir(){ if (!pedido) pedido = requestAnimationFrame(pintar); }
+  // Tela baixa demais para o maior trecho (celular deitado, por exemplo): texto inteiro em colunas
+  function montar(){
+    tr.classList.toggle('rola', !inteiro);
+    var cabe = inteiro || ms.every(function(m){ return m.offsetHeight <= t.clientHeight; });
+    if (!cabe) tr.classList.remove('rola');
+    pe.hidden = !cabe;
+    pintar();
+  }
   b.addEventListener('click', function(){
-    var aberto = t.classList.toggle('fechado') === false;
-    b.setAttribute('aria-expanded', aberto ? 'true' : 'false');
-    b.textContent = aberto ? 'Recolher' : 'Ler o manifesto completo';
-    if (!aberto) document.getElementById('manifesto').scrollIntoView({behavior:'smooth'});
+    inteiro = !inteiro; montar();
+    b.setAttribute('aria-expanded', inteiro ? 'true' : 'false');
+    b.textContent = inteiro ? 'Recolher' : 'Ler o manifesto completo';
+    window.scrollTo({top: tr.getBoundingClientRect().top + window.scrollY - (inteiro ? 40 : 0), behavior: 'instant'});
+    if (inteiro) t.focus({preventScroll:true});
   });
+  window.addEventListener('scroll', pedir, {passive:true});
+  window.addEventListener('resize', function(){ if (window.innerWidth !== largura) { largura = window.innerWidth; montar(); } else pedir(); });
+  largura = window.innerWidth; montar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(montar);
 })();
 
 // Rodapé: voltar ao topo

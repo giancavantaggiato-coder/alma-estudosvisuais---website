@@ -422,12 +422,37 @@ button,input,textarea{font:inherit;color:inherit}
 
 /* ---------- Manifesto (Sobre): capítulo preto, texto corrido num só corpo ---------- */
 .manifesto{background:var(--preto);color:var(--claro);padding-top:0;padding-bottom:var(--r)}
-.manifesto .duas{align-items:start}
-.manifesto-video{margin-bottom:32px}
-.manifesto-texto{font-size:1.0625rem;line-height:1.6;letter-spacing:0;color:var(--claro);max-width:34em;text-wrap:pretty}
-.manifesto-texto p + p{margin-top:.75em}
-.manifesto-texto.fechado{max-height:14em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
-.manifesto-abrir{margin-top:28px}
+.manifesto-video{margin-top:var(--r)}
+/* Texto inteiro, em colunas (também é o que aparece sem JavaScript) */
+.manifesto-palco{padding-top:var(--r)}
+.manifesto-palco h2{margin-bottom:28px}
+.manifesto-texto{columns:3;column-gap:calc(var(--gap) * 2);font-size:1.0625rem;line-height:1.55;outline:none}
+.manifesto-texto p{break-inside:avoid;margin:0 0 1.15em}
+.manifesto-texto .verso{max-width:none}
+.manifesto-pe{margin-top:20px}
+/* Na rolagem: o palco fica fixo na tela e cada trecho dá lugar ao seguinte */
+.manifesto-trilho.rola{height:calc(100vh + (var(--n) - 1) * 40vh);height:calc(100svh + (var(--n) - 1) * 40svh)}
+.rola .manifesto-palco{position:sticky;top:0;height:100vh;height:100svh;padding:112px 0 40px;display:flex;flex-direction:column}
+.rola .manifesto-palco h2{margin:0}
+.rola .manifesto-texto{flex:1;min-height:0;display:grid;align-items:center;columns:auto;font-size:clamp(1.5rem,min(3.1vw,4.9vh),2.75rem);line-height:1.22;letter-spacing:-.02em;font-weight:500}
+.rola .momento{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s ease,transform 0s .25s,visibility 0s .25s}
+.rola .momento.antes{transform:translateY(-16px)}
+.rola .momento.atual{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease .15s,transform .6s ease .15s,visibility 0s}
+.rola .momento p{margin:0}
+.rola .momento p + p{margin-top:.9em}
+.rola .manifesto-pe{display:flex;align-items:center;gap:32px;margin:0}
+.manifesto-linha{display:none}
+.rola .manifesto-linha{display:block;flex:1;height:1px;background:var(--linha-escura)}
+.manifesto-linha::before{content:"";display:block;height:100%;background:var(--claro);transform:scaleX(var(--p,0));transform-origin:left}
+@media (max-width:1199px){ .manifesto-texto{columns:2} }
+@media (max-width:749px){
+  .manifesto-texto{columns:1;font-size:1rem}
+  .manifesto-trilho.rola{height:calc(100svh + (var(--n) - 1) * 50svh)}
+  .rola .manifesto-palco{padding:96px 0 88px}
+  .rola .manifesto-pe{gap:20px}
+  .rola .manifesto-texto{font-size:clamp(1.125rem,min(6.1vw,3.1vh),1.625rem)}
+}
+@media (prefers-reduced-motion:reduce){ .rola .momento,.rola .momento.antes,.rola .momento.atual{transition:none;transform:none} }
 .sobre-capitulo .abertura{padding-bottom:var(--r)}
 @media (min-width:1280px){ .manifesto-texto{font-size:1.125rem} }
 @media (max-width:749px){ .manifesto-texto{font-size:1rem} .manifesto-texto.fechado{max-height:16em} }
@@ -441,10 +466,6 @@ button,input,textarea{font:inherit;color:inherit}
 .continuar .cartao:hover .foto img{opacity:.88}
 .continuar .cartao .foto img{transition:opacity .2s ease}
 
-@media (max-width:989px){
-  .manifesto .rotulo,.manifesto .texto{grid-column:1 / -1}
-  .manifesto .rotulo{position:static;margin-bottom:24px}
-}
 @media (max-width:749px){
   .continuar .tres.dois{grid-template-columns:1fr}
 }
@@ -614,14 +635,6 @@ p,.corpo,dd,figcaption{text-wrap:pretty}
 .versos{text-wrap:wrap}
 .versos .verso{display:block;max-width:90%;text-wrap:balance}  /* nenhum verso encosta na borda da coluna */
 .versos .vtrecho{white-space:nowrap}
-/* Manifesto centralizado no celular, como as aberturas */
-@media (max-width:749px){
-  .manifesto .duas h2,.manifesto .direita{text-align:center}
-  .manifesto .direita{align-items:center}
-  .manifesto-texto{margin-left:auto;margin-right:auto}
-  .versos .verso{margin-left:auto;margin-right:auto}
-  .manifesto-abrir{margin-left:auto;margin-right:auto;display:flex}
-}
 
 /* Texto corrido dos artigos: quebra normal. O text-wrap:pretty do Safari encurtava linhas no meio do parágrafo;
    as viúvas continuam evitadas pelo &nbsp; que o build.py coloca antes da última palavra */

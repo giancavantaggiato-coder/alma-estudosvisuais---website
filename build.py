@@ -601,8 +601,12 @@ def build():
     def _verso(v):
         return "".join('<span class="verso">' + " ".join(f'<span class="vtrecho">{t.strip()}</span>' for t in linha.split(" | ")) + "</span>"
                        for linha in v.split(" / "))
-    estrofes = "".join('<p class="versos">' + "".join(_verso(x) for x in v) + "</p>" for v in
-      [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver | ainda está por ser criada.", "E nossa natureza é criadora."]])
+    _est = ['<p class="versos">' + "".join(_verso(x) for x in v) + "</p>" for v in
+      [["Nossa natureza é criadora."] + MANIFESTO[0]] + MANIFESTO[1:] + [["A vida que queremos viver | ainda está por ser criada.", "E nossa natureza é criadora."]]]
+    # Na rolagem, cada momento ocupa a tela por vez; as estrofes curtas vão em pares
+    assert len(_est) == 14, "o manifesto mudou: rever os pares de MOMENTOS"
+    MOMENTOS = [[0], [1], [2], [3], [4, 5], [6], [7, 8], [9], [10, 11], [12, 13]]
+    momentos = "".join('<div class="momento">' + "".join(_est[k] for k in m) + "</div>" for m in MOMENTOS)
     HISTORIA = ("<p>O Alma começou como o atelier de Giancarlo Avantaggiato, em São Caetano do Sul, onde ele desenvolvia o próprio trabalho de pintura e escultura. Pouco depois, uma colega passou a dividir o espaço para conduzir uma prática de desenho, e as primeiras aulas surgiram desse convívio. As turmas cresceram, e o atelier foi ganhando a forma de uma escola sem deixar de ser um lugar de produção.</p>"
       "<p>Nosso modo de ensinar se apoia no que o ensino de Arte construiu ao longo de sua história e o traz para o presente. A formação começa pelo desenvolvimento da percepção e acompanha o processo de cada aluno na construção de sua expressão, com cada material e suporte. Todos passam pela mesma base de Desenho e Plástica e, depois, seguem caminhos próprios, lado a lado com pessoas em diferentes momentos de seu percurso.</p>"
       "<p>Com o tempo, o atelier passou a ser também um lugar de estudo para além das aulas, com sessões de modelo vivo, encontros de História da Arte e visitas a exposições. Da mesma prática nasceu a loja Alma Materiais Artísticos, com os materiais que usamos no dia a dia.</p>")
@@ -614,12 +618,15 @@ def build():
   <p>O Alma é um atelier-escola de Artes Visuais em São Caetano do Sul. Tudo o que fazemos parte da ideia de que toda obra visual nasce da percepção. Antes de sabermos o que estamos vendo, o olhar já relaciona as partes entre si, e o artista trabalha diante dessas relações. Por isso, para nós, aprender a desenhar, a pintar ou a esculpir começa por aprender a ver.</p></section>
 <section class="manifesto wrap" id="manifesto">
   <div class="larga rev"><img src="img/sobre-bauhaus.jpg" alt="Fotografia do edifício da Bauhaus em Dessau, com anotações manuscritas" loading="lazy"></div>
-  <div class="duas apos-cab">
-    <h2 class="t2 claro rev">Manifesto</h2>
-    <div class="direita">
-      {VIDEO_MANIFESTO}
-      <div class="manifesto-texto rev" id="manifesto-texto">{estrofes}</div>
-      <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="true" hidden>Ler o manifesto completo</button>
+  {VIDEO_MANIFESTO}
+  <div class="manifesto-trilho" id="manifesto-trilho" style="--n:{len(MOMENTOS)}">
+    <div class="manifesto-palco">
+      <h2 class="t3">Manifesto</h2>
+      <div class="manifesto-texto" id="manifesto-texto" tabindex="-1">{momentos}</div>
+      <div class="manifesto-pe" hidden>
+        <div class="manifesto-linha" aria-hidden="true"></div>
+        <button class="btn btn-linha manifesto-abrir" type="button" aria-controls="manifesto-texto" aria-expanded="false">Ler o manifesto completo</button>
+      </div>
     </div>
   </div>
 </section>
