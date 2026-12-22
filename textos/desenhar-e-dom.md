@@ -1,6 +1,6 @@
-Muita gente que gostaria de desenhar desiste antes de aprender, convencida de que lhe falta o dom. A conclusão costuma vir dos primeiros desenhos, que saem desproporcionais ou distantes do que se pretendia, comparados com a obra pronta de um mestre. Essa comparação deixa de fora os anos de trabalho. Giorgio Vasari, biógrafo dos artistas do Renascimento, conta que Michelangelo, pouco antes de morrer, queimou um grande número dos próprios desenhos para que ninguém visse o esforço que lhe haviam custado.<sup class="nota-ref"><a href="#nota-1" id="ref-1">1</a></sup>
+Muitos desistem de desenhar em pouco tempo, convencidos de que lhes falta o dom. A conclusão costuma vir dos primeiros resultados, que saem desproporcionais ou distantes do que se pretendia, muitas vezes comparados com a obra pronta de um mestre. Essa comparação deixa de fora os anos de trabalho. Giorgio Vasari, biógrafo dos artistas do Renascimento, conta que Michelangelo, pouco antes de morrer, queimou um grande número dos próprios desenhos para que ninguém visse o esforço que lhe haviam custado.<sup class="nota-ref"><a href="#nota-1" id="ref-1">1</a></sup>
 
-Desenhar se aprende. É o que descrevem os tratados de pintura, o que se praticava nas oficinas e nas escolas de Arte e o que indicam as pesquisas recentes sobre o desenho de observação. As pessoas não partem do mesmo ponto nem avançam no mesmo ritmo, mas essa diferença não impede ninguém de começar.
+Desenhar se aprende. É o que descrevem os tratados de pintura, o que se praticava nas oficinas e nas escolas de Arte e o que indicam as pesquisas recentes sobre desenho de observação. As pessoas não partem do mesmo ponto nem avançam no mesmo ritmo, mas essa diferença não impede ninguém de começar.
 
 ### De onde vem a ideia do dom
 
